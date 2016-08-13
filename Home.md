@@ -1,1 +1,5 @@
 Welcome to the TransportScheduler wiki!
+
+This repository consists of code for running an integral part of the Transport Scheduler application - the various stations in the country. The entire transport skeleton of the country (here India) can be modelled as a network of different nodes, where each node is one station and the various nodes are interlinked if a mode of transport exists among them. Hence, the entire transport network can visualised as a visibly large yet finite graph.
+
+Our objective is to implement each node/vertex of this graph as a single thread/process that runs independently in the absence of a query. Every run of the process updates the values of local variables at each station (congestion, delay and disturbances), which it obtains from a data server. Such an implementation must run perfectly for several thousands of stations.
