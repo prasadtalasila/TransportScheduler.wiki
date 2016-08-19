@@ -41,8 +41,8 @@ _Proper tests for a station module are:_
 ###Input Parser###
 Next step is to parse the input text files. The files of interest are:
 
-1. Stations.txt - contains entries of the form "station_number station_name_string".
-2. Schedule.txt - has entries of the form (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport)
+1. Stations.txt - contains entries of the form "station_number station_name_string". See [ref](https://github.com/prasadtalasila/MMTP/blob/master/CSA_DCT/Stations.txt) for sample format.
+2. Schedule.txt - has entries of the form (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). See [ref](https://github.com/prasadtalasila/MMTP/blob/master/CSA_DCT/DCTable.txt) for sample format.
 3. Local_variables.txt - has entries of the form (station, local_var1, val1, local_var2, val2,local_var3, val3). At present, the three local variables are always: delay, congestion and local_disturbance.
 
 The input parser has to read these files into the RAM and keep the data in a proper form ready to hand over to the respective threads.
