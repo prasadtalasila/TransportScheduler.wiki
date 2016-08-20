@@ -91,7 +91,7 @@ The sequence of calls for a typical user query are numbered on the given diagram
 There is a state Update Controller (UC) which is responsible for updating the state of stations. UC forwards the updates to SPC which hands over the updates to the respective station processes.
 
 
-_Proper tests for a station graph module are:_
+_Proper tests for a complete application are:_
 
 1. Construction of transport network graph for four stations; all processes of transport network module including SPC are initialized correctly.
 2. UQC can send a query to transport network module (actually to SPC).
