@@ -30,7 +30,7 @@ _Proper tests for a station module are:_
 
 1. Test the creation of a station thread with the empty tables of correct format -- schedule, local variables and mapping functions.
 2. Acceptance of arriving vehicles as compound queries with each query containing the results of a user query under process. Each user query shall be of the form:    
-   Query: S->D@t1
+   Query: S->D@t1    
    Itinerary: S->A@t2; A->B@t6; ...   
    At source station, the itinerary would be empty, but with search process, the itinerary gets built towards the destination. In this test, we only check for the acceptance of the query by the station from Genserver.
 3. Station process constructor reads the state correctly from source text files.
@@ -65,3 +65,21 @@ _Proper tests for a station graph module are:_
 6. Construct a transport graph of two stations and make one station pass a single query to a neighboring station.
 7. Construct a transport graph of two stations and make one station pass a compound query to a neighboring station.
 8. Repeat the tests #6-7 for more than two stations.
+
+###Complete Application###
+The complete application would have transport station graph/network and a related processes as shown below.
+[[images/network-module-with-api.png]]
+
+Transport network along with station process constructor (SPC) is in a module. The SPC process is responsible for receiving external inputs and passing along the necessary messages/queries/state to station processes. Two external processes exist to provide an application program interface (API). User query controller (UQC) is the process that implements API for user queries. It receives user queries in the form of API calls and passes formatted queries to SPC. SPC in turn uses the transport network to find a set of travel itineraries. The identified travel itineraries are forwarded to UQC to be ultimately handed over to the user as a result of API call.
+
+The sequence of calls for a typical user query are numbered on the given diagram. A brief explanation of this sequence is given below.
+
+1. User web application makes a UQC API call giving a request for itinerary search query.
+2. The formatted query is forwarded to SPC.
+3. SPC identifies the corresponding process for the source station (labeled as S in the figure) and hands over the query.
+4. Steps 4a-4h follow the time-domain Dijkstra to find a set of all possible itineraries. The set of possible itineraries are collected at destination.
+5. Destination forwards the itineraries to SPC.
+6. SPC forwards the results to UQC
+7. UQC forwards the results to user.
+
+There is a state Update Controller (UC) which is responsible for updating the state of stations. UC forwards the updates to SPC which hands over the updates to the respective station processes.
