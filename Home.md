@@ -55,6 +55,10 @@ _Proper tests for input parser module are:_
 ###Station Graph###
 Next step is to fashion a station graph out of the station and input parser modules created before. Here, we use a station constructor to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station constructor keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the Genserver.
 
+One visualization of the transport station graph/network is shown below.
+[[images/network-module-with-api.png]]
+
+
 _Proper tests for a station graph module are:_
 
 1. Construction of two station processes.
