@@ -36,7 +36,9 @@ _Proper tests for a station module are:_
 3. Station process constructor reads the state correctly from source text files.
 4. Station constructor passes the state from the station/process constructor to the station itself. Use the received state information to populate the three tables.
 5. Check the effect of mapping functions on local variables by looking at the influence of congestion on delay.
-
+6. Station process can take a compound query and emit a new compound query.
+7. Station process looks at each query of compound query, and discards infeasible queries.
+8. Station process can take a compound query, update individual queries with time-domain Dijkstra algo and send out new compound query.
 
 ###Input Parser###
 Next step is to parse the input text files. The files of interest are:
@@ -65,6 +67,10 @@ _Proper tests for a station graph module are:_
 6. Construct a transport graph of two stations and make one station pass a single query to a neighboring station.
 7. Construct a transport graph of two stations and make one station pass a compound query to a neighboring station.
 8. Repeat the tests #6-7 for more than two stations.
+9. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary..
+10. Repeat test #9 for transport graph of four stations having complete connectivity (a K4 complete graph).
+11. Repeat test #9 for an arbitrary transport graph of 10 stations.
+
 
 ###Complete Application###
 The complete application would have transport station graph/network and a related processes as shown below.
@@ -83,3 +89,11 @@ The sequence of calls for a typical user query are numbered on the given diagram
 7. UQC forwards the results to user.
 
 There is a state Update Controller (UC) which is responsible for updating the state of stations. UC forwards the updates to SPC which hands over the updates to the respective station processes.
+
+
+_Proper tests for a station graph module are:_
+
+1. Construction of transport network graph for four stations; all processes of transport network module including SPC are initialized correctly.
+2. UQC can send a query to transport network module (actually to SPC).
+3. UQC receives set of feasible itineraries from transport network module (actually from SPC).
+4. API call happens from user end and results get forwarded to user.
