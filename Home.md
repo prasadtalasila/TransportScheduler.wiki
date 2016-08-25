@@ -38,7 +38,7 @@ _Proper tests for a station module are:_
    At source station, the itinerary would be empty, but with search process, the itinerary gets built towards the destination. In this test, we only check for the acceptance of the query by the station from GenServer.
 6. Station process can take a query and emit a new query.
 7. Station process discards infeasible queries.
-8. Station process can update a query with time-domain Dijkstra algo and send out new query.
+8. Station process can update a query with time-domain Dijkstra algorithm and send out new query.
 
 ###Input Parser###
 Next step is to parse the input text files. The files of interest are:
