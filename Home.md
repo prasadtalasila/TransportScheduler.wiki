@@ -1,18 +1,18 @@
 Welcome to the TransportScheduler wiki!
 
-This repository consists of code for running an integral part of the Transport Scheduler application - the various stations in the country. The entire transport skeleton of the country (here India) can be modeled as a network of different nodes, where each node is one station and the various nodes are interlinked if a mode of transport exists among them. Hence, the entire transport network can visualized as a visibly large yet finite graph.
+This repository consists of code for running an integral part of the Transport Scheduler application - the various stations in the country. The entire transport skeleton of the country (here, India) can be modeled as a network of different nodes, where each node is one station and the various nodes are interlinked if a mode of transport exists among them. Hence, the entire transport network can visualized as a visibly large yet finite graph.
 
 Our objective is to implement each node/vertex of this graph as a single process that runs independently in the absence of a query. Every run of the process updates the values of local variables at each station (congestion, delay and disturbances), which it obtains from a data server. Such an implementation must run perfectly for several thousands of stations.
 
 ###Stations###
 Each station is to be allocated a dedicated thread on BeamVM. Each station implements the state machine whose primary inputs are the following.
 
-1. user queries to be given by User Query Controller (UQC) thread.
+1. User queries to be given by User Query Controller (UQC) thread.
 2. Virtual vehicle arrivals at scheduled time periods
 
 The state of the state machine would be represented by the following structures.
 
-1. **Schedule of transport vehicles** departing from the station in the format of (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport)--hint, for our case, src_station will be same with in a process representing a station, hence, can be ignored. All the variables are int type except for vehicleID and mode_of_transport. vehicleID and mode_of_transport are of string type.
+1. **Schedule of transport vehicles** departing from the station in the format of (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). For our case, src_station will be same with in a process representing a station, hence, can be ignored. All the variables are int type except for vehicleID and mode_of_transport. vehicleID and mode_of_transport are of string type.
 2. **Local variables** representing a data structure of all possible variables with their corresponding values. For example, we can have a structure with three variables delay, congestion and local_disturbance.
 <pre>
    struct {
@@ -24,21 +24,21 @@ The state of the state machine would be represented by the following structures.
   This structure can have more local variables in future. At present, we read the local variables from csv file in the format: (station, local_var1, val1, local_var2, val2,...). The number of local variables can change from one line to next. But, we can start with an assumption of exactly three local variables per line.
 3. **Mapping functions**. These mapping functions translate one local variable to another one. For now, we have a mapping function from congestion to delay. The local_disturbance variable is unused.
 
-The above mentioned **State** of the station (thread) needs to be set by the station(thread) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating thread through Genserver. It is appropriate to create one Genserver for one station graph.
+The above mentioned **State** of the station (thread) needs to be set by the station(thread) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating thread through GenServer. It is appropriate to create one GenServer for one station graph.
 
 _Proper tests for a station module are:_
 
 1. Test the creation of a station thread with the empty tables of correct format -- schedule, local variables and mapping functions.
-2. Acceptance of arriving vehicles as compound queries with each query containing the results of a user query under process. Each user query shall be of the form:    
+2. Station process constructor reads the state correctly from source text files.
+3. Station constructor passes the state from the station/process constructor to the station itself. Use the received state information to populate the three tables.
+4. Check the effect of mapping functions on local variables by looking at the influence of congestion on delay.
+5. Acceptance of arriving vehicles as a query containing the results of a user query under process. Each user query shall be of the form:    
    Query: S->D@t1    
    Itinerary: S->A@t2; A->B@t6; ...   
-   At source station, the itinerary would be empty, but with search process, the itinerary gets built towards the destination. In this test, we only check for the acceptance of the query by the station from Genserver.
-3. Station process constructor reads the state correctly from source text files.
-4. Station constructor passes the state from the station/process constructor to the station itself. Use the received state information to populate the three tables.
-5. Check the effect of mapping functions on local variables by looking at the influence of congestion on delay.
-6. Station process can take a compound query and emit a new compound query.
-7. Station process looks at each query of compound query, and discards infeasible queries.
-8. Station process can take a compound query, update individual queries with time-domain Dijkstra algo and send out new compound query.
+   At source station, the itinerary would be empty, but with search process, the itinerary gets built towards the destination. In this test, we only check for the acceptance of the query by the station from GenServer.
+6. Station process can take a query and emit a new query.
+7. Station process discards infeasible queries.
+8. Station process can update a query with time-domain Dijkstra algo and send out new query.
 
 ###Input Parser###
 Next step is to parse the input text files. The files of interest are:
@@ -55,7 +55,7 @@ _Proper tests for input parser module are:_
 2. Construction of proper data structures to pass the state information to station processes.
 
 ###Station Graph###
-Next step is to fashion a station graph out of the station and input parser modules created before. Here, we use a station constructor to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station constructor keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the Genserver.
+Next step is to fashion a station graph out of the station and input parser modules created before. Here, we use a station constructor to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station constructor keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
 
 _Proper tests for a station graph module are:_
 
