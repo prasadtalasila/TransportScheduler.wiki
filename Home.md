@@ -55,7 +55,7 @@ _Proper tests for input parser module are:_
 2. Construction of proper data structures to pass the state information to station processes.
 
 ###Station Graph###
-Next step is to fashion a station graph out of the station and input parser modules created before. Here, we use a station constructor to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station constructor keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
+Next step is to fashion a station graph out of the station and input parser modules created before. Here, we use a station network constructor (NC) to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station network constructor (NC) keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
 
 _Proper tests for a station graph module are:_
 
@@ -76,24 +76,24 @@ _Proper tests for a station graph module are:_
 The complete application would have transport station graph/network and a related processes as shown below.
 [[images/network-module-with-api.png]]
 
-Transport network along with station process constructor (SPC) is in a module. The SPC process is responsible for receiving external inputs and passing along the necessary messages/queries/state to station processes. Two external processes exist to provide an application program interface (API). User query controller (UQC) is the process that implements API for user queries. It receives user queries in the form of API calls and passes formatted queries to SPC. SPC in turn uses the transport network to find a set of travel itineraries. The identified travel itineraries are forwarded to UQC to be ultimately handed over to the user as a result of API call.
+Transport network along with station network constructor (NC) is in a module. The NC process is responsible for receiving external inputs and passing along the necessary messages/queries/state to station processes. Two external processes exist to provide an application program interface (API). User query controller (UQC) is the process that implements API for user queries. It receives user queries in the form of API calls and passes formatted queries to NC. NC in turn uses the transport network to find a set of travel itineraries. The identified travel itineraries are forwarded to UQC to be ultimately handed over to the user as a result of API call.
 
 The sequence of calls for a typical user query are numbered on the given diagram. A brief explanation of this sequence is given below.
 
 1. User web application makes a UQC API call giving a request for itinerary search query.
-2. The formatted query is forwarded to SPC.
-3. SPC identifies the corresponding process for the source station (labeled as S in the figure) and hands over the query.
+2. The formatted query is forwarded to NC.
+3. NC identifies the corresponding process for the source station (labeled as S in the figure) and hands over the query.
 4. Steps 4a-4h follow the time-domain Dijkstra to find a set of all possible itineraries. The set of possible itineraries are collected at destination.
-5. Destination forwards the itineraries to SPC.
-6. SPC forwards the results to UQC
+5. Destination forwards the itineraries to NC.
+6. NC forwards the results to UQC
 7. UQC forwards the results to user.
 
-There is a state Update Controller (UC) which is responsible for updating the state of stations. UC forwards the updates to SPC which hands over the updates to the respective station processes.
+There is a state Update Controller (UC) which is responsible for updating the state of stations. UC forwards the updates to NC which hands over the updates to the respective station processes.
 
 
 _Proper tests for a complete application are:_
 
 1. Construction of transport network graph for four stations; all processes of transport network module including SPC are initialized correctly.
-2. UQC can send a query to transport network module (actually to SPC).
-3. UQC receives set of feasible itineraries from transport network module (actually from SPC).
+2. UQC can send a query to transport network module (actually to NC).
+3. UQC receives set of feasible itineraries from transport network module (actually from NC).
 4. API call happens from user end and results get forwarded to user.
