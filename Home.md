@@ -26,6 +26,8 @@ The state of the state machine would be represented by the following structures.
 
 The above mentioned **State** of the station (thread) needs to be set by the station(thread) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating thread through GenServer. It is appropriate to create one GenServer for one station graph.
 
+Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, _schedule_ is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station.
+ 
 _Proper tests for a station module are:_
 
 1. Test the creation of a station thread with the empty tables of correct format -- schedule, local variables and mapping functions.
