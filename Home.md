@@ -32,7 +32,7 @@ _Proper tests for a station module are:_
 2. Station process constructor reads the state correctly from source text files.
 3. Station constructor passes the state from the station/process constructor to the station itself. Use the received state information to populate the three tables.
 4. Check the effect of mapping functions on local variables by looking at the influence of congestion on delay.
-5. Acceptance of arriving vehicles as a query containing the results of a user query under process. Each user query shall be of the form:    
+5. Station process accepts incoming user query with partial itinerary. Each user query shall be of the form:    
    Query: S->D@t1    
    Itinerary: S->A@t2; A->B@t6; ...   
    At source station, the itinerary would be empty, but with search process, the itinerary gets built towards the destination. In this test, we only check for the acceptance of the query by the station from GenServer.
