@@ -9,3 +9,4 @@ Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elix
 [Crash Course](http://elixir-lang.org/crash-course.html)    
 Erlang in Elixir - [1](http://elixir-lang.org/getting-started/erlang-libraries.html), [2](https://elixirschool.com/lessons/advanced/erlang/)    
 Concurrency in Elixir - [GenServer](http://elixir-lang.org/docs/stable/elixir/GenServer.html), [Agent](http://elixir-lang.org/docs/stable/elixir/Agent.html), [tutorial](http://www.akitaonrails.com/2015/11/22/observing-processes-in-elixir-the-little-elixir-otp-guidebook)    
+Erlang Observer tool - [doc](http://erlang.org/doc/man/observer.html), [Guide](http://erlang.org/doc/apps/observer/observer.pdf), [illustration](http://www.akitaonrails.com/2015/11/22/observing-processes-in-elixir-the-little-elixir-otp-guidebook)    
