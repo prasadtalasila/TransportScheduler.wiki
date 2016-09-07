@@ -1,5 +1,8 @@
 Useful references to the project.    
 
+###Elixir Libraries###
+[Compilation on GitHub](https://github.com/h4cc/awesome-elixir)
+
 ###FSMs in Elixir/Erlang###
 Erlang - [gen_fsm](http://erlang.org/doc/man/gen_fsm.html), [gen_statem](http://erlang.org/doc/man/gen_statem.html)    
 Elixir - [gen_fsm wrapper](https://github.com/pavlos/gen_fsm), [functional FSM](https://github.com/sasa1977/fsm)    
