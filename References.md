@@ -10,17 +10,18 @@ Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elix
 
 ###REST API Elixir
 Potential libraries that may suit our purpose:
-Maru
-[repo](https://github.com/falood/maru)
-[overview](https://maru.readme.io/docs/overview)
 
-Dayron
-[repo](https://github.com/inaka/Dayron)
-[overview](http://inaka.net/blog/2016/05/24/introducing-dayron/)
+Maru    
+[repo](https://github.com/falood/maru)    
+[overview](https://maru.readme.io/docs/overview)    
 
-Placid
-[repo](https://github.com/slogsdon/placid)
-[docs](https://hexdocs.pm/placid/)
+Dayron    
+[repo](https://github.com/inaka/Dayron)    
+[overview](http://inaka.net/blog/2016/05/24/introducing-dayron/)    
+
+Placid    
+[repo](https://github.com/slogsdon/placid)    
+[docs](https://hexdocs.pm/placid/)    
 
 ###Elixir Tutorials###
 [Crash Course](http://elixir-lang.org/crash-course.html)    
