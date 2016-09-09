@@ -8,6 +8,20 @@ Erlang - [gen_fsm](http://erlang.org/doc/man/gen_fsm.html), [gen_statem](http://
 Elixir - [gen_fsm wrapper](https://github.com/pavlos/gen_fsm), [functional FSM](https://github.com/sasa1977/fsm)    
 Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elixir-part-1), [2](https://isotope11.com/blog/a-tour-of-finite-state-machines-in-elixir-part-2)    
 
+###REST API Elixir
+Potential libraries that may suit our purpose:
+Maru
+[repo](https://github.com/falood/maru)
+[overview](https://maru.readme.io/docs/overview)
+
+Dayron
+[repo](https://github.com/inaka/Dayron)
+[overview](http://inaka.net/blog/2016/05/24/introducing-dayron/)
+
+Placid
+[repo](https://github.com/slogsdon/placid)
+[docs](https://hexdocs.pm/placid/)
+
 ###Elixir Tutorials###
 [Crash Course](http://elixir-lang.org/crash-course.html)    
 Erlang in Elixir - [1](http://elixir-lang.org/getting-started/erlang-libraries.html), [2](https://elixirschool.com/lessons/advanced/erlang/)    
