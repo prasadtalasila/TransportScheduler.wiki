@@ -9,19 +9,9 @@ Elixir - [gen_fsm wrapper](https://github.com/pavlos/gen_fsm), [functional FSM](
 Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elixir-part-1), [2](https://isotope11.com/blog/a-tour-of-finite-state-machines-in-elixir-part-2)    
 
 ###REST API Elixir
-Potential libraries that may suit our purpose:
-
 Maru    
 [repo](https://github.com/falood/maru)    
 [overview](https://maru.readme.io/docs/overview)    
-
-Dayron    
-[repo](https://github.com/inaka/Dayron)    
-[overview](http://inaka.net/blog/2016/05/24/introducing-dayron/)    
-
-Placid    
-[repo](https://github.com/slogsdon/placid)    
-[docs](https://hexdocs.pm/placid/)    
 
 ###Elixir Tutorials###
 [Crash Course](http://elixir-lang.org/crash-course.html)    
@@ -31,4 +21,5 @@ Erlang Observer tool - [doc](http://erlang.org/doc/man/observer.html), [Guide](h
 
 ###Elixir Process Model###
 [Concurrency in Erlang and Scala: The Actor Model](https://rocketeer.be/articles/concurrency-in-erlang-scala/)
+
 [Seven Concurrency Models in Seven Weeks (pdf)](http://ontheroad.qiniudn.com/blog/resources/Seven%20Concurrency%20Models%20in%20Seven%20Weeks.pdf_9f63659e283556c488223d044c8c8bd1)
