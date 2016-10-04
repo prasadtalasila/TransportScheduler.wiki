@@ -30,10 +30,10 @@ Appropriate data structures must be chosen for storing state inside a station. O
  
 _Proper tests for a station module are:_
 
-1. Test the creation of a station thread with the empty tables of correct format -- schedule, local variables and mapping functions.
-2. Station process constructor reads the state correctly from source text files.
-3. Station constructor passes the state from the station/process constructor to the station itself. Use the received state information to populate the three tables.
-4. Check the effect of mapping functions on local variables by looking at the influence of congestion on delay.
+1. Test the creation of a station thread with the empty tables of correct format -- schedule, local variables and mapping functions. (completed)
+2. Station process constructor reads the state correctly from source text files. (completed)
+3. Station constructor passes the state from the station/process constructor to the station itself. Use the received state information to populate the three tables. (completed)
+4. Check the effect of mapping functions on local variables by looking at the influence of congestion on delay. (completed)
 5. Station process accepts incoming user query with partial itinerary. Each user query shall be of the form:    
    Query: S->D@t1    
    Itinerary: S->A@t2; A->B@t6; ...   
@@ -53,21 +53,21 @@ The input parser has to read these files into the RAM and keep the data in a pro
 
 _Proper tests for input parser module are:_
 
-1. Reading of all the files.
-2. Construction of proper data structures to pass the state information to station processes.
+1. Reading of all the files. (completed)
+2. Construction of proper data structures to pass the state information to station processes. (completed)
 
 ###Station Graph###
 Next step is to fashion a station graph out of the station and input parser modules created before. Here, we use a station network constructor (NC) to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station network constructor (NC) keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
 
 _Proper tests for a station graph module are:_
 
-1. Construction of two station processes.
-2. Creation a lookup index of station numbers and their corresponding process ids.
-3. Read and update the transport schedule for process ids
-4. Send state to two station processes.
-5. Repeat the tests #1-4 for more than two stations
-6. Construct a transport graph of two stations and make one station pass a single query to a neighboring station.
-7. Construct a transport graph of two stations and make one station pass a compound query to a neighboring station.
+1. Construction of two station processes. (completed)
+2. Creation a lookup index of station numbers and their corresponding process ids. (completed)
+3. Read and update the transport schedule for process ids. (completed)
+4. Send state to two station processes. (completed)
+5. Repeat the tests #1-4 for more than two stations. (completed)
+6. Construct a transport graph of two stations and make one station pass a single query to a neighbouring station.
+7. Construct a transport graph of two stations and make one station pass a compound query to a neighbouring station.
 8. Repeat the tests #6-7 for more than two stations.
 9. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary..
 10. Repeat test #9 for transport graph of four stations having complete connectivity (a K4 complete graph).
