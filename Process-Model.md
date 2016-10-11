@@ -43,19 +43,18 @@ Refer: [GenServer](http://elixir-lang.org/getting-started/mix-otp/genserver.html
 A GenServer is implemented in two parts: the client API and the server callbacks.
 
 We use the Elixir provided API for building generic servers (called GenServer), powered by processes underneath.
-+ Function start_link/3 starts a new GenServer and terminate/2 is used for exit and cleanup
++ Function start_link/3 starts a new GenServer and terminate/2 is used for exit and clean up.
 + For call/2 requests, we implement a handle_call/3 callback
 + For cast/2 requests, we implement a handle_cast/2 callback
 
 # GenStateMachine
 Refer: [GenStateMachine](https://hexdocs.pm/gen_state_machine/GenStateMachine.html)
 
-The GenStateMachine behaviour abstracts the state machine.
-Available functionality is similar to that of GenServer.
+The GenStateMachine behaviour abstracts the state machine. Available functionality is similar to that of GenServer. The goal of GenStateMachine is to abstract the "receive" loop for developers, automatically handling system messages, support code change, synchronous calls and more. Therefore, one must never call a “receive” block inside the GenStateMachine callbacks as doing so will cause the GenStateMachine to misbehave. IPC (Inter-Process Communication) is achieved by using functions that implement the required callbacks.
 
 # TransportScheduler Process Model
 TransportScheduler runs independent processes for each transport station.
 
 (the following is yet to be implemented)
 
-When a query arrives, message passing between these processes will be used to propagate the query and the collect back the final response.
+When a query arrives, message passing between these processes will be used to propagate the query and then collect back the final response.
