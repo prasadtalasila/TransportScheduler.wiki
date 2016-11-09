@@ -24,6 +24,7 @@ Environment variables
 Erlang in Elixir - [1](http://elixir-lang.org/getting-started/erlang-libraries.html), [2](https://elixirschool.com/lessons/advanced/erlang/)    
 Concurrency in Elixir - [GenServer](http://elixir-lang.org/docs/stable/elixir/GenServer.html), [Agent](http://elixir-lang.org/docs/stable/elixir/Agent.html), [tutorial](http://www.akitaonrails.com/2015/11/22/observing-processes-in-elixir-the-little-elixir-otp-guidebook)    
 Erlang Observer tool - [doc](http://erlang.org/doc/man/observer.html), [Guide](http://erlang.org/doc/apps/observer/observer.pdf), [illustration](http://www.akitaonrails.com/2015/11/22/observing-processes-in-elixir-the-little-elixir-otp-guidebook)    
+Polymorphism in Elixir - [Protocols/Behaviors/Processes](https://www.djm.org.uk/posts/elixir-behaviours-vs-protocols-what-is-the-difference/)    
 
 ###Elixir Process Model###
 [Concurrency in Erlang and Scala: The Actor Model](https://rocketeer.be/articles/concurrency-in-erlang-scala/)
