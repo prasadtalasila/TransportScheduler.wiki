@@ -67,9 +67,8 @@ _Proper tests for a station graph module are:_
 4. Send state to two station processes. (completed)
 5. Repeat the tests #1-4 for more than two stations. (completed)
 6. Construct a transport graph of two stations and make one station pass a single query to a neighbouring station.
-7. Construct a transport graph of two stations and make one station pass a compound query to a neighbouring station.
-8. Repeat the tests #6-7 for more than two stations.
-9. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary..
+7. Repeat the tests #6 for more than two stations.
+8. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary..
 10. Repeat test #9 for transport graph of four stations having complete connectivity (a K4 complete graph).
 11. Repeat test #9 for an arbitrary transport graph of 10 stations.
 
