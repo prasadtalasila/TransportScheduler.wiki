@@ -47,7 +47,7 @@ Next step is to parse the input text files. The files of interest are:
 
 1. Stations.txt - contains entries of the form "station_number station_name_string". See [ref](https://github.com/prasadtalasila/MMTP/blob/master/CSA_DCT/Stations.txt) for sample format.
 2. Schedule.txt - has entries of the form (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). See [ref](https://github.com/prasadtalasila/MMTP/blob/master/CSA_DCT/DCTable.txt) for sample format.
-3. Local_variables.txt - has entries of the form (station, local_var1, val1, local_var2, val2,local_var3, val3). At present, the three local variables are always: delay, congestion and local_disturbance.
+3. Local_variables.txt - has entries of the form (station, local_var1, val1, local_var2, val2, local_var3, val3). At present, the three local variables are always: delay, congestion and local_disturbance.
 
 The input parser has to read these files into the RAM and keep the data in a proper form ready to hand over to the respective threads.
 
@@ -66,11 +66,11 @@ _Proper tests for a station graph module are:_
 3. Read and update the transport schedule for process ids. (completed)
 4. Send state to two station processes. (completed)
 5. Repeat the tests #1-4 for more than two stations. (completed)
-6. Construct a transport graph of two stations and make one station pass a single query to a neighbouring station.
-7. Repeat the tests #6 for more than two stations.
-8. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary..
-10. Repeat test #9 for transport graph of four stations having complete connectivity (a K4 complete graph).
-11. Repeat test #9 for an arbitrary transport graph of 10 stations.
+6. Construct a transport graph of two stations and make one station pass a single query to a neighbouring station. (completed)
+7. Repeat test #6 for more than two stations.
+8. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary.
+9. Repeat test #8 for transport graph of four stations having complete connectivity (a K4 complete graph).
+10. Repeat test #8 for an arbitrary transport graph of 10 stations.
 
 
 ###Complete Application###
@@ -95,6 +95,6 @@ There is a state Update Controller (UC) which is responsible for updating the st
 _Proper tests for a complete application are:_
 
 1. Construction of transport network graph for four stations; all processes of transport network module including SPC are initialized correctly.
-2. UQC can send a query to transport network module (actually to NC).
+2. UQC can send a query to transport network module (actually to NC). (completed)
 3. UQC receives set of feasible itineraries from transport network module (actually from NC).
 4. API call happens from user end and results get forwarded to user.
