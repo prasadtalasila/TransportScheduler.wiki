@@ -37,10 +37,10 @@ _Proper tests for a station module are:_
 5. Station process accepts incoming user query with partial itinerary. Each user query shall be of the form:    
    Query: S->D@t1    
    Itinerary: S->A@t2; A->B@t6; ...   
-   At source station, the itinerary would be empty, but with search process, the itinerary gets built towards the destination. In this test, we only check for the acceptance of the query by the station from GenServer.
-6. Station process can take a query and emit a new query.
-7. Station process discards infeasible queries.
-8. Station process can update a query with time-domain Dijkstra algorithm and send out new query.
+   At source station, the itinerary would be empty, but with search process, the itinerary gets built towards the destination. In this test, we only check for the acceptance of the query by the station from GenServer. (completed)
+6. Station process can take a query and emit a new query. (completed)
+7. Station process discards infeasible queries. (completed)
+8. Station process can update a query with time-domain Dijkstra algorithm and send out new query. (completed)
 
 ###Input Parser###
 Next step is to parse the input text files. The files of interest are:
@@ -67,10 +67,10 @@ _Proper tests for a station graph module are:_
 4. Send state to two station processes. (completed)
 5. Repeat the tests #1-4 for more than two stations. (completed)
 6. Construct a transport graph of two stations and make one station pass a single query to a neighbouring station. (completed)
-7. Repeat test #6 for more than two stations.
-8. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary.
-9. Repeat test #8 for transport graph of four stations having complete connectivity (a K4 complete graph).
-10. Repeat test #8 for an arbitrary transport graph of 10 stations.
+7. Repeat test #6 for more than two stations. (completed)
+8. Construct a transport graph of two stations and make them create perform time-domain Dijkstra to generate one travel itinerary. (completed)
+9. Repeat test #8 for transport graph of four stations having complete connectivity (a K4 complete graph). (completed)
+10. Repeat test #8 for an arbitrary transport graph of 10 stations. (completed)
 
 
 ###Complete Application###
@@ -94,7 +94,7 @@ There is a state Update Controller (UC) which is responsible for updating the st
 
 _Proper tests for a complete application are:_
 
-1. Construction of transport network graph for four stations; all processes of transport network module including SPC are initialized correctly.
-2. UQC can send a query to transport network module (actually to NC). (completed)
-3. UQC receives set of feasible itineraries from transport network module (actually from NC).
+1. Construction of transport network graph for four stations; all processes of transport network module including SPC are initialized correctly. (completed)
+2. UQC can send a query to to NC. (completed)
+3. UQC receives set of feasible itineraries from NC.
 4. API call happens from user end and results get forwarded to user.
