@@ -1,5 +1,5 @@
 #Protocols
-Understanding protocol usage: [explained](http://culttt.com/2016/06/27/what-are-elixir-protocols/)
+Understanding protocol usage: [explained](http://culttt.com/2016/06/27/what-are-elixir-protocols/)   
 An example given for structures and protocols is:
 ```
 # Define the Struct
@@ -26,17 +26,17 @@ cart = %Cart{id: 123}
 # Check if the Struct is empty
 Empty.empty?(cart) #returns true
 ```
-Here this protocol has been implemented for Map type as well as for user defined structure Cart.
+Here this protocol has been implemented for Map type as well as for user defined structure Cart.   
 
-Protocols with pid: [stackoverflow](http://stackoverflow.com/questions/40034052/implementing-a-protocol-with-an-agent-in-elixir)
-Protocols for any standard datatypes or user defined structures may be implemented. Hence if a pid must be passed, it needs to first be stored as an element in a defined struct.
-
-Protocols with multiple arguments: [stackoverflow](http://stackoverflow.com/questions/27678420/what-does-for-in-defimpl-in-elixir-actually-checks-for)
-Only first argument type is checked against the function implementation types.
+Protocols with pid: [stackoverflow](http://stackoverflow.com/questions/40034052/implementing-a-protocol-with-an-agent-in-elixir)   
+Protocols for any standard datatypes or user defined structures may be implemented. Hence if a pid must be passed, it needs to first be stored as an element in a defined struct.   
+   
+Protocols with multiple arguments: [stackoverflow](http://stackoverflow.com/questions/27678420/what-does-for-in-defimpl-in-elixir-actually-checks-for)   
+Only first argument type is checked against the function implementation types.   
 
 #Enum and List
-Struggle to flatten a list: [solution](http://variousandsundry.com/cs/blog/2015/07/30/core-elixir-collection-to-list/)
-The solution involved ensuring that list appending operation did not introduce pipes, but commas.
+Struggle to flatten a list: [solution](http://variousandsundry.com/cs/blog/2015/07/30/core-elixir-collection-to-list/)   
+The solution involved ensuring that list appending operation did not introduce pipes, but commas.   
 This is the before and after example shown. When using [ acc | [entry] ] to append list, it can be flattened.
 ```
 iex> list = Augie.reverse(%{a: 1, b: 2, c: 3, d: 4, e: 5, f: 6}) # [ acc | entry ]
