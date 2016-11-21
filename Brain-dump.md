@@ -1,3 +1,5 @@
+List of obstacles and revelations, in reverse chronological order:
+
 #Protocols
 Understanding protocol usage: [explained](http://culttt.com/2016/06/27/what-are-elixir-protocols/)   
 An example given for structures and protocols is:
@@ -49,3 +51,13 @@ iex> list = Augie.reverse(%{a: 1, b: 2, c: 3, d: 4, e: 5, f: 6})  # [ acc | [ent
 iex> List.flatten(list)
 [a: 1, b: 2, c: 3, d: 4, e: 5, f: 6]
 ```
+
+#Edeliver
+Uses Distillery: [docs](https://github.com/boldpoker/edeliver)   
+Use for building releases and deployment.   
+
+#Escript vs Exrm or Distillery
+Struggle to keep process running similar to elixir command with --no-halt option: [discussion](https://groups.google.com/forum/#!topic/elixir-lang-talk/XcvgiVJ03EU)   
+Not possible to keep a daemon process running so as to communicate with it from some other threads.   
+
+Use Exrm to build a release. Deprecated in favour of Distillery.
