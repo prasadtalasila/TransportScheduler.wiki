@@ -96,5 +96,5 @@ _Proper tests for a complete application are:_
 
 1. Construction of transport network graph for four stations; all processes of transport network module including SPC are initialized correctly. (completed)
 2. UQC can send a query to to NC. (completed)
-3. UQC receives set of feasible itineraries from NC.
-4. API call happens from user end and results get forwarded to user.
+3. UQC receives set of feasible itineraries from NC. (completed)
+4. API call happens from user end and results get forwarded to user. (completed)
