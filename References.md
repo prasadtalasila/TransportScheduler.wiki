@@ -8,6 +8,12 @@ Erlang - [gen_fsm](http://erlang.org/doc/man/gen_fsm.html), [gen_statem](http://
 Elixir - [gen_fsm wrapper](https://github.com/pavlos/gen_fsm), [functional FSM](https://github.com/sasa1977/fsm)    
 Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elixir-part-1), [2](https://isotope11.com/blog/a-tour-of-finite-state-machines-in-elixir-part-2)    
 
+###RESTful API Implementation
+[Atlassian Developers](https://docs.atlassian.com/confluence/REST/latest/)  
+[JSON](http://www.json.org/)  
+[Bocoup](https://bocoup.com/weblog/documenting-your-api)  
+[Swagger](http://petstore.swagger.io/#/pet)  
+
 ###REST API Elixir
 Maru    
 [repo](https://github.com/falood/maru)    
