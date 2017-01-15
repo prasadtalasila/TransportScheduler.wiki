@@ -38,7 +38,7 @@ or
 }
 ```   
 Response Code:  
-+ 200 (Success)
++ 200 (OK)
 + 400 (Invalid value or station not found)
 
 ## Update Controller
@@ -104,7 +104,7 @@ or
 }
 ```  
 Response Code:  
-+ 200 (Success)
++ 201 (Created)
 + 400 (Invalid value)
 
 2. Update existing schedule  
@@ -130,7 +130,7 @@ or
 }
 ```  
 Response Code:  
-+ 200 (Success)
++ 202 (Accepted)
 + 400 (Invalid value)
 + 404 (Entry not found)
 + 405 (Validation exception)
@@ -179,7 +179,7 @@ or
 }
 ```  
 Response Code:  
-+ 200 (Success)
++ 202 (Accepted)
 + 400 (Invalid value)
 + 404 (Entry not found)
 + 405 (Validation exception)
@@ -221,7 +221,7 @@ or
 }
 ```  
 Response Code:  
-+ 200 (Success)
++ 201 (Created)
 + 400 (Invalid value)
 
 ## Resources
