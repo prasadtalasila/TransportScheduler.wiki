@@ -4,7 +4,7 @@ This repository consists of code for running an integral part of the Transport S
 
 Our objective is to implement each node/vertex of this graph as a single process that runs independently in the absence of a query. Every run of the process updates the values of local variables at each station (congestion, delay and disturbances), which it obtains from a data server. Such an implementation must run perfectly for several thousands of stations.
 
-###Stations###
+### Stations ###
 Each station is to be allocated a dedicated thread on BeamVM. Each station implements the state machine whose primary inputs are the following.
 
 1. User queries to be given by User Query Controller (UQC) thread.
@@ -42,7 +42,7 @@ _Proper tests for a station module are:_
 7. Station process discards infeasible queries. (completed)
 8. Station process can update a query with time-domain Dijkstra algorithm and send out new query. (completed)
 
-###Input Parser###
+### Input Parser ###
 Next step is to parse the input text files. The files of interest are:
 
 1. Stations.txt - contains entries of the form "station_number station_name_string". See [ref](https://github.com/prasadtalasila/MMTP/blob/master/CSA_DCT/Stations.txt) for sample format.
@@ -56,7 +56,7 @@ _Proper tests for input parser module are:_
 1. Reading of all the files. (completed)
 2. Construction of proper data structures to pass the state information to station processes. (completed)
 
-###Station Graph###
+### Station Graph ###
 Next step is to fashion a station graph out of the station and input parser modules created before. Here, we use a station network constructor (NC) to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station network constructor (NC) keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
 
 _Proper tests for a station graph module are:_
@@ -73,7 +73,7 @@ _Proper tests for a station graph module are:_
 10. Repeat test #8 for an arbitrary transport graph of 10 stations. (completed)
 
 
-###Complete Application###
+### Complete Application ###
 The complete application would have transport station graph/network and a related processes as shown below.
 [[images/network-module-with-api.png]]
 
