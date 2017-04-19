@@ -1,6 +1,6 @@
 List of obstacles and revelations, in reverse chronological order:
 
-#Protocols
+# Protocols
 Understanding protocol usage: [explained](http://culttt.com/2016/06/27/what-are-elixir-protocols/)   
 An example given for structures and protocols is:
 ```
@@ -36,7 +36,7 @@ Protocols for any standard datatypes or user defined structures may be implement
 Protocols with multiple arguments: [stackoverflow](http://stackoverflow.com/questions/27678420/what-does-for-in-defimpl-in-elixir-actually-checks-for)   
 Only first argument type is checked against the function implementation types.   
 
-#Enum and List
+# Enum and List
 Struggle to flatten a list: [solution](http://variousandsundry.com/cs/blog/2015/07/30/core-elixir-collection-to-list/)   
 The solution involved ensuring that list appending operation did not introduce pipes, but commas.   
 This is the before and after example shown. When using [ acc | [entry] ] to append list, it can be flattened.
@@ -52,11 +52,11 @@ iex> List.flatten(list)
 [a: 1, b: 2, c: 3, d: 4, e: 5, f: 6]
 ```
 
-#Edeliver
+# Edeliver
 Uses Distillery: [docs](https://github.com/boldpoker/edeliver)   
 Use for building releases and deployment.   
 
-#Escript vs Exrm or Distillery
+# Escript vs Exrm or Distillery
 Struggle to keep process running similar to elixir command with --no-halt option: [discussion](https://groups.google.com/forum/#!topic/elixir-lang-talk/XcvgiVJ03EU)   
 Not possible to keep a daemon process running so as to communicate with it from some other threads.   
 
