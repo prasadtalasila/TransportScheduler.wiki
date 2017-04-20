@@ -39,6 +39,7 @@ Post May 2006, the Erlang run-time environment has support for symmetric multipr
 
 ### References ###
 [Tutorial on Actor model](http://www.brianstorti.com/the-actor-model/)    
+[Detailed overview](http://wiki.c2.com/?ActorsModel)    
 
 
 # GenServer
