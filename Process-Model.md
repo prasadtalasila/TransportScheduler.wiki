@@ -37,6 +37,10 @@ Actor programs follow a "let it crash" philosophy that allows an actor's supervi
 
 Post May 2006, the Erlang run-time environment has support for symmetric multiprocessing (SMP), which means that it is able to schedule processes in parallel on multiple CPUs, allowing it to take advantage of multi-core processors. An Erlang lightweight process (actor) will never run in parallel on multiple processors, but using a multi-threaded run-time allows multiple processes to run at the same time.
 
+### References ###
+[Tutorial on Actor model](http://www.brianstorti.com/the-actor-model/)    
+
+
 # GenServer
 Refer: [GenServer](http://elixir-lang.org/getting-started/mix-otp/genserver.html)
 
