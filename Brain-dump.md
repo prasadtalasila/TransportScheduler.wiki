@@ -1,5 +1,12 @@
 List of obstacles and revelations, in reverse chronological order:
 
+# Message queue
+Reasons for process message queue to fill up: [discussion](http://stackoverflow.com/questions/34787776/how-to-deal-with-a-process-message-queue-overflow)   
+How to inspect message queue: [example](https://til.hashrocket.com/posts/286ecd4b2c-inspecting-the-process-message-queue)   
+Message queues building up in multiple processes eat up memory when application runs for large search space.   
+Within callback, information is already propagated to neighbours. There is no need to preserve contents of message queue.
+
+
 # Protocols
 Understanding protocol usage: [explained](http://culttt.com/2016/06/27/what-are-elixir-protocols/)   
 An example given for structures and protocols is:
