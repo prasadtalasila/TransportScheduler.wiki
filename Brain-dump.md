@@ -3,6 +3,16 @@ List of obstacles and revelations, in reverse chronological order:
 # Message queue
 Reasons for process message queue to fill up: [discussion](http://stackoverflow.com/questions/34787776/how-to-deal-with-a-process-message-queue-overflow)   
 How to inspect message queue: [example](https://til.hashrocket.com/posts/286ecd4b2c-inspecting-the-process-message-queue)   
+```
+> send self(), {:error, "this is bad"}
+{:error, "this is bad"}
+> Process.info(self(), :message_queue_len)
+{:message_queue_len, 1}
+> send self(), {:hello, "world"}
+{:hello, "world"}
+> Process.info(self(), :message_queue_len)
+{:message_queue_len, 2}
+```
 Message queues building up in multiple processes eat up memory when application runs for large search space.   
 Within callback, information is already propagated to neighbours. There is no need to preserve contents of message queue.
 
