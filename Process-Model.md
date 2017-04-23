@@ -40,8 +40,8 @@ Post May 2006, the Erlang run-time environment has support for symmetric multipr
 ### References ###
 [Tutorial on Actor model](http://www.brianstorti.com/the-actor-model/)    
 [Detailed overview](http://wiki.c2.com/?ActorsModel)    
-[Difference between KPN and Actor Models](http://stackoverflow.com/questions/9683043/difference-between-kahn-process-network-and-actor-model)    
-
+[Difference between KPN and Actor Models](http://stackoverflow.com/questions/9683043/difference-between-kahn-process-network-and-actor-model)  Summary: KPN is a special case of Actor model    
+[Erlang memory model](https://hamidreza-s.github.io/erlang%20garbage%20collection%20memory%20layout%20soft%20realtime/2015/08/24/erlang-garbage-collection-details-and-why-it-matters.html)    
 
 
 # GenServer
