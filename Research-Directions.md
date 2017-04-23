@@ -4,3 +4,6 @@
 * Elixir has rich Actor libraries. Libraries such as [workerex](https://github.com/sasa1977/workex), [flowex](https://github.com/antonmi/flowex), [exactor](https://github.com/sasa1977/exactor).
 * [flowex](https://github.com/antonmi/flowex) introduces Railway Flow-based Programming to Elixir. More details on railway oriented programming are available from [Scott Wlaschin](https://fsharpforfunandprofit.com/rop/).
 * There are parallels between ROP, diffusion computation and cell model proposed by us.
+* Compare the Pregel/Giraph - think like a vertex model and the Actor model used in TransportScheduler
+* Explain TransportScheduler as a [Bulk Synchronous Parallel](https://en.wikipedia.org/wiki/Bulk_synchronous_parallel) with no synchronization requirement. Clearly articulate the benefit obtained for giving up on the synchronization requirement.
+
