@@ -42,6 +42,7 @@ ETS in-memory DB options - [docs](https://elixirschool.com/lessons/specifics/ets
 
 ### Profiling ###
 [process_info](http://erlang.org/doc/man/erlang.html#process_info-2) for obtaining detailed information about each process    
+See the tools mentioned in this [travis issue](https://github.com/prasadtalasila/TransportScheduler/issues/28)    
 useful libraries - [flame graphs](https://github.com/proger/eflame), [metrics](https://github.com/hahuang65/beaker), see [awesome-elixir debugging suggestions](https://github.com/h4cc/awesome-elixir#debugging)    
 [Event Tracing in Erlang](http://jlouisramblings.blogspot.in/2011/10/using-event-tracer-tool-set-in-erlang.html)    
 [Erlang design principles](http://erlang.org/doc/design_principles/des_princ.html)    
