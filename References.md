@@ -23,7 +23,9 @@ Maru
 Edeliver   
 [repo](https://github.com/boldpoker/edeliver)   
 Environment variables   
-[how-to](http://blog.plataformatec.com.br/2016/05/how-to-config-environment-variables-with-elixir-and-exrm/)
+[how-to](http://blog.plataformatec.com.br/2016/05/how-to-config-environment-variables-with-elixir-and-exrm/)    
+[DevOps in Elixir](https://www.erlang-solutions.com/blog/erlang-elixir-devops-from-the-trenches-why-we-felt-the-need-to-formalize-operational-experience-with-the-beam-virtual-machine.html)    
+
 
 ### Elixir Tutorials ###
 [Crash Course](http://elixir-lang.org/crash-course.html)    
@@ -31,6 +33,9 @@ Erlang in Elixir - [1](http://elixir-lang.org/getting-started/erlang-libraries.h
 Concurrency in Elixir - [GenServer](http://elixir-lang.org/docs/stable/elixir/GenServer.html), [Agent](http://elixir-lang.org/docs/stable/elixir/Agent.html), [tutorial](http://www.akitaonrails.com/2015/11/22/observing-processes-in-elixir-the-little-elixir-otp-guidebook)    
 Erlang Observer tool - [doc](http://erlang.org/doc/man/observer.html), [Guide](http://erlang.org/doc/apps/observer/observer.pdf), [illustration](http://www.akitaonrails.com/2015/11/22/observing-processes-in-elixir-the-little-elixir-otp-guidebook)    
 Polymorphism in Elixir - [Protocols/Behaviors/Processes](https://www.djm.org.uk/posts/elixir-behaviours-vs-protocols-what-is-the-difference/)    
+[Using Erlang Term Storage (ETS)](http://elixir-lang.org/getting-started/mix-otp/ets.html)    
+ETS in-memory DB options - [docs](https://elixirschool.com/lessons/specifics/ets/), [mnesia docs](http://erlang.org/doc/man/mnesia.html), [review](https://blog.codeship.com/elixir-ets-vs-redis/)    
+[Advice on using ETS](http://stackoverflow.com/questions/6918712/erlang-ets-tables-versus-message-passing-optimization-concerns)    
 
 ### Elixir Process Model ###
 [Concurrency in Erlang and Scala: The Actor Model](https://rocketeer.be/articles/concurrency-in-erlang-scala/)
