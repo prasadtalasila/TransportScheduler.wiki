@@ -16,6 +16,36 @@ How to inspect message queue: [example](https://til.hashrocket.com/posts/286ecd4
 Message queues building up in multiple processes eat up memory when application runs for large search space.   
 Within callback, information is already propagated to neighbours. There is no need to preserve contents of message queue.
 
+Testing message queue based on code from: [example](http://eddwardo.github.io/elixir/2015/10/22/elixir-pingpong-table/)
+```
+defmodule Table do
+  def ping do
+    receive do
+      {from, :ping} ->
+        IO.puts 'ping process reached, going to respond with :pong'
+        :timer.sleep(1000)
+        send from, {self(), :pong}
+    end
+    ping
+  end
+
+  def pong do #1
+    receive do
+      {from, :pong} -> #2
+        IO.puts 'pong process reached, going to respond with :ping'
+        :timer.sleep(1000) #4
+        send from, {self(), :ping} #3
+    end
+    pong
+  end
+
+  def start do
+    ping_pid = spawn __MODULE__, :ping, []
+    pong_pid = spawn __MODULE__, :pong, [] #5
+    {ping_pid, pong_pid}
+  end
+end
+``` 
 
 # Protocols
 Understanding protocol usage: [explained](http://culttt.com/2016/06/27/what-are-elixir-protocols/)   
