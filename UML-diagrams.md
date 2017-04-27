@@ -33,3 +33,5 @@ See [example diagram](http://wsmoak.net/2015/10/24/connect-four-elixir-part-2.ht
 
 #### References ####
 1. PlantUML [online server](http://www.plantuml.com/plantuml/uml/SyfFKj2rKt3CoKnELR1Io4ZDoSa70000)
+1. Advice on [Elixir forum](https://elixirforum.com/t/tools-for-software-diagrams/316/18)
+1. [mermaid](http://knsv.github.io/mermaid/) - Text-based diagram editor
