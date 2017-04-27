@@ -26,7 +26,7 @@ See [example diagram](http://wsmoak.net/2015/10/24/connect-four-elixir-part-2.ht
 
 1. Input parser
 1. Network controller
-1. Transit Station
+1. Transit station
+1. Station supervisor
 1. Query collector
 1. User Preference Filter
-1. 
