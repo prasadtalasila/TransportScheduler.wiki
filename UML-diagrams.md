@@ -30,3 +30,6 @@ See [example diagram](http://wsmoak.net/2015/10/24/connect-four-elixir-part-2.ht
 1. Station supervisor
 1. Query collector
 1. User Preference Filter
+
+#### References ####
+1. PlantUML [online server](http://www.plantuml.com/plantuml/uml/SyfFKj2rKt3CoKnELR1Io4ZDoSa70000)
