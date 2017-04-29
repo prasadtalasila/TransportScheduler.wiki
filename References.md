@@ -19,10 +19,8 @@ Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elix
 Maru - [repo](https://github.com/falood/maru), [overview](https://maru.readme.io/docs/overview)    
 
 ### Deployment in Elixir ###
-Edeliver   
-[repo](https://github.com/boldpoker/edeliver)   
-Environment variables   
-[how-to](http://blog.plataformatec.com.br/2016/05/how-to-config-environment-variables-with-elixir-and-exrm/)    
+Edeliver - [repo](https://github.com/boldpoker/edeliver)   
+Environment variables - [how-to](http://blog.plataformatec.com.br/2016/05/how-to-config-environment-variables-with-elixir-and-exrm/)    
 [DevOps in Elixir](https://www.erlang-solutions.com/blog/erlang-elixir-devops-from-the-trenches-why-we-felt-the-need-to-formalize-operational-experience-with-the-beam-virtual-machine.html)    
 
 
