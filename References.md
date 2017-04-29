@@ -1,7 +1,8 @@
 Useful references to the project.    
 
 ### Elixir Libraries ###
-[Compilation on GitHub](https://github.com/h4cc/awesome-elixir)
+[Compilation on GitHub](https://github.com/h4cc/awesome-elixir)    
+[briefly](https://github.com/CargoSense/briefly) - temporary files for an Elixir process    
 
 ### FSMs in Elixir/Erlang ###
 Erlang - [gen_fsm](http://erlang.org/doc/man/gen_fsm.html), [gen_statem](http://erlang.org/doc/man/gen_statem.html)    
@@ -15,9 +16,7 @@ Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elix
 [Swagger](http://petstore.swagger.io/#/pet)  
 
 ### REST API Elixir ###
-Maru    
-[repo](https://github.com/falood/maru)    
-[overview](https://maru.readme.io/docs/overview)    
+Maru - [repo](https://github.com/falood/maru), [overview](https://maru.readme.io/docs/overview)    
 
 ### Deployment in Elixir ###
 Edeliver   
