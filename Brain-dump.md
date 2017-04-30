@@ -1,5 +1,14 @@
 List of obstacles and revelations, in reverse chronological order:
 
+# Maru eaddrinuse
+Problem sometimes encountered when running application on localhost. Means port 8880 assigned is busy.   
+To check process listening on port:
+```
+sudo lsof -i :8880
+```
+# Enum String.break error
+Pops up whenever input data files are not found by the application release. To rectify, copy data directory into relevant path of executable.
+
 # Message queue
 Reasons for process message queue to fill up: [discussion](http://stackoverflow.com/questions/34787776/how-to-deal-with-a-process-message-queue-overflow)   
 How to inspect message queue: [example](https://til.hashrocket.com/posts/286ecd4b2c-inspecting-the-process-message-queue)   
