@@ -22,7 +22,7 @@ This will create the needed folders in the project directory. To add the Maru de
 ```
 Also, in `config.exs`:
 ```elixir
-    config :maru, MyAPP.API,
+    config :maru, API,
        http: [port: 8880]
 ```
 Finally, in shell:
