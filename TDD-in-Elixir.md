@@ -96,7 +96,7 @@ Now, we make tests for `registry.ex`:
 		assert Registry.put(song1) == :ok
 	end
 
-	test "Delete music to player" do
+	test "Delete music from player" do
 		Registry.start_link
 		song1 = {"In The End", "Linkin Park", "Hybrid Theory", "2000"}
 
