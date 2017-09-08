@@ -6,12 +6,12 @@ In this tutorial, we will make an elixir project and follow the TDD rule. The pr
 Elixir provides ExUnit, which is a tool for unit testing on modules. For testing on Maru modules, we will use Maru.Test along with ExUnit. 
 
 This project is a very basic music player which creates a playlist, and you can add and delete music from it.
-
+```shell
     $ mix new mp --module MP
     $ cd mp
-
+```
 This will create the needed folders in the project directory. To add the Maru dependency, we go to `mix.exs` and change the `deps` and `application` functions:
-
+```elixir
     defp deps do
        [ {:maru, "~> 0.11"} ]
     end
@@ -19,20 +19,20 @@ This will create the needed folders in the project directory. To add the Maru de
     def application do
        [ applications: [:maru] ]
     end
-
+```
 Also, in `config.exs`:
-
+```elixir
     config :maru, MyAPP.API,
        http: [port: 8880]
-
+```
 Finally, in shell:
-
+```shell
     $ mix deps.get
-
+```
 This will add the dependency.
 
 We will first start with the test for the Maru router. When the app starts, we want it to display, "Music Player started!". So the corresponding test:
-
+```elixir
     defmodule APITest do
 	
 	use ExUnit.Case, async: true
@@ -42,13 +42,13 @@ We will first start with the test for the Maru router. When the app starts, we w
 		assert "Music Player started!\n" = get("/mp") |> text_response
 	end
     end
-
+```
 Running this should give a failure at this stage:
-
+```shell
     17:52:44.974 [info]  Maru router `Elixir.MyAPP.API` defined in config but not loaded, ignore...
-
+```
 We now make the music player API:
-
+```elixir
     defmodule API do
 	use Maru.Router
 
@@ -59,9 +59,9 @@ We now make the music player API:
 		end
 	end
     end
-
+```
 This will, again, give an error as the `Registry` module has not been made yet. 
-
+```shell
     Generated mp app
 
     10:25:29.978 [info]  Starting Elixir.API with Cowboy on http://127.0.0.1:8880
@@ -83,9 +83,9 @@ This will, again, give an error as the `Registry` module has not been made yet.
     2 tests, 1 failure
 
     Randomized with seed 14499
-
+```
 Now, we make tests for `registry.ex`:
-
+```elixir
     defmodule RegistryTest do
 	use ExUnit.Case
 
@@ -104,9 +104,9 @@ Now, we make tests for `registry.ex`:
 		assert Registry.delete(song1) == :ok
 	end
     end
-
+```
 And this should fail again. We now make the Registry:
-
+```elixir
     defmodule Registry do
 	use GenServer, async: true
 
@@ -146,7 +146,7 @@ And this should fail again. We now make the Registry:
 	end
 
     end	
-
+```
 The Registry module has been implemented using GenServer. The records in this, i.e., the state of the GenServer are maintained by an ETS table. ETS tables are generally used to implement caches in GenServers. Now, the tests should run effectively.
 ```shell
     $ mix compile
