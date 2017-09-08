@@ -1,5 +1,3 @@
-Tutorial on practicing TDD in Elixir language. Do use the macros and module imports feature in the tutorial.
-
 Test Driven Development in Elixir follows the general rule of TDD: RED -> GREEN -> REFACTOR. 
 This means that the tests are written first and run, resulting in a failure. The module is written after this and the tests are run again. This time, the tests are supposed to pass. After this, the code is refactored to make it smaller, faster and more efficient.
 
@@ -150,7 +148,7 @@ And this should fail again. We now make the Registry:
     end	
 
 The Registry module has been implemented using GenServer. The records in this, i.e., the state of the GenServer are maintained by an ETS table. ETS tables are generally used to implement caches in GenServers. Now, the tests should run effectively.
-
+```shell
     $ mix compile
     $ mix test
 
@@ -161,7 +159,7 @@ The Registry module has been implemented using GenServer. The records in this, i
     4 tests, 0 failures
 
     Randomized with seed 707096
-
+```
 After this, the code can be refactored as needed.
 
 
