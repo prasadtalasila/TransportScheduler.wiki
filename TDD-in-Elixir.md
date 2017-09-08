@@ -161,6 +161,34 @@ The Registry module has been implemented using GenServer. The records in this, i
     Randomized with seed 707096
 ```
 After this, the code can be refactored as needed.
+One reason to refactor code is to improve modularity. So we can implement new features for the music player by defining functions in another module and importing them here. We make a new file, `functions.ex`:
 
+```elixir
+    defmodule Functions do
+	def get_name(song) do
+		elem(song, 0)
+	end
 
+	def get_artist(song) do
+		elem(song, 1)
+	end
 
+	def get_genre(song) do
+		elem(song, 2)
+	end
+
+	def get_year(song) do
+		elem(song, 3)
+	end
+    end
+```
+And we import them in the Registry.
+
+```elixir
+    import Functions
+
+    def handle_call({:lookup_song, song}, _from, table) do
+		{:reply, :ets.lookup(get_artist(song)), table}
+    end
+```
+One cycle of TDD has thus been completed. 
