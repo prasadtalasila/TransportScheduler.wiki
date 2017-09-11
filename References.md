@@ -3,6 +3,8 @@ Useful references to the project.
 ### Elixir Libraries ###
 [Compilation on GitHub](https://github.com/h4cc/awesome-elixir)    
 [briefly](https://github.com/CargoSense/briefly) - temporary files for an Elixir process    
+[porcelain](https://github.com/alco/porcelain) - process management in Elixir    
+[dialyxir](https://github.com/jeremyjh/dialyxir) - static type analysis library in Elixir    
 
 ### FSMs in Elixir/Erlang ###
 Erlang - [gen_fsm](http://erlang.org/doc/man/gen_fsm.html), [gen_statem](http://erlang.org/doc/man/gen_statem.html)    
@@ -38,9 +40,12 @@ ETS in-memory DB options - [docs](https://elixirschool.com/lessons/specifics/ets
 [Concurrency in Erlang and Scala: The Actor Model](https://rocketeer.be/articles/concurrency-in-erlang-scala/)
 
 ### Profiling ###
+observer - graphical tool for observing the characteristics of Erlang systems [doc](http://erlang.org/doc/apps/observer/users_guide.html), [tutorial](http://www.akitaonrails.com/2015/11/22/observing-processes-in-elixir-the-little-elixir-otp-guidebook),
+ [observer_cli](https://github.com/zhongwencool/observer_cli), [remote access via SSH](https://mfeckie.github.io/Remote-Profiling-Elixir-Over-SSH/), 
+
 [process_info](http://erlang.org/doc/man/erlang.html#process_info-2) for obtaining detailed information about each process    
 See the tools mentioned in this [travis issue](https://github.com/prasadtalasila/TransportScheduler/issues/28)    
-useful libraries - [flame graphs](https://github.com/proger/eflame), [metrics](https://github.com/hahuang65/beaker), see [awesome-elixir debugging suggestions](https://github.com/h4cc/awesome-elixir#debugging)    
+useful libraries - [flame graphs](https://github.com/proger/eflame), [benchfella](https://github.com/alco/benchfella), [metrics](https://github.com/hahuang65/beaker), see [awesome-elixir debugging suggestions](https://github.com/h4cc/awesome-elixir#debugging)    
 [Event Tracing in Erlang](http://jlouisramblings.blogspot.in/2011/10/using-event-tracer-tool-set-in-erlang.html)    
 [Erlang design principles](http://erlang.org/doc/design_principles/des_princ.html)    
 [Erlang efficiency guide](http://erlang.org/doc/efficiency_guide/introduction.html)    
