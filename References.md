@@ -2,13 +2,15 @@ Useful references to the project.
 
 ### Elixir Libraries ###
 [Compilation on GitHub](https://github.com/h4cc/awesome-elixir)    
+[workex](https://github.com/sasa1977/workex) - message load control for an Elixir process    
 [briefly](https://github.com/CargoSense/briefly) - temporary files for an Elixir process    
 [porcelain](https://github.com/alco/porcelain) - process management in Elixir    
 [dialyxir](https://github.com/jeremyjh/dialyxir) - static type analysis library in Elixir    
 
 ### FSMs in Elixir/Erlang ###
+[FSM](https://github.com/sasa1977/fsm) - an FSM inside Genserver    
 Erlang - [gen_fsm](http://erlang.org/doc/man/gen_fsm.html), [gen_statem](http://erlang.org/doc/man/gen_statem.html)    
-Elixir - [gen_fsm wrapper](https://github.com/pavlos/gen_fsm), [functional FSM](https://github.com/sasa1977/fsm)    
+Elixir - [functional FSM](https://github.com/sasa1977/fsm), gen_state_machine[github](https://github.com/antipax/gen_state_machine), [ppt](https://github.com/antipax/gen_state_machine), [gen_fsm wrapper](https://github.com/pavlos/gen_fsm)     
 Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elixir-part-1), [2](https://isotope11.com/blog/a-tour-of-finite-state-machines-in-elixir-part-2)    
 
 ### RESTful API Implementation ###
