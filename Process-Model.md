@@ -55,6 +55,8 @@ We use the Elixir provided API for building generic servers (called GenServer), 
 + For call/2 requests, we implement a handle_call/3 callback
 + For cast/2 requests, we implement a handle_cast/2 callback
 
+Also see a helpful library named [exactor](https://github.com/sasa1977/exactor) for utilizing Genserver functionality. If we want to utilize FSM functionality inside Genserver, use [FSM](https://github.com/sasa1977/fsm) module.
+
 # GenStateMachine
 Refer: [GenStateMachine](https://hexdocs.pm/gen_state_machine/GenStateMachine.html)
 
