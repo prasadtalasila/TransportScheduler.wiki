@@ -1,4 +1,4 @@
-# Elixir Application Profiling
+# Elixir Application Profiling using Erlang Profiling tools
 Through Erlang bindings many of Erlang's profiling tools can be used in elixir applications to find bottlenecks.
 
 | Tool | Results | Size of Result | Effects on Program Execution Time | Records Number of Calls | Records Execution Time | Records Called by | Records Garbage Collection |
@@ -42,7 +42,7 @@ It is also possible to monitor only select processes.
 For Example to profile the Process messaging benchmarks with fprof one can either use
 
 ```shell
-mix profile.fprof --caller --details -e SB.runner\(10,\"a\"\)
+mix profile.fprof -e SB.runner\(10,\"a\"\)
 ```
 
 or  
@@ -57,11 +57,21 @@ end
 :fprof.analyse([totals: true, details: true ])
 ```
 
+Note:Output of the Example has not been included due to high size (exceeds hundred lines).
+Extra filtering (parser) will be needed to filter out erlang specific function calls from the generated profile.
+
 ### eprof  
 eprof provides time information of each function used in the program. No call graph is produced, but eprof has considerable less impact on the program it profiles.
 
 Usage:  
 On can use ExProf which is an Elixir wrapper around eprof.
+
+Add the dependency to mix.exs
+```elixir
+{:exprof, "~> 0.2.0"},
+```
+
+Then define a mix task
 
 ```elixir
 defmodule Mix.Tasks.Profile do
@@ -76,10 +86,73 @@ defmodule Mix.Tasks.Profile do
 end
 ```
 
-Preliminary Profiling with cover or cprof
+The benchmark can be obtained with mix profile.
 
-If the program is too large to be profiled by fprof or eprof, the cover and cprof tools can be used to locate code parts that are to be more thoroughly profiled using fprof or eprof. cover provides execution counts per line per process, with less overhead than fprof. Execution counts can, with some caution, be used to locate potential performance bottlenecks.
+Note: Again erlang specific functions are also included in the profile hence will need to parsed out to obtain a cleaner elixir specific output.
 
-cprof is the most lightweight tool, but it only provides execution counts on a function basis (for all processes, not per process).
+# cprof and cover (Needs to be expanded upon)
+If the program is too large to be profiled by fprof or eprof, the cover and cprof tools can be used to locate code parts that are to be more thoroughly profiled using fprof or eprof. 
 
-Usage:
+cover provides execution counts per line per process, with less overhead than fprof. Execution counts can, with some caution, be used to locate potential performance bottlenecks.
+
+cprof is the most lightweight tool, but it only provides execution counts on a function basis (for all processes, not per process)
+
+
+# FlameGraphs for profiling
+Add the dependency to mix.exs in the project root
+
+```elixir
+{ :eflame, ~r/.*/, git: "https://github.com/proger/eflame.git", compile: "rebar compile"}
+```
+
+If rebar is not installed
+
+```shell
+sudo apt install rebar
+```
+
+Get the dependency with
+```shell
+mix deps.get
+```
+
+To use eflame to get the flame graph follow the steps given below.  
+1. Generating stacks.out
+```elixir
+:eflame.apply(&function_to_be_profiled/number_of_function_parameters, [])
+```
+
+For example:
+
+```elixir 
+def run_profile do
+    SB.runner(10,"a")
+end
+
+:eflame.apply(&run_profile/0,[])
+```
+
+2. Generating the Flame graph (FlameGraphProfile.svg)
+```shell
+cat stacks.out | sort | uniq -c | sort -n -k1 | sort -k2 | awk '{print $2, "", $1}' > stacks.out
+perl -pi -e 's#eflame:apply/5;rebar_core:process_commands/2;##' stacks.out
+perl -pi -e 's#rebar_core:execute/.;##g' stacks.out
+perl -pi -e 's#rebar_core:process_dir.?/.;##g' stacks.out
+perl -pi -e 's#rebar_core:process_each/.;##g' stacks.out
+perl -pi -e 's#rebar_core:run_modules\w*/.;##g' stacks.out
+perl -pi -e 's#lists:\w+/.;##g' stacks.out
+perl -pi -e 's#/\d+;#;#g' stacks.out
+perl -pi -e 's#io_lib_pretty:[^;]+;##g' stacks.out
+cat stacks.out | sort -k1 | flamegraph.pl --width=1430 > FlameGraphProfile.svg
+```
+
+Note: flamegraph.pl is available at https://github.com/proger/eflame
+
+To view the generated FlameGraph open FlameGraphProfile.svg  
+
+# Other Profiling tools (Usage in the project yet to be explored and explained)
+benchfella  
+observer_cli
+
+
+
