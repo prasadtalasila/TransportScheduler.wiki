@@ -46,6 +46,7 @@ observer - graphical tool for observing the characteristics of Erlang systems [d
  [observer_cli](https://github.com/zhongwencool/observer_cli), [remote access via SSH](https://mfeckie.github.io/Remote-Profiling-Elixir-Over-SSH/), 
 
 [process_info](http://erlang.org/doc/man/erlang.html#process_info-2) for obtaining detailed information about each process    
+[elixometer](https://github.com/pinterest/elixometer) - metrics generation library, see tutorials -[1](https://alexgaribay.com/2016/02/27/using-elixometer-with-phoenix/), [2](https://medium.com/@mschae/measuring-your-phoenix-app-d63a77b13bda)    
 See the tools mentioned in this [travis issue](https://github.com/prasadtalasila/TransportScheduler/issues/28)    
 useful libraries - [flame graphs](https://github.com/proger/eflame), [benchfella](https://github.com/alco/benchfella), [metrics](https://github.com/hahuang65/beaker), see [awesome-elixir debugging suggestions](https://github.com/h4cc/awesome-elixir#debugging)    
 [Event Tracing in Erlang](http://jlouisramblings.blogspot.in/2011/10/using-event-tracer-tool-set-in-erlang.html)    
