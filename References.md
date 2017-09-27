@@ -27,6 +27,11 @@ Edeliver - [repo](https://github.com/boldpoker/edeliver)
 Environment variables - [how-to](http://blog.plataformatec.com.br/2016/05/how-to-config-environment-variables-with-elixir-and-exrm/)    
 [DevOps in Elixir](https://www.erlang-solutions.com/blog/erlang-elixir-devops-from-the-trenches-why-we-felt-the-need-to-formalize-operational-experience-with-the-beam-virtual-machine.html)    
 
+### Testing in Elixir ###
+[Advice on mocks by Jose Valim](http://blog.plataformatec.com.br/2015/10/mocks-and-explicit-contracts/)    
+[mox](https://github.com/plataformatec/mox) - Mocks and explicit contracts in Elixir    
+[bypass](https://github.com/pspdfkit-labs/bypass) - HTTP mock library    
+
 
 ### Elixir Tutorials ###
 [Crash Course](http://elixir-lang.org/crash-course.html)    
