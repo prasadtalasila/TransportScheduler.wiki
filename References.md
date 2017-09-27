@@ -29,6 +29,7 @@ Environment variables - [how-to](http://blog.plataformatec.com.br/2016/05/how-to
 
 ### Testing in Elixir ###
 [Advice on mocks by Jose Valim](http://blog.plataformatec.com.br/2015/10/mocks-and-explicit-contracts/)    
+ExUnit - built-in unit testing library [docs](https://hexdocs.pm/ex_unit/ExUnit.html)    
 [mox](https://github.com/plataformatec/mox) - Mocks and explicit contracts in Elixir    
 [bypass](https://github.com/pspdfkit-labs/bypass) - HTTP mock library    
 
@@ -42,6 +43,8 @@ Polymorphism in Elixir - [Protocols/Behaviors/Processes](https://www.djm.org.uk/
 [Using Erlang Term Storage (ETS)](http://elixir-lang.org/getting-started/mix-otp/ets.html)    
 ETS in-memory DB options - [docs](https://elixirschool.com/lessons/specifics/ets/), [mnesia docs](http://erlang.org/doc/man/mnesia.html), [review](https://blog.codeship.com/elixir-ets-vs-redis/)    
 [Advice on using ETS](http://stackoverflow.com/questions/6918712/erlang-ets-tables-versus-message-passing-optimization-concerns)    
+EEx - Embedded Elixir, to be used for obtaining station transit time functions from another module at run time [docs](https://hexdocs.pm/eex/EEx.html)    
+
 
 ### Elixir Process Model ###
 [Concurrency in Erlang and Scala: The Actor Model](https://rocketeer.be/articles/concurrency-in-erlang-scala/)
