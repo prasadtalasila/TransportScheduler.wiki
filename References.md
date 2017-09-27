@@ -6,6 +6,11 @@ Useful references to the project.
 [briefly](https://github.com/CargoSense/briefly) - temporary files for an Elixir process    
 [porcelain](https://github.com/alco/porcelain) - process management in Elixir    
 [dialyxir](https://github.com/jeremyjh/dialyxir) - static type analysis library in Elixir    
+[metrix](https://github.com/rwdaigle/metrix) - Elixir library to log custom application metrics    
+[statsd](https://github.com/etsy/statsd) - Metrics aggregation server    
+[graphite](https://github.com/graphite-project/graphite-web) - stats visualization server    
+[graphite-statsd](https://github.com/graphite-project/docker-graphite-statsd) - a combined statsd and graphite docker container    
+
 
 ### FSMs in Elixir/Erlang ###
 [FSM](https://github.com/sasa1977/fsm) - an FSM inside Genserver    
