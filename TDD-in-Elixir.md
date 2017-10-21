@@ -1,6 +1,7 @@
 Test Driven Development in Elixir follows the general rule of TDD: RED -> GREEN -> REFACTOR. 
 This means that the tests are written first and run, resulting in a failure. The module is written after this and the tests are run again. This time, the tests are supposed to pass. After this, the code is refactored to make it smaller, faster and more efficient.
 
+#Maru Tutorial
 In this tutorial, we will make an elixir project and follow the TDD rule. The project uses **Maru**, which is a RESTful API for Elixir. This will help in understanding Maru better.
 
 Elixir provides **ExUnit**, which is a tool for unit testing on modules. For testing on Maru modules, we will use Maru.Test along with ExUnit. 
