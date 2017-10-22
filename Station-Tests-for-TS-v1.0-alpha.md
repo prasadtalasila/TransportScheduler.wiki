@@ -11,7 +11,8 @@ The ```src_station``` and ```dst_station``` are set to 0 and 1, which are simpli
 
 The states are initialised by the ```StationStruct``` module, which takes a fairly large number of variables to keep track of the state of the station, and a typical state of a station can get large depending on the schedule. We initialise some variables in the StationStruct, so as to meet the necessities in the assertions. Following is the StationStruct we have used as a simplistic convention:
 
-```stationState = %StationStruct{loc_vars: %{"delay": 0.38,
+```
+stationState = %StationStruct{loc_vars: %{"delay": 0.38,
 			"congestion": "low", "disturbance": "no"},
 			schedule: [%{vehicleID: "100", src_station: 1, mode_of_transport: "bus", 
 			dst_station: 2, dept_time: 25000, arrival_time: 35000}], 
