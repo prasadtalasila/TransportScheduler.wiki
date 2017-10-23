@@ -43,7 +43,7 @@ The ```congestion_delay``` is calculated using a function, and so testing if it 
 
 The tests for the Station module are expressed in the Arrange, Act, Assert and Tear down format
 
-### 4. Receive an itinerary search query
+#### Test 4. Receive an itinerary search query
 
 - Arrange: Create a station process with the required station state and define the mocked modules 
   
@@ -53,7 +53,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The Station process.
 
-### 5. Send completed search query to neighbours
+#### Test 5. Send completed search query to neighbours
 
 - Arrange: Create a station and a neighbour station process with the required station states and define the mocked modules 
   
@@ -63,7 +63,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The Station and neighbour station process.
 
-### 6. Does not forward itineraries with potential self-loops
+#### Test 6. Does not forward itineraries with potential self-loops
 - Arrange: Create a station and a neighbour station process with the required station states and define the mocked modules 
   
 - Act: Send a partially processed query (that will lead to a self loop) to the station process.  
@@ -72,7 +72,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The Station and neighbour station process.
 
-### 7. Does not forward stale queries
+#### Test 7. Does not forward stale queries
 - Arrange: Create a station and a neighbour station process with the required station states and define the mocked modules 
   
 - Act: Send a partially processed query (that has gone stale) to the station process.  
@@ -81,7 +81,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The Station and neighbour station process.
 
-### 8. Does not forward incorrect queries
+#### Test 8. Does not forward incorrect queries
 - Arrange: Create a station and a neighbour station process with the required station states and define the mocked modules 
   
 - Act: Send an incorrect partially processed query (eg: query that should've been forwarded to station x arriving at station y) to the station process.  
@@ -90,7 +90,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The Station and neighbour station process.
 
-### 9. The correct itinerary is forwarded to the next station
+#### Test 9. The correct itinerary is forwarded to the next station
 - Arrange: Create a station and a Mock neighbour station process with the required station states and define the mocked modules 
   
 - Act: Send a partially processed query to the station process.  
@@ -99,7 +99,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The Station and Mock neighbour station process.
 
-### 10. Does not forward incorrect queries
+#### Test 10. Does not forward incorrect queries
 - Arrange: Create a station process with the required station states and define the mocked modules 
   
 - Act: Send a terminal partially processed query (eg: query is sent to the destination station) to the station process.  
