@@ -192,3 +192,7 @@ And we import them in the Registry.
     end
 ```
 One cycle of TDD has thus been completed. 
+
+
+### References ###
+1. [ExUnit cheatsheet](http://blog.lucidsimple.com/2016/01/31/exunit-cheat-sheet.html)    
