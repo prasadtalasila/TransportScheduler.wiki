@@ -1,4 +1,62 @@
-The tests for the Station module in for TS-v1.0-alpha were made using the TDD model for Elixir. The dependencies used were ExUnit and Mox. 
+The tests for the Station module in for TS-v1.0-alpha were made using the TDD model for Elixir. The dependencies used were ExUnit and Mox.
+
+#### Mox
+Mox is a library for defining concurrent mocks in Elixir. It follows the following principles.
+
+1. No ad-hoc mocks. You can only create mocks based on behaviours.
+2. No dynamic generation of modules during tests. Mocks are preferably defined in your test_helper.exs or in a setup_all block and not per test.
+3. Concurrency support. Tests using the same mock can still use async: true.
+4. Rely on pattern matching and function clauses for asserting on the input instead of complex expectation rules.
+
+Roughly speaking elixir behaviours can be said to analogous to java interfaces. Behaviours consists of function declarations without the implementation. They can be said to define a contract that any module implementing that behaviour should adhere to.
+
+For example
+
+```elixir
+defmodule TS.Registry do
+  @callback lookup_code( String.t() ) :: pid()
+  @callback check_active( map() ) :: boolean()
+end
+```
+
+To define a mock based on a behaviour say TS.Registry
+```elixir
+Mox.defmock(MockRegistry, for: TS.Registry)
+```
+
+It is recommended that the definition of a Mock is done either in ```test_helper.exs``` or the ```setup_all/0``` block of the tests.
+
+To use the Mocks in the tests
+```elixir
+import Mox
+test "invokes add and mult" do
+  test_proc = self()
+
+  MockRegistry
+  |> expect(:check_active, fn x -> true end)
+  |> expect(:check_active,2, fn x ->  false end)
+
+  assert MockRegistry.lookup("a") == true
+  assert MockRegistry.lookup("a") == false
+  assert MockRegistry.lookup("a") == false
+end
+```
+
+One can define expectation on the Mock using expect.
+```
+expect(mock, name, n \\ 1, code)
+    Defines that the name in mock with arity given by code will be invoked n times
+```
+
+
+For functionality similiar to a stub one can use
+
+```
+stub(mock, name, code)
+    Defines that the name in mock with arity given by code can be invoked zero or many times
+```
+
+For a more detailed overview on the functionality of Mox refer to [https://hexdocs.pm/mox/Mox.html](https://hexdocs.pm/mox/Mox.html).
 
 MockRegister and MockCollector are the mocks created for TS.Registry and TS.Collector respectively.
 
