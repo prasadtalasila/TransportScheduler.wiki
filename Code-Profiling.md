@@ -1,4 +1,4 @@
-# Elixir Application Profiling using Erlang Profiling tools
+## Elixir Application Profiling using erlang profiling tools
 Through Erlang bindings many of Erlang's profiling tools can be used in elixir applications to find bottlenecks.
 
 | Tool | Results | Size of Result | Effects on Program Execution Time | Records Number of Calls | Records Execution Time | Records Called by | Records Garbage Collection |
@@ -8,7 +8,7 @@ Through Erlang bindings many of Erlang's profiling tools can be used in elixir a
 |cover | Per module to screen/file | Small | Moderate slowdown | Yes, per line | No | No | No |
 |cprof | Per module to caller | Small | Small slowdown | Yes | No | No | No |
 
-### fprof  
+### 1.fprof  
 fprof provides the most detailed information about where the program time is spent, but it significantly slows down the program it profiles. fprof measures the execution time for each function, both own time, that is, how much time a function has used for its own execution, and accumulated time, that is, including called functions. The values are displayed per process. You also get to know how many times each function has been called.
 
 Usage:  
@@ -60,7 +60,7 @@ end
 Note:Output of the Example has not been included due to high size (exceeds hundred lines).
 Extra filtering (parser) will be needed to filter out erlang specific function calls from the generated profile.
 
-### eprof  
+### 2.eprof  
 eprof provides time information of each function used in the program. No call graph is produced, but eprof has considerable less impact on the program it profiles.
 
 Usage:  
@@ -90,7 +90,7 @@ The benchmark can be obtained with mix profile.
 
 Note: Again erlang specific functions are also included in the profile hence will need to parsed out to obtain a cleaner elixir specific output.
 
-# cprof and cover (Needs to be expanded upon)
+### 3.cprof and cover (Needs to be expanded upon)
 If the program is too large to be profiled by fprof or eprof, the cover and cprof tools can be used to locate code parts that are to be more thoroughly profiled using fprof or eprof. 
 
 cover provides execution counts per line per process, with less overhead than fprof. Execution counts can, with some caution, be used to locate potential performance bottlenecks.
@@ -98,7 +98,7 @@ cover provides execution counts per line per process, with less overhead than fp
 cprof is the most lightweight tool, but it only provides execution counts on a function basis (for all processes, not per process)
 
 
-# FlameGraphs for profiling
+### 4.FlameGraphs for profiling
 Add the dependency to mix.exs in the project root
 
 ```elixir
@@ -150,6 +150,26 @@ Note: flamegraph.pl is available at https://github.com/proger/eflame
 
 To view the generated FlameGraph open FlameGraphProfile.svg  
 
+### 5.observer_cli
+observer_cli replicates the GUI interface of the erlang observer module in the command line interface of elixir's interactive shell (iex). It provides a command line display of system information, application supervisor trees, process information, ETS tables and Mnesia tables.
+
+To use the tool First add it to the dependencies.
+
+```elixir
+# mix.exs
+def deps do
+     [{:observer_cli, "~> 1.1.0"}]
+   end
+   def application do
+     [applications: [:observer_cli]]
+  end
+```
+
+Open elixir interactive shell using ```iex -S mix``` and run ```:observer_cli.start()```.
+For more information refer to [https://github.com/zhongwencool/observer_cli](https://github.com/zhongwencool/observer_cli).
+
+
+## Pure elixir based profiling tools  
 
 ### Benchfella
 Benchfella is a profiling tool that can be used to find the time taken for the code snippets to run. The submitted code snippet is run for a huge number of iterations ( default 500000 ) and the average time taken for the code snippet is given in the output. The syntax to use this tool is quite similar to the ExUnit test syntax as it can be seen below.
@@ -240,9 +260,6 @@ $ open bench/graphs/index.html
 
 It also offers functionality similar to the ExUnit `setup all/0` and `setup/0` for any operations to be run before the tests.
 for more information on the usage refer [https://github.com/alco/benchfella](https://github.com/alco/benchfella)
-
-# Other Profiling tools (Usage in the project yet to be explored and explained) 
-observer_cli
 
 
 
