@@ -81,21 +81,21 @@ The itineraries are set according to the needs of the tests.
 Detailed description of each test is given below:
 
 #### Test 1: Storing the given state
-- Arrange: Start a supervised Station process having pid as ```station```.
-- Act: Update the state of the station by using the function ```Station.update/2```. The state of the station is represented by a StationStruct.
+- Arrange: Start a supervised Station process having pid as ```station``` with the station state.
+- Act: The state of the station is represented by a StationStruct.
 - Assert: Assert the value of several of the new variables which were updated earlier, such as ```delay```. 
 The ```congestion_delay``` is calculated using a function, and so testing if it is calculated correctly is a good way of testing this functionality. The function used here is ```Station.get_vars/1```.
 - Tear-down: As it is a supervised process, the tear-down is done automatically, and the Station process is stopped when the test is finished.
 
 #### Test 2: Retrieving the given state
-- Arrange: Start a supervised Station process having pid as ```station```.
-- Act: Update the state of the station by using the function ```Station.update/2```. The StationStruct here is kept different than that in test 1 for better testing purposes.
+- Arrange: Start a supervised Station process having pid as ```station``` with the station state.
+- Act: The StationStruct here is kept different than that in test 1 for better testing purposes.
 - Assert: Assert the value of several of the updated variables in the state. The function ```Station.get_vars/1``` is tested more comprehensively.
 - Tear-down: As it is a supervised process, the tear-down is done automatically, and the Station process is stopped when the test is finished.
 
 #### Test 3: Updating the given state
-- Arrange: Start a supervised Station process having pid as ```station```.
-- Act: The state of the station is set by a particular StationStruct (see the section on Queries and States) initially as in the previous tests, and then updated using ```Station.update/2```. 
+- Arrange: Start a supervised Station process having pid as ```station``` with the station state.
+- Act: Update the state using ```Station.update/2```. 
 - Assert: Assert the value of several of the updated variables in the state. The function ```Station.get_vars/1``` is used.
 - Tear-down: As it is a supervised process, the tear-down is done automatically, and the Station process is stopped when the test is finished.
 
