@@ -1,5 +1,3 @@
-## Proposed Architecture for TS-v1.0-alpha:  
-
 The architecture for TS-v1.0-alpha is a refactored version of the architecture of the previous version. There are a few changes in the modules and their interactions with each other. The architecture is described in detail below:
 
 ### Stations:
