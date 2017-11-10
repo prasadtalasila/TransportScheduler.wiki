@@ -27,12 +27,10 @@ This structure can have more local variables in future. At present, we read the 
 The above mentioned State of the station (thread) needs to be set by the station(thread) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating thread through GenServer. It is appropriate to create one GenServer for one station graph.
 
 Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, schedule is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station.
-
-##### Updates for v1.0-alpha:
  
-* To decouple the station for its various dependencies all dependency modules have to be explicitly passed to the Station at the time of initialization. This helps in giving a more logical and independent view of the station functionality while facilitating a more streamlined testing paradigm.
+To decouple the station for its various dependencies all dependency modules have to be explicitly passed to the Station at the time of initialization. This helps in giving a more logical and independent view of the station functionality while facilitating a more streamlined testing paradigm.
 
-* Addition of qid: ```qid``` or query_id is an element that has been added to the query map as:
+Addition of qid: ```qid``` or query_id is an element that has been added to the query map as:
 ```elixir
 query = [%{qid: "0300", src_station: 0, dst_station: 3, day: 0, arrival_time: 0}]
 ```
@@ -54,11 +52,9 @@ The input parser has to read these files into the RAM and keep the data in a pro
 
 The TS.Registry module is the adaptation of the NetworkConstructor in this architecture. 
 
-As in the previous architecture, we use a station network constructor (NC) to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station network constructor (NC) keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
+As in the previous architecture, we use a station network constructor to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station network constructor keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
 
-##### Updates for TS-v1.0-alpha:
-
-* The NetworkConstructor basically acts as the interface between the ets tables of the applications ( station code -> pid table, active query table, QC pid table), hence all interaction with these tables by other modules occur through the functions defined by the Registry behavior which the NetworkConstructor Implements.
+The Network Constructor basically acts as the interface between the ets tables of the applications ( station code -> pid table, active query table, QC pid table), hence all interaction with these tables by other modules occur through the functions defined by the Registry behavior which the Network Constructor Implements.
 
 ### UC and UQC
 
