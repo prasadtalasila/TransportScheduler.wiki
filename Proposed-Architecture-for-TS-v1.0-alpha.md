@@ -66,6 +66,8 @@ Transport network along with station network constructor (NC) is in a module. Th
 
 The sequence of calls for a typical user query are numbered on the given diagram. A brief explanation of this sequence is given below.
 
+[[images/network-module-with-api.png]]
+
 User web application makes a UQC API call giving a request for itinerary search query.
 
 1. The formatted query is forwarded to NC.
