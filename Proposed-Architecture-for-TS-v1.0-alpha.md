@@ -49,7 +49,9 @@ The TS.Registry module is the adaptation of the NetworkConstructor in this archi
 
 As in the previous architecture, we use a station network constructor to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The station network constructor keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
 
-The Network Constructor basically acts as the interface between the ets tables of the applications ( station code -> pid table, active query table, QC pid table), hence all interaction with these tables by other modules occur through the functions defined by the Registry behavior which the Network Constructor Implements.
+The Network constructor implements the Registry behavior by maintaining ets tables that keep track of the queries and the spawned station processes. These include:
+* Active stations table (station_code -> pid): It maps each station_code with the corresponding pid of the station, with the key as station_code.
+* Active queries table (qid -> active -> qc_pid): For each query, it maps the qid of the query with a boolean variable field indicating if the query is active or inactive and to the pid of the corresponding pid of the query collector, with the key as qid.
 
 ### UC and UQC
 
@@ -57,21 +59,28 @@ The Update Controller (UC) and the User Query Controller (UQC) would be the APIs
 
 Queries from the user requesting updates in the schedules of the stations would also be handled by the UC.
 
+### Query Collector
+
+For each query there would be a corresponding query collector. The query collector collects any completed itineraries until a particular number of itineraries is reached. The query is then declared stale by the query collector, which it implements by changing the corresponding active entry in the Active queries table in the Registry.
+
+The query collector then forwards all collected itineraries to the UQC.
+
 ### The Complete Application
 
-Transport network along with station network constructor (NC) is in a module. The NC process is responsible for receiving external inputs and passing along the necessary messages/queries/state to station processes. Two external processes exist to provide an application program interface (API). User query controller (UQC) is the process that implements API for user queries. It receives user queries in the form of API calls and passes formatted queries to NC. NC in turn uses the transport network to find a set of travel itineraries. The identified travel itineraries are forwarded to UQC to be ultimately handed over to the user as a result of API call.
+The application starts with the Network Constructor spawning all the stations and storing their codes and pids in the Active stations table. 
 
-The sequence of calls for a typical user query are numbered on the given diagram. A brief explanation of this sequence is given below.
+The user enters a query in the API. Following is the computation process for the query:
 
-[[images/network-module-with-api.png]]
+* If the query requests information or changes regarding a station process, it is handled by the UC. These can include:
+1. Schedule: Getting a station's schedule, adding to a station's schedule, updating a station's schedule.
+2. State: Getting a station's state, updating a station's state.
+3. Create: Creating a new station.
 
-User web application makes a UQC API call giving a request for itinerary search query.
-
-1. The formatted query is forwarded to NC.
-2. NC identifies the corresponding process for the source station (labeled as S in the figure) and hands over the query.
-3. Steps 4a-4h follow the time-domain Dijkstra to find a set of all possible itineraries. The set of possible itineraries are collected at destination (the Query Collector).
-4. Destination forwards the itineraries to NC.
-5. NC forwards the results to UQC
-5. UQC forwards the results to user.
-
-The UC is responsible for updating the state of stations. UC forwards the updates to NC which hands over the updates to the respective station processes.
+* If the query requests a search on the schedules, it is handled by the UQC. The full process entails the following process:
+1. A query collector (QC) is spawned for the query, and the qid of the query, along with the pid of the query collector is stored in the Active query ets table in the Registry along with the active field being marked as true.
+2. The Registry looks up the corresponding process for the source station in the Active stations table, and hands over the query to it.
+3. The query is forwarded to other stations, identified by the Time-Domain Dijkstra algorithm, and each station updates the itinerary it receives along the way.
+4. The QC collects all completed itineraries, and declares the query stale after collecting a particular number of itineraries.
+5. The itineraries are then forwarded to the Registry.
+6. The Registry forwards the itineraries to the UQC.
+7. The UQC forwards the results to the user. 
