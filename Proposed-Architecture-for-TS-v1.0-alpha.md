@@ -69,7 +69,7 @@ The query collector then forwards all collected itineraries to the UQC.
 
 The interactions of all modules are briefly described in the following diagram:
 
-![Proposed Architecture](https://pasteboard.co/GTzDfPq.png)
+[[/images/architecture.png|alt = proposed-architecture-ts-v1.0-alpha]]
 
 The application starts with the Network Constructor (NC) spawning all the stations and storing their codes and pids in the Active stations table. 
 
