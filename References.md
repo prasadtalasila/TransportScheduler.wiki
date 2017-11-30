@@ -3,6 +3,8 @@ Useful references to the project.
 ### Elixir Libraries ###
 [Compilation on GitHub](https://github.com/h4cc/awesome-elixir)    
 [workex](https://github.com/sasa1977/workex) - message load control for an Elixir process    
+[flowex](https://github.com/antonmi/flowex) - module for flow-based programming and railway oriented programming    
+[gen_stage](https://github.com/elixir-lang/gen_stage) - specification for exchanging events between producers and consumers. Also see [flow](https://github.com/elixir-lang/flow)    
 [briefly](https://github.com/CargoSense/briefly) - temporary files for an Elixir process    
 [porcelain](https://github.com/alco/porcelain) - process management in Elixir    
 [dialyxir](https://github.com/jeremyjh/dialyxir) - static type analysis library in Elixir    
@@ -12,6 +14,8 @@ statsd clients in Elixir - [statix](https://github.com/lexmag/statix), [ex_stats
 [graphite-statsd](https://github.com/graphite-project/docker-graphite-statsd) - a combined statsd and graphite docker container    
 [metrix](https://github.com/rwdaigle/metrix) - Elixir library to log custom application metrics    
 [sentry](https://github.com/getsentry/sentry) - crash reporting and aggregation platform [docs](https://docs.sentry.io/)    
+[exq](https://github.com/akira/exq) - job management library    
+Rate limiters - [review](https://medium.com/learn-elixir/messages-overwhelming-b004fbdcaa2a), [ex_rated](https://github.com/grempe/ex_rated) and [hammer](https://github.com/ExHammer/hammer)    
 
 ### FSMs in Elixir/Erlang ###
 [FSM](https://github.com/sasa1977/fsm) - an FSM inside Genserver    
