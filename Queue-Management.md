@@ -41,6 +41,42 @@ Workex also provides a maximum queue limit for limiting the size of the buffer.
 Workex.start_link(__MODULE__, args, max_size: 100)
 ```
 ```max_size``` doesn't work with ```Workex.Dict```.
+
 Documentation for Workex is available at [Workex Docs](https://hexdocs.pm/workex/Workex.html)
+
+## Rate Limiters
+
+Rate limiters provide a limit on the maximum number of actions that can be performed in a specific time period. These actions can be per-user or per-process. Following libraries provide this functionality in Elixir:
+
+### ExRated
+
+As mentioned by the creators, "ExRated is an OTP GenServer process that allows you to rate limit calls to something like an external API". This is managed through the ```ExRated.check_rate/3``` function, which takes 3 arguments, the ```bucket_name```(String), ```scale```(Integer) and ```limit```(Integer), which specify the name of the bucket, the time in milliseconds the bucket is valid for and the number of actions that you want to limit to in the specified time limit.
+
+```elixir
+ExRated.check_rate("uqc_bucket", 10_000, 5)
+# Call inspect_bucket/3 to check on the current status of actions
+ExRated.inspect_bucket("uqc_bucket", 10_000, 5) # Takes the same parameters
+# Finally, delete the bucket
+ExRated.delete_bucket("uqc_bucket")
+```
+
+Refer to [ExRated GitHub](https://github.com/grempe/ex_rated) for more.
+
+### Hammer
+
+Hammer also uses the concept of buckets as in ExRated. The Hammer rate-limiter employs the following functions to do its job:
+- ```check_rate(id::string, scale_ms::integer, limit::integer)```
+- ```inspect_bucket(id::string, scale_ms::integer, limit::integer)```
+- ```delete_buckets(id::string)```
+- ```make_rate_checker(id_prefix, scale_ms, limit)```
+
+It is used in roughly the same way:
+```elixir
+# The userid is preferably a unique combination which will limit
+# the number of actions which the user can perform to
+# 10 in a period of 60,000 milliseconds
+Hammer.check_rate("userid", 60_000, 10)
+```
+
 
 
