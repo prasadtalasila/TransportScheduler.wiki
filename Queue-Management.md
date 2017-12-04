@@ -78,5 +78,6 @@ It is used in roughly the same way:
 Hammer.check_rate("userid", 60_000, 10)
 ```
 
+Tutorial on Hammer: [Hammer tutorial](https://hexdocs.pm/hammer/tutorial.html)
 
 
