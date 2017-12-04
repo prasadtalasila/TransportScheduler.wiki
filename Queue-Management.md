@@ -22,7 +22,7 @@ garbage_collection: [
 A more detailed analysis of the performance of an Elixir application with respect to message queue sizes is given at:
 [Messages Overwhelming](https://medium.com/learn-elixir/messages-overwhelming-b004fbdcaa2a)
 
-#### Faster Processing of Message Queue
+## Faster Processing of Message Queue
 
 Following libraries in Elixir provide support for consuming the message queue faster:
 
