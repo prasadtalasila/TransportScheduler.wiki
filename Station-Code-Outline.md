@@ -76,3 +76,5 @@ switch (state):
 				break;
 ```
 We can visualize the FSM as follows:
+
+[[images/station_fsm.png]]
