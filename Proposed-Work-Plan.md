@@ -1,4 +1,4 @@
-### Project goals
+### Proposed Work plan
 
 #### 14-20 January 2018:  
 Ensure that the Station tests pass on the Station(GenServer implementation) without the station state fsm(delay and congestion not taken into account).  
