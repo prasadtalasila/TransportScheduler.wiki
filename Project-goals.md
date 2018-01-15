@@ -6,5 +6,5 @@ Ensure that the Station tests pass on the Station(GenServer implementation) with
 21-27 January 2018:  
 Explore the usage of Flow and GenStage in the place of GenServer implementation for possible itinerary aggregate operations. Perform stress tests on the GenServer implementation.
 
-27 January - 3 February 2018: 
+27 January - 3 February 2018:  
 Incorporation of preferences and station delay and starting implementation of possible optimisations in Station message passing.
