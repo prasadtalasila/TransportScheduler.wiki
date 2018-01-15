@@ -2,7 +2,7 @@
 #### TS v1.0 Docs ####
 * [Proposed Architecture](https://github.com/prasadtalasila/TransportScheduler/wiki/TS-v1.0-Proposed-Architecture)
 * [Station Tests](https://github.com/prasadtalasila/TransportScheduler/wiki/TS-v1.0-Station-Tests)
-* [Proposed Work Plan]https://github.com/prasadtalasila/TransportScheduler/wiki/Proposed-Work-Plan)
+* [Proposed Work Plan](https://github.com/prasadtalasila/TransportScheduler/wiki/Proposed-Work-Plan)  
 
 #### Project Docs ####
 * [System Architecture](https://github.com/prasadtalasila/TransportScheduler/wiki/System-Architecture)
