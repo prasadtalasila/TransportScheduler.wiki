@@ -22,6 +22,8 @@ Rate limiters - [review](https://medium.com/learn-elixir/messages-overwhelming-b
 Erlang - [gen_fsm](http://erlang.org/doc/man/gen_fsm.html), [gen_statem](http://erlang.org/doc/man/gen_statem.html)    
 Elixir - [functional FSM](https://github.com/sasa1977/fsm), gen_state_machine[github](https://github.com/antipax/gen_state_machine), [ppt](https://github.com/antipax/gen_state_machine), [gen_fsm wrapper](https://github.com/pavlos/gen_fsm)     
 Elixir Tutorial - [1](https://isotope11.com/blog/a-tour-of-finite-states-in-elixir-part-1), [2](https://isotope11.com/blog/a-tour-of-finite-state-machines-in-elixir-part-2)    
+Data structures in Elixir -  [generic](https://github.com/meh/elixir-datastructures), [sorted set](https://github.com/SenecaSystems/sorted_set), [red black tree](https://github.com/SenecaSystems/red_black_tree)        
+
 
 ### RESTful API Implementation ###
 [Atlassian Developers](https://docs.atlassian.com/confluence/REST/latest/)  
@@ -42,7 +44,7 @@ Environment variables - [how-to](http://blog.plataformatec.com.br/2016/05/how-to
 ExUnit - built-in unit testing library [docs](https://hexdocs.pm/ex_unit/ExUnit.html)    
 [mox](https://github.com/plataformatec/mox) - Mocks and explicit contracts in Elixir    
 [bypass](https://github.com/pspdfkit-labs/bypass) - HTTP mock library    
-
+[HTTP Performance Benchmark](https://github.com/denji/awesome-http-benchmark)    
 
 ### Elixir Tutorials ###
 [Crash Course](http://elixir-lang.org/crash-course.html)    
