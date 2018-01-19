@@ -300,7 +300,7 @@ c++d also gives [1, 2, 4, 8, 16, 32]
 
 The head and tail structure of lists in elixir helps understand the &quot;counting down style&quot; of recursion very clearly, because a list is processed as having a head and a tail.Process the head,extract the rest of the elements i.e. the tail and make a recursive call again so as to again get a head and a tail. This is repeated until we reach the last element. (and the tail becomes empty).
 
-Given below is a code which helps us understand product calculation of elements of a list,using recursion and the concept of head and tail.Note how the extraction of head and tail done through pattern matching is done.
+Given below is a code which helps us understand product calculation of elements of a list,using recursion and the concept of head and tail. Note how the extraction of head and tail is done through pattern matching.
 
 ```elixir
 
