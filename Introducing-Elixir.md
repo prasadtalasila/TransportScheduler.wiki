@@ -276,7 +276,7 @@ However, if there is a character mismatch, there maybe characters left in the bu
 
 2.The IO.gets function can be used to get a whole line input from user.Takes input till enter pressed.
 
-`IO.getn("What is the input?")`
+`IO.gets("What is the input?")`
 
 ## CHAPTER 6-LISTS
 
@@ -612,6 +612,30 @@ Elixir allows processes to be used by the entire system which intuitively seems 
 Next, we move on to the communication of processes amongst themselves.Here, we send the PID back to the shell which can be seen in the shell on flushing.The send function defined inside drop sends to the PID specified by &quot;from&quot;, which is received from the shell, specified by self() as shown.
 
 ```elixir
+
+defmodule Drop do
+
+        def drop do 
+                receive do
+                       {from, planemo, distance} -> send(from,{planemo, distance,fall_velocity(planemo,distance)})
+                       drop()
+                end
+
+        end
+
+        defp fall_velocity(:earth, distance) when distance >= 0 do
+                 :math.sqrt(2 * 9.8 * distance)
+        end
+
+        defp fall_velocity(:moon, distance) when distance >= 0 do
+                 :math.sqrt(2 * 1.6 * distance)
+        end
+
+        defp fall_velocity(:mars, distance) when distance >= 0 do
+                 :math.sqrt(2 * 3.71 * distance)
+        end
+
+end
 
 defmodule MphDrop do  
 
