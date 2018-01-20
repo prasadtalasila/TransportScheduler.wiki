@@ -658,7 +658,30 @@ defmodule MphDrop do
         end 
 end 
 
+
 ```
+On doing
+
+`pid1 = spawn(MphDrop, :mph_drop, [])`
+
+and then 
+
+`send(pid1, {:earth, 20})`
+
+
+we get output
+
+```
+
+On earth, a fall of 20 meters
+yields a velocity of 44.289078952755766 mph.
+{:earth,20}
+
+```
+The shell sends a message to pid1,which identifies the process MphDrop.convert.
+That process sends a message to drop_pid,which indentifies the process Drop .drop,which was set up by MphDrop.mph_drop when it was spawned.The message returned to convert functions is shown in the shell output.
+
+
 
 ## CHAPTER 10-EXCEPTIONS,ERRORS AND DEBUGGING
 
