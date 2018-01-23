@@ -10,11 +10,13 @@
 * [Suggestions for Refactoring](https://github.com/prasadtalasila/TransportScheduler/wiki/Refactoring-Suggestions)
 
 #### Elixir Language ####
+* [Coding Style](https://github.com/prasadtalasila/TransportScheduler/wiki/Coding-Style)    
 * [Introducing Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/Introducing-Elixir)
 * [Process Model](https://github.com/prasadtalasila/TransportScheduler/wiki/Process-Model)
 * [Data structures and polymorphism](https://github.com/prasadtalasila/TransportScheduler/wiki/Structures-and-data-polymorphism)
 * [TDD](https://github.com/prasadtalasila/TransportScheduler/wiki/TDD-in-Elixir)
-* [Code Profiling](https://github.com/prasadtalasila/TransportScheduler/wiki/Code-Profiling)
+* [Code Profiling](https://github.com/prasadtalasila/TransportScheduler/wiki/Code-Profiling)    
+
 
 #### Miscellaneous ####
 * [Brain Dump](https://github.com/prasadtalasila/TransportScheduler/wiki/Brain-dump)
