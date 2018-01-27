@@ -169,7 +169,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
 #### Test 11: Consumes a rapid stream of input queries
 This test aims at checking if the message queue of the station under test gets empty eventually after a stipulated amount of time. 
 - Arrange: We send a set query to a station, which is started in a supervised environment and initialised by a particular StationStruct (see the section on Queries and States). We expect the Registry to be active for this test, and hence the ```MockRegister``` is used to check for this.
-- Act: We send query repeatedly to the station using a function ```send_message/3``` which takes the number of queries to send at a time and uses the ```Station.receive_at_src/2``` function to send the message to the station. We then wait for 1000 milliseconds (1 second).
+- Act: We send query repeatedly to the station using a function ```send_message/3``` which takes the number of queries to send at a time and uses the ```Station.send_to_station/2``` function to send the message to the station. We then wait for 1000 milliseconds (1 second).
 - Assert: We use the erlang function ```process_info/2``` to check on the length of the message queue after 1 second and assert that it is equal to zero. 
 This process is carried out for 1000, 10000 and 1000000 messages respectively.
 - Tear-down: As it is a supervised process, the tear-down is done automatically, and the Station process is stopped when the test is finished.
