@@ -166,7 +166,16 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The Station and Mock neighbour station process.
 
-#### Test 11. Does not forward incorrect queries
+#### Test 11. The correct itinerary is forwarded to the next station with the updated day.
+- Arrange: Create a station and a Mock neighbour station process with the required station states and define the mocked modules 
+  
+- Act: Send a partially processed query to the station process.  
+  
+- Assert: Assert that the Mock neighbour station receives the correct itinerary with the correct updated day value.
+  
+- Tear down: Kill The Station and Mock neighbour station process.
+
+#### Test 12. Does not forward incorrect queries
 - Arrange: Create a station process with the required station states and define the mocked modules 
   
 - Act: Send a terminal partially processed query (eg: query is sent to the destination station) to the station process.  
@@ -175,7 +184,7 @@ The tests for the Station module are expressed in the Arrange, Act, Assert and T
   
 - Tear down: Kill The station process.
 
-#### Test 12: Consumes a rapid stream of input queries
+#### Test 13: Consumes a rapid stream of input queries
 This test aims at checking if the message queue of the station under test gets empty eventually after a stipulated amount of time. 
 - Arrange: We send a set query to a station, which is started in a supervised environment and initialised by a particular StationStruct (see the section on Queries and States). We expect the Registry to be active for this test, and hence the ```MockRegister``` is used to check for this.
 - Act: We send query repeatedly to the station using a function ```send_message/3``` which takes the number of queries to send at a time and uses the ```Station.send_to_station/2``` function to send the message to the station. We then wait for 1000 milliseconds (1 second).
