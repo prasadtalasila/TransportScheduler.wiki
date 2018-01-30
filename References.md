@@ -16,11 +16,13 @@ statsd clients in Elixir - [statix](https://github.com/lexmag/statix), [ex_stats
 [sentry](https://github.com/getsentry/sentry) - crash reporting and aggregation platform [docs](https://docs.sentry.io/)    
 [exq](https://github.com/akira/exq) - job management library    
 Rate limiters - [review](https://medium.com/learn-elixir/messages-overwhelming-b004fbdcaa2a), [ex_rated](https://github.com/grempe/ex_rated) and [hammer](https://github.com/ExHammer/hammer)    
-Elixir registry - [docs](https://hexdocs.pm/elixir/master/Registry.html), [advantage of elixir registry](https://stackoverflow.com/questions/39012523/whats-the-benefit-of-registering-name-using-via-module-term-in-genserver-s)    
-Erlang global process registry - Erlang global ([docs](http://erlang.org/doc/man/global.html), [stackoverflow](https://stackoverflow.com/questions/5319553/what-distributed-process-registries-are-available-for-erlang), [global vs gproc](http://erlang.org/pipermail/erlang-questions/2015-February/083175.html) ), [Elixir wrapper](https://github.com/mgwidmann/global), [global vs Regitry](https://www.reddit.com/r/elixir/comments/6u2xdv/processregistry_vs_elixirregistry/)    
+Elixir registry - [docs](https://hexdocs.pm/elixir/master/Registry.html), [advantage of elixir registry](https://stackoverflow.com/questions/39012523/whats-the-benefit-of-registering-name-using-via-module-term-in-genserver-s), Restriction: Elixir registry is local to this computer, see [Jose Valim's answer](https://elixirforum.com/t/how-to-use-the-registry-for-global-process/3460)    
+custom elixir registry using via module - [tutorial-1](https://m.alphasights.com/process-registry-in-elixir-a-practical-example-4500ee7c0dcc), [tutorial-2](https://medium.com/@StevenLeiva1/elixir-process-registries-a27f813d94e3)    
+[swarm](https://github.com/bitwalker/swarm) - Distributed process registry with Erlang and Elixir API (recommended by Jose Valim)    
+Erlang global process registry - Erlang global ([docs](http://erlang.org/doc/man/global.html), [stackoverflow](https://stackoverflow.com/questions/5319553/what-distributed-process-registries-are-available-for-erlang), [global vs gproc](http://erlang.org/pipermail/erlang-questions/2015-February/083175.html) ), [Elixir wrapper](https://github.com/mgwidmann/global), [global vs Registry](https://www.reddit.com/r/elixir/comments/6u2xdv/processregistry_vs_elixirregistry/)    
 [Mnemonix](https://christhekeele.github.io/mnemonix/) - global key/value pair backed by DB    
 [cachex](https://github.com/whitfin/cachex) - A powerful caching library for Elixir with support for transactions, fallbacks and expirations    
-[pg2](http://erlang.org/doc/man/pg2.html) - distributed process groups in Erlang    
+[pg2](http://erlang.org/doc/man/pg2.html) - distributed process groups in Erlang, [elixir port](https://github.com/antipax/repg2); prefer PG2 over global, see [tutorial](https://medium.com/@StevenLeiva1/elixir-process-registries-a27f813d94e3)    
 
 
 
