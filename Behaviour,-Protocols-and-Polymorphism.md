@@ -59,38 +59,32 @@ IO.puts(Blank.blank? %{:name => "Prateek", 2 => :Press})
 Behaviours provide a way to 
 * Define a set of functions that have to be implemented by a module.
 * Ensure that a module implements all the function in that set.
+
 Behaviours are similar to interfaces in object oriented languages like Java, that is, they are a set of function signatures that a module has to implement.
+
 @callback directive is used to list the functions that adopting modules will need to define. 
 It also specifies the no. of arguments, their types and return values. 
+
 @behaviour module_name for adopting a behaviour
 
 Behaviour is a typeless plug-in mechanism where we explicitly pass the name of the module whose functions we want to call.
+
 "A behaviour is a way to say: give me a module as argument and I will invoke the following callbacks on it, with these arguments and so on."-José Valim
+
 ```elixir
-defmodule GreetBehaviour5 do
+defmodule GreetBehaviour do
    @callback say_hello(name :: String.t) :: nil
    @callback say_bye(name :: String.t) :: nil
 end
 
-defmodule LabBehaviour do
-   @callback say_lab(name :: String.t) :: nil
-   @callback say_over(name :: String.t) :: nil
-end
-
-defmodule EnglishGreet4 do
-   @behaviour GreetBehaviour5
-   @behaviour LabBehaviour
-   def say_lab(name), do: IO.puts("Lab behaviour " <> name)
-   def say_over(name), do: IO.puts("Lab over #{inspect name}")
+defmodule EnglishGreet do
+   @behaviour GreetBehaviour
    def say_hello(name), do: IO.puts("Hello " <> name)
-   def say_bye(name), do: IO.puts("Goodbye, " <> name)
+   def say_bye(name), do: IO.puts("Goodbye " <> name)
 end
 
-
-EnglishGreet4.say_hello("Surya")
-EnglishGreet4.say_bye("Surya")
-EnglishGreet4.say_lab("Surya")
-EnglishGreet4.say_over({1,23,4})
+EnglishGreet.say_hello("Surya") #Hello Surya
+EnglishGreet.say_bye("Surya") #Goodbye Surya
 
 #We have to define all the functions implemented in the behaviour for all the child modules
 ```
