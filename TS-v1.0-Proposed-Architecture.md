@@ -31,9 +31,9 @@ query = [%{qid: "0300", src_station: 0, dst_station: 3, day: 0, arrival_time: 0}
 ```
 The qid would be used to help identify a query uniquely.
 
-The functioning of the status can be better understood by the following sequence diagram
+The functioning of the status can be better understood by the following sequence and State diagrams.
 [[/images/station_sequence_diagram.png|alt = Station Sequence Diagram]]
-![state diagram](http://www.plantuml.com/plantuml/proxy?src=https://github.com/prasadtalasila/TransportScheduler.wiki/blob/master/umldiagram_source/state_diagram.txt)
+[[/images/station_state_diagram.png|alt = Station State Diagram]]
 
 The tests for the Station module have been documented in [Station Tests For TS-v1.0-alpha](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-Tests-for-TS-v1.0-alpha).
 
