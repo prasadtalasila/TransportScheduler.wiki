@@ -1,1 +1,0 @@
-Notes to be entered by Surya Pratap
