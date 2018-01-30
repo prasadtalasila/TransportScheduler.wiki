@@ -16,6 +16,13 @@ statsd clients in Elixir - [statix](https://github.com/lexmag/statix), [ex_stats
 [sentry](https://github.com/getsentry/sentry) - crash reporting and aggregation platform [docs](https://docs.sentry.io/)    
 [exq](https://github.com/akira/exq) - job management library    
 Rate limiters - [review](https://medium.com/learn-elixir/messages-overwhelming-b004fbdcaa2a), [ex_rated](https://github.com/grempe/ex_rated) and [hammer](https://github.com/ExHammer/hammer)    
+Elixir registry - [docs](https://hexdocs.pm/elixir/master/Registry.html), [advantage of elixir registry](https://stackoverflow.com/questions/39012523/whats-the-benefit-of-registering-name-using-via-module-term-in-genserver-s)    
+Erlang global process registry - Erlang global ([docs](http://erlang.org/doc/man/global.html), [stackoverflow](https://stackoverflow.com/questions/5319553/what-distributed-process-registries-are-available-for-erlang), [global vs gproc](http://erlang.org/pipermail/erlang-questions/2015-February/083175.html) ), [Elixir wrapper](https://github.com/mgwidmann/global), [global vs Regitry](https://www.reddit.com/r/elixir/comments/6u2xdv/processregistry_vs_elixirregistry/)    
+[Mnemonix](https://christhekeele.github.io/mnemonix/) - global key/value pair backed by DB    
+[cachex](https://github.com/whitfin/cachex) - A powerful caching library for Elixir with support for transactions, fallbacks and expirations    
+[pg2](http://erlang.org/doc/man/pg2.html) - distributed process groups in Erlang    
+
+
 
 ### FSMs in Elixir/Erlang ###
 [FSM](https://github.com/sasa1977/fsm) - an FSM inside Genserver    
@@ -43,6 +50,7 @@ Environment variables - [how-to](http://blog.plataformatec.com.br/2016/05/how-to
 [Advice on mocks by Jose Valim](http://blog.plataformatec.com.br/2015/10/mocks-and-explicit-contracts/)    
 ExUnit - built-in unit testing library [docs](https://hexdocs.pm/ex_unit/ExUnit.html)    
 [mox](https://github.com/plataformatec/mox) - Mocks and explicit contracts in Elixir    
+[double](https://github.com/sonerdy/double) - test double library in Elixir    
 [bypass](https://github.com/pspdfkit-labs/bypass) - HTTP mock library    
 [HTTP Performance Benchmark](https://github.com/denji/awesome-http-benchmark)    
 
