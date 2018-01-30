@@ -941,3 +941,6 @@ QUESTIONS --
 
 1.Is it feasible to register processes with atoms? Maximum limit on the number of atoms?
 Usage of atoms encouraged?
+
+### References
+1. [Source code](https://github.com/simonstl/introducing-elixir) from "Introducing Elixir" book
