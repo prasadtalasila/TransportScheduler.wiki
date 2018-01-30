@@ -933,3 +933,11 @@ end
 The :strategy of :one_for_one tells OTP that it should create a new child process every time a process that is supposed to be :permanent (the default) fails
 * The next two values define how often the worker processes can crash before terminating the supervisor itself. 
 * The supervise function takes those arguments and creates a data structure that OTP will use. By default, this is a :permanent service, so the supervisor should always restart a child when it fails.
+
+
+
+-----------------------------------------
+QUESTIONS --
+
+1.Is it feasible to register processes with atoms? Maximum limit on the number of atoms?
+Usage of atoms encouraged?
