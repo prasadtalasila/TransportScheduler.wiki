@@ -56,7 +56,7 @@ Polymorphism in Elixir - [Protocols/Behaviors/Processes](https://www.djm.org.uk/
 ETS in-memory DB options - [docs](https://elixirschool.com/lessons/specifics/ets/), [mnesia docs](http://erlang.org/doc/man/mnesia.html), [review](https://blog.codeship.com/elixir-ets-vs-redis/)    
 [Advice on using ETS](http://stackoverflow.com/questions/6918712/erlang-ets-tables-versus-message-passing-optimization-concerns)    
 EEx - Embedded Elixir, to be used for obtaining station transit time functions from another module at run time [docs](https://hexdocs.pm/eex/EEx.html)    
-[Graceful shutdown in Elixir](https://jbodah.github.io/blog/2017/05/18/implementing-graceful-exits-elixir/)    
+Graceful GenServer shutdown in Elixir - [1](https://jbodah.github.io/blog/2017/05/18/implementing-graceful-exits-elixir/), [2](https://groups.google.com/forum/#!topic/elixir-lang-talk/vxOtIXdqiWw)    
 
 ### Elixir Process Model ###
 [Concurrency in Erlang and Scala: The Actor Model](https://rocketeer.be/articles/concurrency-in-erlang-scala/)
