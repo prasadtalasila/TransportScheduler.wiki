@@ -33,7 +33,7 @@ The qid would be used to help identify a query uniquely.
 
 The functioning of the status can be better understood by the following sequence and State diagrams.
 [[/images/station_sequence_diagram.png|alt = Station Sequence Diagram]]
-[[/images/station_state_diagram.png|alt = Station State Diagram]]
+[[/images/state_diagram.png|alt = Station State Diagram]]
 
 The tests for the Station module have been documented in [Station Tests For TS-v1.0-alpha](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-Tests-for-TS-v1.0-alpha).
 
