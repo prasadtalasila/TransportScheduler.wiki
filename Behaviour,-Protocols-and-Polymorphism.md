@@ -79,9 +79,9 @@ end
 
 defmodule EnglishGreet4 do
    @behaviour GreetBehaviour5
-	@behaviour LabBehaviour
-	def say_lab(name), do: IO.puts("Lab behaviour " <> name)
-	def say_over(name), do: IO.puts("Lab over #{inspect name}")
+   @behaviour LabBehaviour
+   def say_lab(name), do: IO.puts("Lab behaviour " <> name)
+   def say_over(name), do: IO.puts("Lab over #{inspect name}")
    def say_hello(name), do: IO.puts("Hello " <> name)
    def say_bye(name), do: IO.puts("Goodbye, " <> name)
 end
