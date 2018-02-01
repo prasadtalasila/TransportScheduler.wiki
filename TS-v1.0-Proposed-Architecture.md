@@ -1,10 +1,12 @@
 The architecture for TS-v1.0-alpha is a refactored version of the architecture of the previous version. There are a few changes in the modules and their interactions with each other. The architecture is described in detail below:
 
+In this page all references to process do not refer to system processes rather they refer to elixir/erlang processes on the BeamVM.
+
 ### Stations:
 
-Each station is to be allocated a dedicated thread on BeamVM. Each station implements the state machine whose primary inputs are the following.
+Each station is to be allocated a dedicated process on BeamVM. Each station implements the state machine whose primary inputs are the following.
 
-* User queries to be given by User Query Controller (UQC) thread.
+* User queries to be given by User Query Controller (UQC) process.
 * Virtual vehicle arrivals at scheduled time periods.
 
 The state of the state machine would be represented by the following structures:
@@ -19,7 +21,7 @@ The state of the state machine would be represented by the following structures:
 
 3. Mapping functions: These mapping functions translate one local variable to another one. For now, we have a mapping function from congestion to delay. 
 
-The above mentioned State of the station (thread) needs to be set by the station(thread) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating thread through GenServer. It is appropriate to create one GenServer for one station graph.
+The above mentioned State of the station (process) needs to be set by the station(process) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating process through GenServer. It is appropriate to create one GenServer for one station graph.
 
 Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, schedule is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station. This data structure is defined in a module StationStruct.
  
@@ -33,7 +35,24 @@ The qid would be used to help identify a query uniquely.
 
 The functioning of the status can be better understood by the following sequence and State diagrams.
 [[/images/station_sequence_diagram.png|alt = Station Sequence Diagram]]
+
 [[/images/state_diagram.png|alt = Station State Diagram]]
+<details><summary>PlantUML code for Station State Diagram</summary>
+<pre>
+@startuml
+[*] -> start
+start -down-> ready : input_data(station_vars, registry, qc)
+ready -left-> ready : update(new_vars)
+ready -down-> query_rcvd : query_input(itinerary)
+query_rcvd -> ready : check_query_status && query_status(station_vars, registry, itinerary) == :invalid | :collect
+query_rcvd -down-> query_init : check_query_status && query_status(station_vars, registry, itinerary) == :valid
+query_init -down-> query_fulfilment_check : intialize
+query_fulfilment_check -down-> compute_itinerary : check_stop && stop_fn() == true
+query_fulfilment_check -down-> ready : check_stop && stop_fn() == false
+compute_itinerary -> query_fulfilment_check : check_stop
+@enduml
+</pre>
+</details>
 
 The tests for the Station module have been documented in [Station Tests For TS-v1.0-alpha](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-Tests-for-TS-v1.0-alpha).
 
@@ -45,7 +64,7 @@ Next step is to parse the input text files. The files of interest are:
 * Schedule.txt - has entries of the form (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). See ref for sample format.
 * Local_variables.txt - has entries of the form (station, local_var1, val1, local_var2, val2, local_var3, val3). At present, the three local variables are always: delay, congestion and local_disturbance.
 
-The input parser has to read these files into the RAM and keep the data in a proper form ready to hand over to the respective threads.
+The input parser has to read these files into the RAM and keep the data in a proper form ready to hand over to the respective processes.
 
 ### Registry and Network Constructor
 
