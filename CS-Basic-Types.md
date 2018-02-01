@@ -1,4 +1,4 @@
-# Booleans
+## Booleans
 Supports ```true``` and ```false``` as booleans.
 
 To check whether a variable contains a boolean value we can use the is_boolean/1 function.
@@ -7,7 +7,7 @@ a = true
 is_boolean(a) #gives true
 ```
 
-# Atoms
+## Atoms
 An atom is a constant whose name is its own value. Some of the examples are given below-
 
 ```:hello``` ```:false``` ```:true``` ```:ok```
@@ -23,7 +23,7 @@ However, the number of atoms that can be created is limited to 1,048,576, and it
 ```
 For more information refer to [genserver docs](https://elixir-lang.org/getting-started/mix-otp/genserver.html) on why dynamic generation of atoms is not recommended.
 
-# Lists
+## Lists
 
 We use sqaure brackets to define lists, and it can contain more than one type of elements.
 
@@ -45,7 +45,7 @@ tl(list) # [2]
 ```
 Please note, lists in elixir are implemented like linked lists, therefore, accessing a list is comparatively slow, whereas, insertion is fast. To check out the details regarding the implementation of lists, click [Lists](http://elixir-lang.github.io/getting-started/basic-types.html#linked-lists).
 
-# Tuples
+## Tuples
 
 Elixir uses curly brackets to define tuples, and like lists it can contain more than one type of elements.
 ```{:foreign, "affair"}``` 
@@ -61,7 +61,7 @@ More information about other functions available for tuples can be found in the 
 
 Unlike lists, tuples are stored contiguously in memory. This means getting the tuple size or accessing an element by index is fast. However, updating or adding elements to tuples is expensive because it requires creating a new tuple in memory.
 
-# String
+## String
 
 Strings in Elixir are encoded in UTF-8 which consists of 66536 code points, therefore, it can contain symbols like ‘ö’, ‘ł’. They are represented internally as binaries, which are a sequence of bytes. We can learn more on binaries in the next topic.
 
