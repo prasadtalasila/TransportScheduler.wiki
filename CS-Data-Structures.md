@@ -77,5 +77,5 @@ Note: For further comparison between the two data structures against various ope
 | Duplicate keys | Yes | No |
 | Ordered | Yes | No |
 | Pattern Matching | Yes | Yes |
-| Performance (Insert) | Very fast | fast |
-| Performance (Access) | slow | fast |
+| Insert | Very fast | fast |
+| Access / Read | slow | fast |
