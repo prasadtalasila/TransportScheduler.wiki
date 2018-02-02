@@ -1,6 +1,6 @@
-Since functional languages deal with many functions, it is common to find a scenario of multiple nested calls.
+Since functional languages deal with many functions, it is common to find a scenario of multiple nested calls. For example, ```a(b(c(d(e(f(x),y),z))))```is hard to read.
 
-```a(b(c(d(e(f(x),y),z))))```is hard to read.
+We can motivate the problem of readability with another example.
 ```elixir
 defmodule Account do
     def balance(initial, spending) do
@@ -33,6 +33,17 @@ defmodule Account do
         discount(initial, 10)
         |> interest(0.1)
         |> format("$")
+    end
+end
+```
+
+Logically, the above code is equivalent to,
+```elixir
+defmodule Account do
+    def balance(initial, spending) do
+        a = discount(initial, 10)
+        b = interest(a, 0.1)
+        format(b, "$")
     end
 end
 ```
