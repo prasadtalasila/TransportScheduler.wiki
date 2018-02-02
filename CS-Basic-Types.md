@@ -69,7 +69,7 @@ Strings in Elixir are encoded in UTF-8 which consists of 66536 code points, ther
 str = "Paper"
 is_binary(str) #true
 ```
-To print a string to console we can use the ```IO.puts(str)``` function. Elixir also supports string interpolation, to use a variable in a string, when writing it, wrap it with curly braces and prepend the curly braces with a ‘#’ sign. 
+To print a string to console we can use the ```IO.puts(str)``` function. Elixir also supports string interpolation (to use a variable in a string, when writing it, wrap it with curly braces and prepend the curly braces with a ‘#’ sign). 
 ```elixir
 x = "Empty"
 y = "Room #{x}"
