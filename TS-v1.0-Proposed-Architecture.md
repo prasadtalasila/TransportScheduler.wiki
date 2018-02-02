@@ -2,12 +2,14 @@ The architecture for TS-v1.0-alpha is a refactored version of the architecture o
 
 In this page all references to process do not refer to system processes rather they refer to elixir/erlang processes on the BeamVM.
 
-### Stations:
+## Stations:
 
 Each station is to be allocated a dedicated process on BeamVM. Each station implements the state machine whose primary inputs are the following.
 
 * User queries to be given by User Query Controller (UQC) process.
 * Virtual vehicle arrivals at scheduled time periods.
+
+### Station State
 
 The state of the state machine would be represented by the following structures:
 
@@ -24,15 +26,13 @@ The state of the state machine would be represented by the following structures:
 The above mentioned State of the station (process) needs to be set by the station(process) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating process through GenServer. It is appropriate to create one GenServer for one station graph.
 
 Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, schedule is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station. This data structure is defined in a module StationStruct.
- 
+
+### Dependency Injection
+
 To decouple the station for its various dependencies all dependency modules have to be explicitly passed to the Station at the time of initialization. This helps in giving a more logical and independent view of the station functionality while facilitating a more streamlined testing paradigm.
 
-Addition of qid: ```qid``` or query_id is an element that has been added to the query map as:
-```elixir
-query = [%{qid: "0300", src_station: 0, dst_station: 3, day: 0, arrival_time: 0}]
-```
-The qid would be used to help identify a query uniquely.
 
+### Station Design in UML
 The functioning of the status can be better understood by the following sequence and State diagrams.
 [[/images/station_sequence_diagram.png|alt = Station Sequence Diagram]]
 
@@ -54,9 +54,20 @@ compute_itinerary -> query_fulfilment_check : check_stop
 </pre>
 </details>
 
+### Tests on Station
 The tests for the Station module have been documented in [Station Tests For TS-v1.0-alpha](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-Tests-for-TS-v1.0-alpha).
 
-### Input Parser
+
+### Query Format
+Addition of qid: ```qid``` or query_id is an element that has been added to the query map as:
+```elixir
+query = [%{qid: "0300", src_station: 0, dst_station: 3, day: 0, arrival_time: 0}]
+```
+The qid would be used to help identify a query uniquely.
+
+---
+
+## Input Parser
 
 Next step is to parse the input text files. The files of interest are:
 
@@ -66,7 +77,10 @@ Next step is to parse the input text files. The files of interest are:
 
 The input parser has to read these files into the RAM and keep the data in a proper form ready to hand over to the respective processes.
 
-### Registry and Network Constructor
+
+---
+
+## Registry and Network Constructor
 
 The Registry module is a behavior that the Network Constructor adopts. 
 
@@ -76,19 +90,25 @@ The Registry behavior is adopted by maintaining ets tables that keep track of th
 * Active stations table (station_code -> pid): It maps each station_code with the corresponding pid of the station, with the key as station_code.
 * Active queries table (qid -> active -> qc_pid): For each query, it maps the qid of the query with a boolean variable field indicating if the query is active or inactive and to the pid of the corresponding pid of the query collector, with the key as qid.
 
-### UC and UQC
+---
+
+## UC and UQC
 
 The Update Controller (UC) and the User Query Controller (UQC) would be the APIs for the TransportScheduler app, which would handle the queries by the users. Any queries pertaining to the state of the stations would be handled by the UC, while any queries pertaining to the way the schedules would be executed would be handled by the UQC.
 
 Queries from the user requesting updates in the schedules of the stations would also be handled by the UC.
 
-### Query Collector
+---
+
+## Query Collector
 
 For each query there would be a corresponding query collector. The query collector collects any completed itineraries until a particular number of itineraries is reached. The query is then declared stale by the query collector, which it implements by changing the corresponding active entry in the Active queries table in the Registry.
 
 The query collector then forwards all collected itineraries to the UQC.
 
-### The Complete Application
+---
+
+## The Complete Application
 
 The interactions of all modules are briefly described in the following diagram:
 
