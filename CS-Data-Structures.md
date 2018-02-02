@@ -79,3 +79,5 @@ Note: For further comparison between the two data structures against various ope
 | Pattern Matching | Yes | Yes |
 | Insert | Very fast | fast |
 | Access / Read | slow | fast |
+| Modify |  |  |
+| Access / Read |  |  |
