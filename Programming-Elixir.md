@@ -391,7 +391,7 @@ What we see that even if the process was spawned on node2, we would expect to ge
 
 Also,2 nodes are allowed to connect only if the node's cookies match.
 
-# PASSING PIDs AND MESSAGES BETWEEN NODES.
+### PASSING PIDs AND MESSAGES BETWEEN NODES.
 
 A PID consists of three numbers separated by '.' but is essentially made up of 2 components- node id and process id. When we run a process on our node, the node id is always 0. However, when we export this PID to another node, the node id is the node number on which the process lives.
 
