@@ -242,16 +242,6 @@ It is suggested that the reader should execute the same code on their machines a
 
 
 
-
-
-
-
-
-
-
-
-
-
 LINKING PROCESSES-
 
 ```elixir
@@ -299,7 +289,8 @@ When to link and when to monitor?
 -If two processes should be working together and the termination of one should lead to that of the other,link.
 -If we simply want to keep track of the process and know when and why it terminates ,monitor.
 
-# PARALLEL MAPPING
+
+### PARALLEL MAPPING
 
 A regular map function returns a list after applying a certain function to each of the elements of the enumerable passed onto it. A parallel map function does the exact same thing,but creates separate processes for separate elements in the collection.
 
@@ -342,18 +333,12 @@ iex(2)> Parallel.pmap 1..10, &(&1*&1)
 [1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
 
 ```
-USING PID
+USING _PID(Receive takes responses in the order the processes send them)
 
 ```
 iex(5)> c("pmap.exs")                
 warning: redefining module Parallel (current version defined in memory)
   pmap.exs:9
-
-warning: variable "pid" is unused
-  pmap.exs:16
-
-warning: variable "pid" is unused
-  pmap.exs:17
 
 [Parallel]
 iex(6)> Parallel.pmap 1..10, &(&1*&1)
@@ -361,21 +346,15 @@ iex(6)> Parallel.pmap 1..10, &(&1*&1)
 
 
 ```
-???WHY THE WARNING? DONT UNDERSTAND USE
-
-
-
-
-
-
+??/? DONT UNDERSTAND USE(PG 199)
 
 
 
 
 ## NODES
-Node.self gives the current node name. What is a node? a running erlang VM.
+Node.self gives the current node name. What is a node?A running erlang VM.
 We can set name using --s
-rmeote node- PID Format changes
+remote node- PID Format changes
 Node.list will give us the list of nodes our node currently knows about
 on connecting both of them,we can not only run functions on our node but on the other too.
 
@@ -407,6 +386,14 @@ node_two@light-boy
 
 
 ```
+
+What we see that even if the process was spawned on node2, we would expect to get an output there. However,since it was created on node one,the process also appears back on node one.It leads us to knowing about a "leadership" which among many things also entails the control of input and output on a single node.
+
+Also,2 nodes are allowed to connect only if the node's cookies match.
+
+### PASSING PIDs AND MESSAGES BETWEEN NODES.
+
+
 
 
 
