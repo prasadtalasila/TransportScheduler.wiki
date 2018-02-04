@@ -15,7 +15,9 @@
 * [Programming Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/Programming-Elixir)
 * [Process Model](https://github.com/prasadtalasila/TransportScheduler/wiki/Process-Model)
 * [Data structures and polymorphism](https://github.com/prasadtalasila/TransportScheduler/wiki/Structures-and-data-polymorphism)
-* [TDD](https://github.com/prasadtalasila/TransportScheduler/wiki/TDD-in-Elixir)
+* Testing
+    * [TDD using Mox](https://github.com/prasadtalasila/TransportScheduler/wiki/TDD-in-Elixir)
+    * [Testing Patterns](https://github.com/prasadtalasila/TransportScheduler/wiki/Testing-Patterns)
 * [Code Profiling](https://github.com/prasadtalasila/TransportScheduler/wiki/Code-Profiling)    
 
 
