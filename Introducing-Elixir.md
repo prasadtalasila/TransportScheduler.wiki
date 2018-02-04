@@ -939,8 +939,28 @@ The :strategy of :one_for_one tells OTP that it should create a new child proces
 -----------------------------------------
 QUESTIONS --
 
-1.Is it feasible to register processes with atoms? Maximum limit on the number of atoms?
+1. Is it feasible to register processes with atoms? Maximum limit on the number of atoms?
 Usage of atoms encouraged?
+
+2. Protocol related - Importing,Usage,Necessity to implement all of them?, Multiple definitions in one protocol and optionally implementing them?
+
+3. Have multiple receive do constructs or have different function signatures? TRADE-OFF?
+
+ANS 3- No question of a trade-off as they are completely different things. Shouldn't confuse a function definition with the receive do construct. Function parameters are received perhaps while spawning it in a process which then waits for a message which is handled by receive..do . The parameters received in the function are no where related to what the receive..do construct receive, apart from the fact that they may be used for carrying out an action in reply to the message received.
+
+Here,having a different function signature with the same receive do is possible. Crux is,they are mutually exclusive concepts.
+
+```elixir
+
+ def counter(next_pid) do    
+    receive do
+      n -> 
+      	#IO.puts("#{inspect self()} sending #{n+1} to #{inspect next_pid}")
+        send next_pid, n + 1
+    end
+  end
+
+```
 
 ### References
 1. [Source code](https://github.com/simonstl/introducing-elixir) from "Introducing Elixir" book
