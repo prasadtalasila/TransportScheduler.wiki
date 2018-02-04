@@ -1,3 +1,107 @@
+## MORE ON PATTERN MATCHING
+
+Approaching Elixir requires one to "reprogram" their mind regarding the traditional programming notions.
+One of them is the "cornerstone of all programming languages" -assignments.
+
+Reprogram- x=a+1 does** NOT mean that we are assigning** a+1 to x. We are **_asserting_** that x and a+1 are equal.
+
+Usually,when we say that `x=3` ,we will happily ask iex to return back x+1 where it gives 4.
+
+```
+iex(3)> x=3
+3
+iex(4)> x+1
+4
+```
+
+However,in elixir,the '=' sign is NOT an assignment operator. Rather, it is known as the 'match' operator. It is like an assertion,and is successful if there exists some way of making the LHS=RHS.
+
+Here,LHS is a variable while RHS is an integer literal, and a match was made successful by binding x to 1.
+
+To make things more clear,
+```
+iex(8)> y=1
+1
+iex(9)> 1=y
+1
+iex(10)> 2=y
+** (MatchError) no match of right hand side value: 1
+```
+We see that in lines 8 and 9, the match is made successful by binding the variable y to the integer literal 1. However,one could argue that this match could also be made successful in line 10 by matching 2 to y. Elixir doesn't let that happen and only changes the value of the variable on the LHS. In the RHS, if there is a variable,it is replaced with its matched value.
+
+10 can be seen as an assertion saying "2=1" which is obviously false. Note the error,and extract the semantics out of it.
+
+Similarly, if we just reverse the lines, i.e. put `1=a` first, we still get an error because the variable a hasnt yet been defined any value.
+
+Now, let us look at another example
+
+```
+
+iex(19)> list=[1,2,3]
+[1, 2, 3]
+iex(20)> [a,b,c]=list
+[1, 2, 3]
+iex(21)> a
+1
+iex(22)> b
+2
+iex(23)> c
+3
+```
+All elixir is doing here is looking for 'ways' to make the value on the left side the same as that on the right.This is what is known as "pattern matching".
+
+"A pattern,the LHS is matching if the values(RHS) have the same structure and if each term in the pattern can be matched to the corresponding term in the values."
+
+If we dont care about certain values in the match, we could simply use '_' to ignore,which is like saying "any value is accepted".
+
+Things to note-
+
+1. In a given match, once a variable is bound to a particular value, it retains that value for the rest of the match.
+```
+iex(24)> [b,b]=[1,2]
+** (MatchError) no match of right hand side value: [1, 2]
+
+```
+2.However,it may take a new value in a subsequent different match provided its existing value isnt used in the new match.
+```
+iex(31)> a=1                  
+1
+iex(32)> [1,a,3]=[1,2,3]
+[1, 2, 3]
+iex(33)> a
+2
+iex(34)> [1,a,3]=[a,2,3]
+** (MatchError) no match of right hand side value: [2, 2, 3]
+```
+We can force elixir to use an existing pattern value rather than rebinding the variable.This is donell using ^(the pin operator).
+```
+iex(40)> a=1             
+1
+iex(41)> [^a,2,3]=[1,2,3]
+[1, 2, 3]
+iex(42)> a=2             
+2
+iex(43)> [^a,2]=[1,2]    
+** (MatchError) no match of right hand side value: [1, 2]
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## WORKING WITH MULTIPLE PROCESSES
 
 ```elixir
