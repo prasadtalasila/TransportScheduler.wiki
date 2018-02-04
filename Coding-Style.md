@@ -17,11 +17,14 @@
 * [Exceptions](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Exceptions)
 
 ### Standard Libraries
+* [Process Monitoring and Recovery](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Process-Monitoring-and-Recovery)
 * [Unit Tests](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Unit-Tests)
 * [Mocks](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Mocks)
 * [Queue Management](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Queue-Management)
+* [Registry](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Registry)
+* [REST API](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-REST-API)
 
 ### Infrastructure Services
-* [Process Monitoring and Recovery](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Process-Monitoring-and-Recovery)
 * [Distributed Application](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Distributed-Application)
+* [Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Install)
 * [Application Monitoring](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Application-Monitoring)
