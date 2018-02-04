@@ -117,6 +117,7 @@ defmodule Chain do
   def counter(next_pid) do    
     receive do
       n -> 
+        IO.puts("#{inspect self()} sending #{n+1} to #{inspect next_pid}")
         send next_pid, n + 1
     end
   end
@@ -140,11 +141,116 @@ defmodule Chain do
   end
 end
 ```
+Let us go through the code piece by piece.
+The counter function received the PID of the next process,and on receiving an integer n,it sends the next pid a message containing n+1, which complies with what we want -a number being received by a process and being sent to the next after being incremented.
+The major function we see here is the create_processes function.
+ 
+It is passed n,which is the number of processes which we intend to create. While creation, each process created should know about the process created before it to which it can send the updated number to.
+That is being done in `last = .... `.
+Before we can understand the 'last' variable assignment, lets look into the Enum.reduce function call.
 
-The counter function is the one which receives an integer, and sends it to the next pid(runninng in a separate process).
+Quoting directly from Elixir Hexdocs-
+https://hexdocs.pm/elixir/master/Enum.html#reduce/2
+"
+`reduce(enumerable, acc, fun)`
 
-In create_processes,we pass the number of processes we want to be created.
-Enum.reduce loops from 1 to n. //Pg192
+
+The initial value of the accumulator is acc. The function is invoked for each element in the enumerable with the accumulator. The result returned by the function is used as the accumulator for the next iteration. The function returns the last accumulator.
+
+"
+Mapping this definition to the code here, we observe the following-
+
+1.The enumerable here is the the range 1...n ,which is basically 1,2,3...n.
+
+2.In each iteration,the accumulator ( with the initial value here i.e. self()) is passed to the function defined next ,which is 
+
+```elixir
+
+fn (_,send_to) -> 
+               spawn(Chain, :counter, [send_to]) 
+end
+
+``` 
+
+
+3.In the above function,a new process is spawned each time in which the counter function runs. Note that the third parameter to spawn is the parameter for counter function,which is the next PID.
+
+This function returns the PID for the newly spawned process ,which becomes the accumulators value for the next iteration.
+Hence, everytime we spawn the process,we are letting it know of its previous processes PID in the send_to parameter.
+
+4.The reduce function returns the accumulators final value which is the PID of the very last process spawned,and hence is stored in the variable last.
+
+**Let us summarize it briefly.In the first iteration, the function spawns counter with send_to=self ie. the new process created knows that it will send self() the new message it creates.**
+**This process PID is returned to reduce as the next accumulator, say s1. s1 is passed to the new process created in the next iteration and hence it will be the destination for the incoming message sent by the process created next.**
+**In this manner,each process created knows about its previous process and hence knows whom the send the message. When the chain starts, the last process starts,keeps sending messages untill it is received by self(). This has been illustrated.**
+
+```
+iex(5)> self()
+#PID<0.85.0>
+iex(6)> Chain.create_processes(5) 
+#PID<0.108.0> sending 1 to #PID<0.107.0>
+#PID<0.107.0> sending 2 to #PID<0.106.0>
+#PID<0.106.0> sending 3 to #PID<0.105.0>
+#PID<0.105.0> sending 4 to #PID<0.104.0>
+#PID<0.104.0> sending 5 to #PID<0.85.0>
+"Result is 5"
+```
+
+Note that the self() is the last one to receive the message in accordance with the initial value of the accumulator which is self().
+
+Note that guard clauses can be used inside receive do constructs as well.
+
+Coming back to analysing the process overhead,lets look at the run function.It uses a built in Erlang library i.e. tc, which times a functions execution.On passing it the module,function name and arguments, it returns a tuple containing the execution time in microseconds and the function result.
+
+On running it from the command line we get the following results(have removed the IO.puts statement in counter for more clarity)-
+```
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(10)"
+{2111, "Result is 10"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(100)"
+{2334, "Result is 100"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(1000)"
+{4887, "Result is 1000"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(10000)" 
+{29116, "Result is 10000"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir -r chain.exs -e "Chain.run(400000)"
+
+11:36:55.497 [error] Too many processes
+
+
+** (SystemLimitError) a system limit has been reached
+    :erlang.spawn(Chain, :counter, [#PID<0.75.8>])
+    chain.exs:21: anonymous fn/2 in Chain.create_processes/1
+    (elixir) lib/enum.ex:1856: Enum.reduce_range_inc/4
+    chain.exs:19: Chain.create_processes/1
+    (stdlib) timer.erl:197: :timer.tc/3
+    chain.exs:33: Chain.run/1
+    (stdlib) erl_eval.erl:670: :erl_eval.do_apply/6
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir --erl "+P 1000000" -r chain.exs -e "Chain.run(400000)
+> "
+{953754, "Result is 400000"}
+bgargi@bgargi-Inspiron-7570:~/Desktop$ elixir --erl "+P 1000000" -r chain.exs -e "Chain.run(1000000)
+"
+{2370193, "Result is 1000000"}
+```
+
+Note that we can change the default value of the maximum number of processes(after the error was encountered).
+We note that we ran about a million processes **SEQUENTIALLY** in about 2370.193 ms which is about 3 seconds!
+
+This can help illustrate how lightweight elixir processes are.
+It is suggested that the reader should execute the same code on their machines and checkout the time.These results were obtained on a machine with 8GB ram and an Intel i5 quad core processer.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 LINKING PROCESSES-
 
