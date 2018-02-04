@@ -509,6 +509,38 @@ tock in client
 
 This keeps going on and if we open more terminal windows and keep adding clients, we can see it happen in real time. This example does not show any method of handling errors or terminating processes, it simply explains how different nodes can communicate with each other illustrated by the client server model.
 
+-Group leader,we register a given name as the group leader then all the outputs appear on that window.
+
+window2
+```
+$ iex --sname two
+iex(two@light-boy) > Node.connect(:"one@light-boy")
+true
+iex(two@light-boy) > :global.register_name(:two, :erlang.group_leader)
+:yes
+
+```
+and then on window 1
+```
+iex(one@light-boy) > two = :global.whereis_name :two
+#PID<7419.30.0>
+iex(one@light-boy) > IO.puts(two, "Hello")
+:ok
+iex(one@light-boy) > IO.puts(two, "World!")
+:ok
+```
+will show(on window 2)
+
+```
+Hello
+World
+iex(two@light-boy) >
+
+```
+
+### OTP : SERVERS
+
+
 
 
 
