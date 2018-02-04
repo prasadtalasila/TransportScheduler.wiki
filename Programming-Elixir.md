@@ -391,7 +391,129 @@ What we see that even if the process was spawned on node2, we would expect to ge
 
 Also,2 nodes are allowed to connect only if the node's cookies match.
 
-### PASSING PIDs AND MESSAGES BETWEEN NODES.
+# PASSING PIDs AND MESSAGES BETWEEN NODES.
+
+A PID consists of three numbers separated by '.' but is essentially made up of 2 components- node id and process id. When we run a process on our node, the node id is always 0. However, when we export this PID to another node, the node id is the node number on which the process lives.
+
+
+The below example illustrates how we can run client and server on two different nodes. Lets look at the code first.
+
+```elixir
+
+#---
+# Excerpted from "Programming Elixir ≥ 1.6",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material,
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose.
+# Visit http://www.pragmaticprogrammer.com/titles/elixir16 for more book information.
+#---
+defmodule Ticker do
+
+  @interval 2000   # 2 seconds
+  @name     :ticker
+
+  def start do
+    pid = spawn(__MODULE__, :generator, [[]])
+    :global.register_name(@name, pid)
+  end
+
+  def register(client_pid) do
+    send :global.whereis_name(@name), { :register, client_pid }
+  end
+
+  def generator(clients) do
+    receive do
+      { :register, pid } ->
+        IO.puts "registering #{inspect pid}"
+        generator([pid|clients])
+    after
+      @interval ->
+        IO.puts "tick"
+        Enum.each clients, fn client ->
+          send client, { :tick }
+        end
+        generator(clients)
+    end
+  end
+end
+
+defmodule Client do
+
+  def start do
+    pid = spawn(__MODULE__, :receiver, [])
+    Ticker.register(pid)
+  end
+
+  def receiver do
+    receive do
+      { :tick } ->
+        IO.puts "tock in client"
+        receiver()
+    end
+  end
+end
+
+```
+
+On the server side, the a function spawns the generator process and registers it with the name ticker.
+The key thing here which explicitly tells us about working across nodes is ` global.register_name.....`.
+This takes into consideration multiple nodes while naming processes("global scope").
+
+The register function allows the client to be registered in the list of those who want to be ticked. It finds the pid with the name ticker on a global scope,ie across all nodes and passes it on the client pid to be added.
+
+Note that this could have directly been done by sending the `{:register,..` message to the server directly, but the register function provides a neat interface and 'decouples' the client and server working.We get more flexibility to change our working of registration in future,with this sort of a catcher function.
+
+The generator function which is spawned,receives a client list-essentially a list of client PIDs (which is initially empty-see the third parameter of spawn function in start function). It waits for a tuple containing the register message and pid,and again calls itself by adding the pid to the clients list. (Note the use of head and tail matching).
+
+Alternately,it aims to send tick messages to all its clients every 2 seconds, and hence after the interval specified,for each client ,it sends the client a :tick atom,after which it waits.
+
+On the client side,there is simply a startup function which spawns a receiver function,that responds to a given tick received in client as tock.
+
+
+TO get the main idea of running these on different nodes, we will start server on node one and client on node two.
+
+(the initial ticks are because of the IO.PUTS)
+```
+iex(node1@bgargi-Inspiron-7570)5> Ticker.start()
+:yes
+tick                              
+tick                              
+tick                              
+tick                              
+tick                              
+registering #PID<13402.108.0>     
+tick                              
+tick                              
+tick                              
+tick                              
+tick     
+```
+
+Meanwhile, in node2,
+
+```
+iex(node2@bgargi-Inspiron-7570)4> Client.start()
+{:register, #PID<0.108.0>}
+tock in client                    
+tock in client                    
+tock in client                    
+tock in client                    
+tock in client                    
+tock in client                    
+tock in client                    
+tock in client                    
+tock in client     
+
+```
+
+This keeps going on and if we open more terminal windows and keep adding clients, we can see it happen in real time. This example does not show any method of handling errors or terminating processes, it simply explains how different nodes can communicate with each other illustrated by the client server model.
+
+
+
+
+
+
 
 
 
