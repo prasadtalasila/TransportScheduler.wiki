@@ -3,7 +3,7 @@
 Approaching Elixir requires one to "reprogram" their mind regarding the traditional programming notions.
 One of them is the "cornerstone of all programming languages" -assignments.
 
-Reprogram- x=a+1 does** NOT mean that we are assigning** a+1 to x. We are **_asserting_** that x and a+1 are equal.
+CRUX- x=a+1 does **NOT mean that we are assigning a+1** to x. We are **_asserting_** that x and a+1 are equal.
 
 Usually,when we say that `x=3` ,we will happily ask iex to return back x+1 where it gives 4.
 
