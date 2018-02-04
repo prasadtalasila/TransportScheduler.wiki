@@ -290,7 +290,87 @@ $ elixir -r link2.exs
 
 ```
 On linking 2 processes,each has information about when the other exits and if the child process dies i.e. exits,it kills the other.
-trapping ?
+-Trapping
+Handling exit signals from a linked process gracefully in the form of a sophisticated message
+-Monitoring
+Similar to linking, but only one way.
+ 
+When to link and when to monitor?
+-If two processes should be working together and the termination of one should lead to that of the other,link.
+-If we simply want to keep track of the process and know when and why it terminates ,monitor.
+
+# PARALLEL MAPPING
+
+A regular map function returns a list after applying a certain function to each of the elements of the enumerable passed onto it. A parallel map function does the exact same thing,but creates separate processes for separate elements in the collection.
+
+```elixir
+
+#---
+# Excerpted from "Programming Elixir ≥ 1.6",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material,
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose.
+# Visit http://www.pragmaticprogrammer.com/titles/elixir16 for more book information.
+#---
+defmodule Parallel do
+  def pmap(collection, fun) do
+    me = self()
+    collection
+    |> Enum.map(fn (elem) ->
+         spawn_link fn -> (send me, { self(), fun.(elem) }) end
+       end)
+    |> Enum.map(fn (pid) ->
+         receive do { ^pid, result } -> result end
+       end)
+  end
+end
+
+```
+Here,note the use of the "pipe operator"- |> which passes the output from one side as an input to the other.
+Note the sequential order. First, the transformation maps the collection into a list of PIDs.(spawn_link here creates the process AND links it to the current calling process).
+
+Now,this collection goes as an input to the next transformation which converts reach PID to the result obtained from that process.Note how we prevented ourselves from getting into a messy nesting of function calls, with the help of |>. In "Introducing Elixir" by Laurent and Eisenberg, it has been suggested that this should be read out as "goes into".
+
+We notice that ^pid is used. If we dont use it, we get results in a random order.
+
+USING ^PID
+```
+iex(1)> c("pmap.exs")
+[Parallel]
+iex(2)> Parallel.pmap 1..10, &(&1*&1)
+[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+
+```
+USING PID
+
+```
+iex(5)> c("pmap.exs")                
+warning: redefining module Parallel (current version defined in memory)
+  pmap.exs:9
+
+warning: variable "pid" is unused
+  pmap.exs:16
+
+warning: variable "pid" is unused
+  pmap.exs:17
+
+[Parallel]
+iex(6)> Parallel.pmap 1..10, &(&1*&1)
+[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]
+
+
+```
+???WHY THE WARNING? DONT UNDERSTAND USE
+
+
+
+
+
+
+
+
+
 
 ## NODES
 Node.self gives the current node name. What is a node? a running erlang VM.
