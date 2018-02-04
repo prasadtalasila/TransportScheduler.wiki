@@ -73,7 +73,7 @@ iex(33)> a
 iex(34)> [1,a,3]=[a,2,3]
 ** (MatchError) no match of right hand side value: [2, 2, 3]
 ```
-We can force elixir to use an existing pattern value rather than rebinding the variable.This is donell using ^(the pin operator).
+We can force elixir to use an existing pattern value rather than rebinding the variable.This is done using ^(the pin operator).
 ```
 iex(40)> a=1             
 1
