@@ -28,7 +28,8 @@
 
 ### Infrastructure Services
 * [Distributed Application](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Distributed-Application)
-* [Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Install)
+* [Build with Mix](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Buid-with-Mix)
+* [Release-and-Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Release-and-Install)
 * [Application Monitoring](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Application-Monitoring)
 * [Message Passing](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Message-Passing)
 
