@@ -31,3 +31,7 @@
 * [Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Install)
 * [Application Monitoring](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Application-Monitoring)
 * [Message Passing](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Message-Passing)
+
+
+#### References
+1. [Elixir Style Guide](https://github.com/christopheradams/elixir_style_guide)
