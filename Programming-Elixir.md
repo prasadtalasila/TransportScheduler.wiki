@@ -298,6 +298,10 @@ iex(6)> Chain.create_processes(5)
 #PID<0.104.0> sending 5 to #PID<0.85.0>
 "Result is 5"
 ```
+The following diagram will make things more clear-
+
+[[images/process1.png]]
+[[images/prcess2.png]]
 
 Note that the self() is the last one to receive the message in accordance with the initial value of the accumulator which is self().
 
