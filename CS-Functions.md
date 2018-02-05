@@ -154,3 +154,4 @@ Print.print(a)
 # 8
 # 10
 ```
+For details about naming conventions please refer to [Naming Conventions](https://github.com/elixir-lang/elixir/blob/master/lib/elixir/pages/Naming%20Conventions.md).
