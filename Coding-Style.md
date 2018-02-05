@@ -22,6 +22,8 @@
 * [Mocks](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Mocks)
 * [Queue Management](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Queue-Management)
 * [Registry](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Registry)
+* [Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger)
+* [RegEx](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-RegEx)
 * [REST API](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-REST-API)
 
 ### Infrastructure Services
