@@ -300,8 +300,8 @@ iex(6)> Chain.create_processes(5)
 ```
 The following diagram will make things more clear-
 
-[[images/process1.png]]
-[[images/prcess2.png]]
+[[/images/process1.png]]
+[[/images/prcess2.png]]
 
 Note that the self() is the last one to receive the message in accordance with the initial value of the accumulator which is self().
 
