@@ -79,4 +79,4 @@ case 2 do
 end
 #Hi, I'm three
 ```
-**NOTE: ** We use ```if``` with one condition and a possible ```else```, that's it. We use the ```cond``` statement when we have more than one condition and an ```if``` statement isn't enough, by the end, the ```case``` statement is used when you want to pattern match some data. 
+**NOTE**: We use ```if``` with one condition and a possible ```else```, that's it. We use the ```cond``` statement when we have more than one condition and an ```if``` statement isn't enough, by the end, the ```case``` statement is used when you want to pattern match some data. 
