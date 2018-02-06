@@ -45,6 +45,13 @@ Providing a non-boolean will raise an exception:
 false and raise("This error will never be raised") #false
 true or raise("This error will never be raised") #true
 ```
+Please note that it is not necessary for the 2nd operand in the case of ```and``` and ```or``` to be of boolean type. All values except ```false``` and ```nil``` are considered as true.
+```elixir
+true and nil # nil
+true and false # false
+true and 20 # 20
+false and 20 # false (short circuiting)
+```
 Elixir also provides ```||```, ```&&``` and ```!``` which accepts arguments of any type and hence are not strict. For these operators, all values except ```false``` and ```nil``` evaluate to ```true```.
 ```elixir
 # or
@@ -59,6 +66,13 @@ true && 17 #17
 !true #false
 !1 #false
 !nil #true
+```
+In this case, both operands need not be of boolean type.
+```elixir
+1 && 0 # 0
+2 && -1 # -1
+false && -1 # false (short circuiting)
+true or 1 # true (short circuiting)
 ```
 ## Comparison Operators
 Elixir also provides ```==```, ```!=```, ```===```, ```!==```, ```<=```, ```>=```, ```<``` and ```>``` as comparison operators:
