@@ -74,6 +74,7 @@ In this case, both operands need not be of boolean type.
 false && -1 # false (short circuiting)
 true or 1 # true (short circuiting)
 ```
+As a rule of thumb, use ```and```, ```or``` and ```not``` when you are expecting booleans. If any of the arguments are non-boolean, use ```&&```, ```||``` and ```!```.
 ## Comparison Operators
 Elixir also provides ```==```, ```!=```, ```===```, ```!==```, ```<=```, ```>=```, ```<``` and ```>``` as comparison operators:
 ```elixir
