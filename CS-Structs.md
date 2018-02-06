@@ -43,3 +43,7 @@ meg = %{john | name: "Meg"} # %User{age: 27, name: "Meg"}
 ** (KeyError) key :oops not found in: %User{age: 27, name: "Meg"}
 ```
 Note that structs are defined with a fixed set of fields, therefore, after declaration we cannot add more fields to an existing struct.
+
+
+### Questions:
+1.  Coding idiom for nested structures.
