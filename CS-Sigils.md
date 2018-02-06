@@ -9,14 +9,14 @@ regex = ~r/foo|bar/ #~r/foo|bar/
 "bat" =~ regex #false
 ```
 Just like ```/``` to delimit a regular expression, sigils support 8 different delimiters-
-* ~r/hello/
-* ~r|hello|
-* ~r"hello"
-* ~r'hello'
-* ~r(hello)
-* ~r[hello]
-* ~r{hello}
-* ~r<hello>
+* `~r/hello/`
+* `~r|hello|`
+* `~r"hello"`
+* `~r'hello'`
+* `~r(hello)`
+* `~r[hello]`
+* `~r{hello}`
+* `~r<hello>`
 
 For more information on other modifiers and the supported operations with regular expressions click [Regex Module](https://hexdocs.pm/elixir/Regex.html).
 ## Strings
