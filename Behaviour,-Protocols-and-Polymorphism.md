@@ -114,3 +114,6 @@ Student.book_return("Kausam", 5700) #Student Kausam returned book number 5700
 Student.teacher("English", "Ms. Pant") #Ms. Pant is teaching English
 Student.textbook("French", "Intro to French") #The textbook for French is Intro to French
 ```
+
+### Questions:
+1.  Interaction of behaviors-protocols-modules-structs.
