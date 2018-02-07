@@ -30,6 +30,7 @@ list ++ [4, 5, 6] # [1, 2, 3, 4, 5, 6]
 list -- [2] #[1, 3]
 ```
 ## Boolean Operators
+<!---
 Elixir provides three boolean operators: ```or```, ```and``` and ```not```.  These operators are strict in the sense that they expect a boolean (```true``` or ```false```) as their first argument:
 ```elixir
 true and true #true
@@ -52,7 +53,8 @@ true and false # false
 true and 20 # 20
 false and 20 # false (short circuiting)
 ```
-Elixir also provides ```||```, ```&&``` and ```!``` which accepts arguments of any type and hence are not strict. For these operators, all values except ```false``` and ```nil``` evaluate to ```true```.
+--->
+Elixir provides ```||```, ```&&``` and ```!``` which accepts arguments of any type and hence preferred over `and`, `or` and `not`. For these operators, all values except ```false``` and ```nil``` evaluate to ```true```.
 ```elixir
 # or
 1 || true #1
@@ -67,14 +69,16 @@ true && 17 #17
 !1 #false
 !nil #true
 ```
-In this case, both operands need not be of boolean type.
+
 ```elixir
 1 && 0 # 0
 2 && -1 # -1
 false && -1 # false (short circuiting)
 true or 1 # true (short circuiting)
 ```
+<!---
 As a rule of thumb, use ```and```, ```or``` and ```not``` when you are expecting booleans. If any of the arguments are non-boolean, use ```&&```, ```||``` and ```!```.
+--->
 ## Comparison Operators
 Elixir also provides ```==```, ```!=```, ```===```, ```!==```, ```<=```, ```>=```, ```<``` and ```>``` as comparison operators:
 ```elixir
