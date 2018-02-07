@@ -37,6 +37,30 @@ The functioning of the status can be better understood by the following sequence
 [[/images/station_sequence_diagram.png|alt = Station Sequence Diagram]]
 
 [[/images/state_diagram.png|alt = Station State Diagram]]
+
+<details><summary>PlantUML code for Station Sequence Diagram</summary>
+<pre>
+@startuml
+actor S as "Message Source"
+S -> Station: send_query(station, itinerary)
+Station -> "query lookup table" as QLT: check_active(query)
+Station <-- QLT
+alt query_status(query, station_state) == :valid
+loop for all destinations in schedule && stop_function() == false
+opt check_feasibility(connection) && check_preferences() && !neighbour_map[connection.dst_station] 
+Station -> "Station lookup Table" as SLT:lookup_code(connection.dst_station)
+Station <-- SLT
+Station -> Neighbour: send_query(neighbour, computed_itinerary)
+end
+end
+else :invalid
+else :collect
+Station -> QueryCollector: collect(computed_itinerary)
+end
+@enduml
+</pre>
+</details>
+
 <details><summary>PlantUML code for Station State Diagram</summary>
 <pre>
 @startuml
