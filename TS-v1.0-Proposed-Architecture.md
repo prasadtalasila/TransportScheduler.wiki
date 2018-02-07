@@ -36,8 +36,6 @@ To decouple the station for its various dependencies all dependency modules have
 The functioning of the status can be better understood by the following sequence and State diagrams.
 [[/images/station_sequence_diagram.png|alt = Station Sequence Diagram]]
 
-[[/images/state_diagram.png|alt = Station State Diagram]]
-
 <details><summary>PlantUML code for Station Sequence Diagram</summary>
 <pre>
 @startuml
@@ -60,6 +58,9 @@ end
 @enduml
 </pre>
 </details>
+
+
+[[/images/state_diagram.png|alt = Station State Diagram]]
 
 <details><summary>PlantUML code for Station State Diagram</summary>
 <pre>
