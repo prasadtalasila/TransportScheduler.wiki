@@ -652,6 +652,9 @@ iex(two@light-boy) >
 1. Can we produce a module,or have a pluggable system for Erlang mailbox/message processing?Aiming to let Erlang manage the queue management in the mailbox to save ourselves from the copy overhead.
 
 2. Can we monitor an existing process ? ( and not spawn and monitor,just monitor.)
+ANS- YES WE CAN. With the help of monitor function in the process module.
+
+https://hexdocs.pm/elixir/Process.html#monitor/1
 
 3. Can we have a group leader spawning out processes on clusters (distributing them) using an elixir config file? (first try with a hello world)
 
