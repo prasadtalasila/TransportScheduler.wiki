@@ -27,6 +27,10 @@ A receive statement will return the last evaluated expression in the body of the
 Although rarely done, it is possible to write expressions such as Result = receive Msg -> handle(Msg) end, in which a variable (here, Result) is bound to the return value of the receive clause(In this case,the value returned by the handle function). 
 
 It is considered a better practice to make the receive clause the body of a separate function, and to bind the return value of the function to the variable.
+----------
+references-
+
+https://www.safaribooksonline.com/library/view/erlang-programming/9780596803940/ch04s03.html
 
 
 
