@@ -22,6 +22,20 @@ pid now is binded to the PID of the process spawned,namely greet.
 
 The output expected here will be "Hello World!"
 
+The general form of a receive statement-
+
+```elixir
+
+
+receive
+  Pattern1 when Guard1  -> exp11, .., exp1n;
+  Pattern2 when Guard2  -> exp21, .., exp2n;
+  ...
+  Other                 -> expn1, .., expnn
+end
+
+```
+
 A receive statement will return the last evaluated expression in the body of the matched clause. 
 
 Although rarely done, it is possible to write expressions such as Result = receive Msg -> handle(Msg) end, in which a variable (here, Result) is bound to the return value of the receive clause(In this case,the value returned by the handle function). 
