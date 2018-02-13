@@ -22,6 +22,8 @@ pid now is binded to the PID of the process spawned,namely greet.
 
 The output expected here will be "Hello World!"
 
+Checkout the following link for various kinds of functions associated-  [Processes](https://hexdocs.pm/elixir/Process.html)
+
 The general form of a receive statement-
 
 ```elixir
