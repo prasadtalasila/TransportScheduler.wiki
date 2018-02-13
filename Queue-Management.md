@@ -46,7 +46,9 @@ Documentation for Workex is available at [Workex Docs](https://hexdocs.pm/workex
 
 ## Rate Limiters
 
-Rate limiters provide a limit on the maximum number of actions that can be performed in a specific time period. These actions can be per-user or per-process. Following libraries provide this functionality in Elixir:
+Rate limiters provide a limit on the maximum number of actions that can be performed in a specific time period. These actions can be per-user or per-process. Ulf Wiger, CTO of Erlang Solutions suggest rate limiting approach for limiting the maximum memory consumed by an Erlang application.
+
+Following libraries provide this functionality in Elixir:
 
 ### ExRated
 
@@ -81,3 +83,7 @@ Hammer.check_rate("userid", 60_000, 10)
 Tutorial on Hammer: [Hammer tutorial](https://hexdocs.pm/hammer/tutorial.html)
 
 
+### References
+1. http://erlang.2086793.n4.nabble.com/monitor-message-queue-of-a-process-td2095937.html
+1. http://erlang.org/doc/man/erlang.html#process_flag_max_heap_size
+1. Indirect specification of application resource limits using system calls in Erlang - prx module ([code](https://github.com/msantos/prx), [wiki](https://github.com/msantos/prx/wiki))
