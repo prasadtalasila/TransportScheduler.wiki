@@ -84,4 +84,6 @@ useful libraries - [flame graphs](https://github.com/proger/eflame), [benchfella
 [Erlang efficiency guide](http://erlang.org/doc/efficiency_guide/introduction.html)    
 
 
-[Seven Concurrency Models in Seven Weeks (pdf)](http://ontheroad.qiniudn.com/blog/resources/Seven%20Concurrency%20Models%20in%20Seven%20Weeks.pdf_9f63659e283556c488223d044c8c8bd1)
+### Transport Authorities / Datasets
+[Massachusetts Bay Transportation Authority](https://github.com/mbta) - [concentrate](https://github.com/mbta/concentrate)    
+GTFS parsers in Elixir - [serial](https://github.com/bhelx/gtfs), [Concurrent](https://github.com/propershark/concurrent_gtfs) 
