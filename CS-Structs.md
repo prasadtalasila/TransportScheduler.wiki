@@ -44,6 +44,7 @@ meg = %{john | name: "Meg"} # %User{age: 27, name: "Meg"}
 ```
 Note that structs are defined with a fixed set of fields, therefore, after declaration we cannot add more fields to an existing struct.
 
+**Note**: The struct cannot be used in the same context in which it was defined.
 
 ### Questions:
 1.  Coding idiom for nested structures.
