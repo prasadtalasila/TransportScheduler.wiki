@@ -138,19 +138,19 @@ Student.textbook("French", "Intro to French") #The textbook for French is Intro 
 Elixir also allows having structs, behaviours and protocols within the same module if the need arises, as shown below - 
 ```elixir
 defmodule First do
+    @callback say_hello(name :: String.t) :: nil
     defprotocol Empty do
         def empty?(arg)
     end
-    @callback say_hello(name :: String.t) :: nil
     defstruct name: "John", age: 27
 end
 defmodule Second do
     @behaviour First
+    def say_hello(name), do: IO.puts("Hello " <> name)
     defimpl First.Empty, for: List do
         def empty?([]), do: true
         def empty?(_), do: false
     end
-    def say_hello(name), do: IO.puts("Hello " <> name)
     default_name = %First{}
     IO.puts(default_name.name)
 end
@@ -162,5 +162,3 @@ Second.say_hello("User")
 # false
 # Hello User
 ```
-### Questions:
-1.  Interaction of behaviors-protocols-modules-structs.
