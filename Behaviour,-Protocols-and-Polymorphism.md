@@ -57,8 +57,23 @@ IO.puts(Blank.blank? %{:name => "Prateek", 2 => :Press})
 ```
 
 ## Modules and Protocols
-(code snippet and explanation of protocols put in modules)
+Elixir also allows us to define protocols and provide its implementation in different modules (Caution: Fully qualified name must be used during the implementation of the protocol). 
+```elixir
+defmodule First do
+    defprotocol Empty do
+        def empty?(arg)
+    end
+end
+defmodule Second do
+    defimpl First.Empty, for: List do #Note the usage of the fully qualified name of the protocol
+	   def empty?([]), do: true
+	   def empty?(_), do: false
+    end
+end
 
+IO.puts(First.Empty.empty? []) # true
+IO.puts(First.Empty.empty? [12]) # false
+```
 
 # Behaviour?
 Behaviours provide a way to 
@@ -119,6 +134,33 @@ Student.book_return("Kausam", 5700) #Student Kausam returned book number 5700
 Student.teacher("English", "Ms. Pant") #Ms. Pant is teaching English
 Student.textbook("French", "Intro to French") #The textbook for French is Intro to French
 ```
-
+## Interaction among behaviours, protocols, modules and structs
+Elixir also allows having structs, behaviours and protocols within the same module if the need arises, as shown below - 
+```elixir
+defmodule First do
+    defprotocol Empty do
+        def empty?(arg)
+    end
+    @callback say_hello(name :: String.t) :: nil
+    defstruct name: "John", age: 27
+end
+defmodule Second do
+    @behaviour First
+    defimpl First.Empty, for: List do
+        def empty?([]), do: true
+        def empty?(_), do: false
+    end
+    def say_hello(name), do: IO.puts("Hello " <> name)
+    default_name = %First{}
+    IO.puts(default_name.name)
+end
+IO.puts(First.Empty.empty? [])
+IO.puts(First.Empty.empty? [12])
+Second.say_hello("User")
+# John
+# true
+# false
+# Hello User
+```
 ### Questions:
 1.  Interaction of behaviors-protocols-modules-structs.
