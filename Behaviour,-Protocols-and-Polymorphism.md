@@ -55,6 +55,11 @@ IO.puts(Blank.blank? %{:name => "Prateek", 2 => :Press})
 #true
 #false
 ```
+
+## Modules and Protocols
+(code snippet and explanation of protocols put in modules)
+
+
 # Behaviour?
 Behaviours provide a way to 
 * Define a set of functions that have to be implemented by a module.
