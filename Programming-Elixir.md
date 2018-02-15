@@ -645,7 +645,26 @@ iex(two@light-boy) >
 
 ```
 
-### OTP : SERVERS
+### A PEEP INTO LINKING MODULES:BEHAVIOURS AND USE
+
+An Elixir behaviour is a list of functions. It is used by a module to declare that the  module is going to implement those functions mentioned the behaviour. Hence, it is like an "interface" in Java.
+We will see in the proceeding chapters as to behaviours provide us with a way to "document" as well as "enforce" the public functions that a module should implement.
+
+When we say `use GenServer`, we get 1. a behaviour that specifies the gen_server callbacks and 2.The default implementations for those callbacks.
+
+
+### OTP (OPEN TELECOM PLATFORM): SERVERS
+
+To start with, OTP is a "collection" of libraries along with a database(Mnesia) and Erlang,which defines a "structure" for our program.This "structure" is defined in terms of "heirarchies of applications", wherein each application consists of a number of processes.
+
+However,they are not any arbitrary processes. Each follows a certain convention or a "behaviour". Each behaviour when implemented runs in a separate process. 
+
+
+
+
+
+
+
 -----------------------------------------------------------------------
 # SOME QUESTIONS -
 
