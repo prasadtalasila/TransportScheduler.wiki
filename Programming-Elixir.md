@@ -659,7 +659,10 @@ More on behaviours can be found on [Behaviours](https://github.com/prasadtalasil
 
 To start with, OTP is a "collection" of libraries along with a database(Mnesia) and Erlang,which defines a "structure" for our program.This "structure" is defined in terms of "heirarchies of applications", wherein each application consists of a number of processes.
 
-However,they are not any arbitrary processes. Each follows a certain convention or a "behaviour". Each behaviour when implemented runs in a separate process. 
+However,they are not any arbitrary processes. Each follows a certain convention or a "behaviour". Each behaviour when implemented runs in a separate process.
+
+As mentioned earlier, on mentioning `use GenServer` we are expected to follow the structure of defining the following-
+
 
 
 
