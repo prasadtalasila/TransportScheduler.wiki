@@ -705,7 +705,7 @@ The  `use genserver` line here lets us handle the callbacks.Even though there ar
 
 1. `GenServer.start_link(module_name,initial_value,[list of options])` triggers `init(initial_value)`.
 
-RETURNS- `{:ok,state}` on success and {:stop,reason} on failure.
+RETURNS- `{:ok,state}` on success and `{:stop,reason}` on failure.
 
 
 2. `GenServer.call(pid,request)` triggers `handle_call(request,from,state)`.The `from` argument here is a tuple containing the PID of the client with a unique tag.
@@ -722,6 +722,8 @@ RETURNS- `{:noreply,new_state}` or `{:stop,reason,new_state}`.
 Like the handle_call function,the default inplementation stops the  server with a :bad_cast error.
 
 4. Any random messages like timeout messages are handled by handle_info. Also,messages sent to the PID using send are also sent to this function,bypassing the GenServer.
+
+
 
 
 
