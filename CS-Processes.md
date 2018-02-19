@@ -99,6 +99,13 @@ defmodule Sequence.Server do
   end
 end
 ```
+-----------------------
+SUPERVISORS-
+
+Although we can define Supervisors in different modules, the Elixir style is to include them inline.
+
+
+
 
 ----------
 references-
