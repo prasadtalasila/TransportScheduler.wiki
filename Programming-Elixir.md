@@ -663,7 +663,74 @@ However,they are not any arbitrary processes. Each follows a certain convention 
 
 The behaviour which will be discussed in this chapter is that of the GenServer.The following table clearly lists out the callbacks which can (optionally) be defined in our module , and which calls they are triggered by-
 
-[[images/tablegenserver.png]]
+[[/images/tablegenserver]]
+
+(Image taken from Introducing Elixir-By Laurent and Eisenberg)
+
+We will use implement this behaviour in the following example
+
+```elixir
+
+
+#---
+# Excerpted from "Programming Elixir ≥ 1.6",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material,
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose.
+# Visit http://www.pragmaticprogrammer.com/titles/elixir16 for more book information.
+#---
+defmodule Sequence.Server do
+  use GenServer                
+
+  def init(initial_number) do   
+    { :ok, initial_number }
+  end
+
+  def handle_call(:next_number, _from, current_number) do   
+    {:reply, current_number, current_number + 1}
+  end
+
+  def handle_cast({:increment_number, delta}, current_number) do
+    { :noreply, current_number + delta}
+  end
+  
+  def format_status(_reason, [ _pdict, state ]) do #Customise state display of server
+    [data: [{'State', "My current state is '#{inspect state}', and I'm happy"}]]                                                                   
+  end
+  
+end
+```
+The  `use genserver` line here lets us handle the callbacks.Even though there are default implementations for these callback functions,we can override them with our application oriented implementations. A brief description of these-
+
+1. `GenServer.start_link(module_name,initial_value,[list of options])` triggers `init(initial_value)`.
+
+RETURNS- `{:ok,state}` on success and {:stop,reason} on failure.
+
+
+2. `GenServer.call(pid,request)` triggers `handle_call(request,from,state)`.The `from` argument here is a tuple containing the PID of the client with a unique tag.
+
+RETURNS- `{:reply,result,new_state [,:hibernate|timeout]}` or `{:stop,reason,reply,new_state}` signalling after sending the response that the server is going to terminate.
+
+It should be noted that the default implementation always stops the server with a :bad_call error and hence this callback should always be implemented. 
+
+
+3. `GenServer.cast(pid,request)` triggers `handle_cast(request,state)` which handles asynchronous messages wherein the client doesnt have to wait for a reply.
+
+RETURNS- `{:noreply,new_state}` or `{:stop,reason,new_state}`.
+
+Like the handle_call function,the default inplementation stops the  server with a :bad_cast error.
+
+4. Any random messages like timeout messages are handled by handle_info. Also,messages sent to the PID using send are also sent to this function,bypassing the GenServer.
+
+
+
+
+
+
+
+
+
 
 
 
