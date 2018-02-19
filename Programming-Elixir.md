@@ -661,7 +661,9 @@ To start with, OTP is a "collection" of libraries along with a database(Mnesia) 
 
 However,they are not any arbitrary processes. Each follows a certain convention or a "behaviour". Each behaviour when implemented runs in a separate process. 
 
-The behaviour which will be discussed in this chapter is that of the GenServer.
+The behaviour which will be discussed in this chapter is that of the GenServer.The following table clearly lists out the callbacks which can (optionally) be defined in our module , and which calls they are triggered by-
+
+[[images/tablegenserver.png]]
 
 
 
