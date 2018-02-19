@@ -695,7 +695,7 @@ defmodule Sequence.Server do
     { :noreply, current_number + delta}
   end
   
-  def format_status(_reason, [ _pdict, state ]) do #Customise state display of server
+  def format_status(_reason, [ _pdict, state ]) do #Customize state display of server
     [data: [{'State', "My current state is '#{inspect state}', and I'm happy"}]]                                                                   
   end
   
@@ -722,6 +722,51 @@ RETURNS- `{:noreply,new_state}` or `{:stop,reason,new_state}`.
 Like the handle_call function,the default inplementation stops the  server with a :bad_cast error.
 
 4. Any random messages like timeout messages are handled by handle_info. Also,messages sent to the PID using send are also sent to this function,bypassing the GenServer.
+
+An implementation-
+
+```
+iex> { :ok, pid } = GenServer.start_link(Sequence.Server, 100)
+{:ok,#PID<0.60.0>}
+iex> GenServer.call(pid, :next_number)
+100
+iex> GenServer.call(pid, :next_number)
+101
+iex> GenServer.cast(pid, {:increment_number, 200})
+:ok
+iex> GenServer.call(pid, :next_number)
+302
+```
+
+The third parameter of the start_link functions provides us with a variety of options which we can use. One of them is the debug trace,which prints the message activity.
+
+```
+iex> {:ok,pid} = GenServer.start_link(Sequence.Server, 100, [debug: [:trace]])
+{:ok,#PID<0.68.0>}
+iex> GenServer.call(pid, :next_number)
+*DBG* <0.68.0> got call next_number from <0.25.0>
+*DBG* <0.68.0> sent 100 to <0.25.0>, new state 101
+100
+iex> GenServer.call(pid, :next_number)
+*DBG* <0.68.0> got call next_number from <0.25.0>
+*DBG* <0.68.0> sent 101 to <0.25.0>, new state 102
+101
+```
+get_status is another useful sys function:
+
+```
+iex> :sys.get_status pid
+{:status,#PID<0.57.0>,{:module,:gen_server},[["$ancestors": [#PID<0.25.0>],
+"$initial_call":
+{Sequence.Server,:init,1}],:running,#PID<0.25.0>,[],
+[header: 'Status for generic server <0.57.0>',
+data: [{'Status',:running},{'Parent',#PID<0.25.0>},{'Logged events',[]}],
+data: [{'State',102}]]]}
+```
+
+
+
+
 
 
 
