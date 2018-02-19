@@ -913,28 +913,8 @@ Also note that count stores the PID in which this agent is runnning.
 
 Checkout [Agents-Coding Style](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Processes#agents-typical-use) for an example of usage of agents.
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+It should be noted that agents and tasks run as OTP servers and thus we can easily distribute them. This can be done  by giving them a global name- `@name {:global,__MODULE__}`
+Hence, now when we pass - `Agent.start_link(....,name: @name)` and connect to nodes and start it on only one of the nodes, the other node will still respond to a query.
 
 
 -----------------------------------------------------------------------
