@@ -764,6 +764,10 @@ data: [{'Status',:running},{'Parent',#PID<0.25.0>},{'Logged events',[]}],
 data: [{'State',102}]]]}
 ```
 
+---------------------------------------------------------------
+### OTP:SUPERVISORS
+
+
 
 
 
