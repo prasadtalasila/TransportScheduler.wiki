@@ -57,3 +57,40 @@ Student.teacher("English", "Ms. Pant") #Ms. Pant is teaching English
 Student.textbook("French", "Intro to French") #The textbook for French is Intro to French
 ```
 Please note that if a module adopting a given behaviour doesn’t implement one of the callbacks required by that behaviour, a compile-time warning will be generated.
+### @impl
+After Elixir v1.5 we can mark which functions in a given module are an implementation of a callback using the `@impl`. Let's consider the following example - 
+```elixir
+defmodule MyApp do
+  @behaviour Plug
+
+  def init(_opts) do
+    opts
+  end
+
+  def call(conn, _opts) do
+    Plug.Conn.send_resp(conn, 200, "hello world")
+  end
+end
+```
+Let's assume both `init/1` and `call/2` are to be implemented if we adopt the behaviour of `Plug`, however, as more and more functions are added to the `MyApp` module, it becomes increasingly harder to know the purposes of the `init/1` and `call/2` functions, i.e., for an unfamiliar developer it is difficult to know whether those functions are part of the `MyApp` API or are they implementations of a given callback?
+
+Elixir v1.5 introduces the `@impl` attribute, which allows us to mark that certain functions are implementations of callbacks.
+```elixir
+defmodule MyApp do
+  @behaviour Plug
+
+  @impl true
+  def init(_opts) do
+    opts
+  end
+
+  @impl Plug  #if we want to explicitly document which behaviour defines the callback being implemented
+  def call(conn, _opts) do
+    Plug.Conn.send_resp(conn, 200, "hello world")
+  end
+end
+```
+This approach is highly recommended as it provides the following advantages-
+* Code readability is increased, as it is now clear which functions are part of our API and which ones are callback implementations.
+* If we define `@impl` before a function that is not a callback, Elixir will generate a warning. This is helpful in case of typos or in case the behaviour definition changes.
+* If we use `@impl` in one implementation, we have to declare `@impl` for all the other implementations in the same module (else a warning is generated), hence keeping our modules consistent.
