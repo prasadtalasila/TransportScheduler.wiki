@@ -835,7 +835,7 @@ and at the same time
 
 2. "Dont give us the extra control that writing our own GenServer gives us."
 
-*** WHAT IS A TASK?** A function that runs in the background. A simple example-
+* ** WHAT IS A TASK?** A function that runs in the background. A simple example-
 
 ```elixir
 #---
@@ -894,10 +894,24 @@ children = [
 
 * **WHAT IS AN AGENT?** A background process that maintains state.
 
+```
+iex> { :ok, count } = Agent.start(fn -> 0 end)
+{:ok, #PID<0.69.0>}
+iex> Agent.get(count, &(&1))
+0
+iex> Agent.update(count, &(&1+1))
+:ok
+iex> Agent.update(count, &(&1+1))
+:ok
+iex> Agent.get(count, &(&1))
+2
+```
 
+Note that `&(&1)` is same as `fn x-> x end` and hence `&(&1 + 1)` is same as `fn x -> x + 1 end`.
+From the above example, it is clear that the get function lets us question the state by applying the function provided in the second argument to the state and replying with a result.The update differs from get only in the aspect that it actually changes the value of its state after applying the function.
+Also note that count stores the PID in which this agent is runnning.
 
-
-
+Checkout [Agents-Coding Style](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Processes#agents-typical-use) for an example of usage of agents.
 
 
 
