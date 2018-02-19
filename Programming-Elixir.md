@@ -823,10 +823,69 @@ Note that, we will also have to monitor and supervise the stash process itself, 
 The main supervisor will keep track of the stash worker and the second supervisor,which further takes care of our sequence server.
 
 In order to access the last value,the sequence server needs to know the PID of the stash.
+----------------------------------------
+### OTP:APPLICATIONS
+
+> _It might help to see the word application and in your head but pronounce it component or service_
+
+An application can be thought of as a "bunch of code" with a "descriptor".
+Let us look into the mix.exs file which is generated.There is a file "name.app" associated with our project which contains the specifications for the runtime environment.Mix creates this file by combining the information from itself and the compilation.
+
+When we create a project using `mix new --sup sequence`,it adds information to the mix.exs file as follows-
+
+```
+ def application do
+    [
+      mod: {
+        Sequence,[]}
+    ]
+  end
+```  
+This means that the top level module is Sequence.It is assumed that it will have a `start` function.The parameters are passed as an empty list.
+
+Recall that we hardcoded the call to startlink to pass 123 to our application.
+
+```elixir
+def start(_type, _args) do
+    # List all child processes to be supervised
+    children = [
+      worker(Sequence.server,[123])
+    ]
+
+    opts = [strategy: :one_for_one, name: Sequence.Supervisor]
+    {:ok,pid}=Supervisor.start_link(children, opts)
+  end
+```
+
+We can do the same from the mix.exs file itself, by writing-
+
+```
+def application do
+    [
+        mod: {Sequence,456}
+        registered: [Sequence.Server]
+    ]
+    
+end
+```
+
+
+and modify our `start` function as 
+
+```elixir
+def start(_type, initial_number) do
+   Sequence.Supervisor.start_link(initial_number)
+  end
+```
+Note that the register option lists the name that our application will register.
+One should try `mix compile` and see the .app file generated.
+
+
+
+
 
 -----------------------------------------
 ### TASKS AND AGENTS
-
 Tasks and agents are simple Elixir abstractions, which -
 
 1. "Let us not be bothered with the low level details of spawn,send and receive".
