@@ -100,12 +100,14 @@ defmodule Sequence.Server do
 end
 ```
 -----------------------
+
 SUPERVISORS-
 
 Although we can define Supervisors in different modules, the Elixir style is to include them inline.
+
 -----
 
-AGENTS-TYPICAL USE 
+### AGENTS-TYPICAL USE 
 
 Frequency module here maintains a list of word-frequency pairs in a map.
 The dictionary is stored in an agent,which is named after the module.
