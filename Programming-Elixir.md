@@ -825,7 +825,74 @@ The main supervisor will keep track of the stash worker and the second superviso
 In order to access the last value,the sequence server needs to know the PID of the stash.
 
 -----------------------------------------
+### TASKS AND AGENTS
 
+Tasks and agents are simple Elixir abstractions, which -
+
+1. "Let us not be bothered with the low level details of spawn,send and receive".
+
+and at the same time 
+
+2. "Dont give us the extra control that writing our own GenServer gives us."
+
+*** WHAT IS A TASK?** A function that runs in the background. A simple example-
+
+```elixir
+#---
+# Excerpted from "Programming Elixir ≥ 1.6",
+# published by The Pragmatic Bookshelf.
+# Copyrights apply to this code. It may not be used to create training material,
+# courses, books, articles, and the like. Contact us if you are in doubt.
+# We make no guarantees that this code is fit for any purpose.
+# Visit http://www.pragmaticprogrammer.com/titles/elixir16 for more book information.
+#---
+defmodule Fib do
+  def of(0), do: 0
+  def of(1), do: 1
+  def of(n), do: Fib.of(n-1) + Fib.of(n-2)
+end
+
+IO.puts "Start the task"
+worker = Task.async(fn -> Fib.of(20) end) 
+IO.puts "Do something else"
+# ...
+IO.puts "Wait for the task"
+result = Task.await(worker)
+
+IO.puts "The result is #{result}"
+```
+The `Task.async....` call "spawns" the given function in another process and returns a "task descriptior" which is essentially a PID and a ref used to identify the task later.
+
+Once this is done,the code keeps running and the `Task.await..` and uses the task descriptor to wait and fetch the return value.
+
+On running,we observe-
+
+```
+Start the task
+Do something else
+Wait for the task
+The result is 6765
+```
+
+We can also pass the module name,function name and arguments if any by making the following changes-
+
+```elixir
+worker = Task.async(Fib, :of, [20])
+result = Task.await(worker)
+IO.puts "The result is #{result}" 
+```
+
+--tasks and supervision 
+
+1. link a task to a currently supervised process by using `start_link` instead of `async`.If the function running in the task crashes, `start_link` usage will make the process end immediately while the usage of `async` will end the process when we call `await` on the crashed task.
+2.Can directly supervise tasks by mentioning it as a child.
+```elixir
+children = [
+    worker(Task,[ fn -> do_something_random() end ])
+]
+```
+
+* **WHAT IS AN AGENT?** A background process that maintains state.
 
 
 
