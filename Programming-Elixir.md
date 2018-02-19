@@ -767,6 +767,13 @@ data: [{'State',102}]]]}
 ---------------------------------------------------------------
 ### OTP:SUPERVISORS
 
+Now that we are comfortable with the basics of implementing the GenServer behaviour, the next step is to handle unexpected messages and errors which force the application to stop,leading to loss of all requests.. Like the GenServer behaviour,we have an OTP _Supervisor_ behaviour which performs the monitoring and restarting of processing in case of failures.
+
+
+
+
+
+
 
 
 
