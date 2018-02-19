@@ -769,6 +769,64 @@ data: [{'State',102}]]]}
 
 Now that we are comfortable with the basics of implementing the GenServer behaviour, the next step is to handle unexpected messages and errors which force the application to stop,leading to loss of all requests.. Like the GenServer behaviour,we have an OTP _Supervisor_ behaviour which performs the monitoring and restarting of processing in case of failures.
 
+Let us examine the following code-
+
+```elixir
+defmodule Sequence do
+  use Application
+
+  def start(_type, _args) do
+    # List all child processes to be supervised
+    children = [
+      worker(Sequence.server,[123])
+    ]
+
+    opts = [strategy: :one_for_one, name: Sequence.Supervisor]
+    {:ok,pid}=Supervisor.start_link(children, opts)
+  end
+end
+```
+The start function creates a supervisor. When the application starts, the function start is called. 
+It creates a list of child servers,using the `worker` function. `[123]` denotes the initial parameter.Now,on calling `Supervisor.start_link(children,opts)`,we pass the list of child specifications and options,and for **each** of these children the supervisor process will call start_link function.(the same function defined in the previous chapter).
+
+On trying this out,
+
+```
+iex> Sequence.Server.increment_number 3
+:ok
+iex> Sequence.Server.next_number
+126
+iex(3)> Sequence.Server.increment_number "cat"
+:ok
+iex(4)> 14:22:06.269 [error] GenServer Sequence.Server terminating
+Last message: {:"$gen_cast", {:increment_number, "cat"}}
+State: [data: [{'State', "My current state is '127', and I'm happy"}]]
+** (exit) an exception was raised:
+** (ArithmeticError) bad argument in arithmetic expression
+(sequence) lib/sequence/server.ex:27: Sequence.Server.handle_cast/2
+(stdlib) gen_server.erl:599: :gen_server.handle_msg/5
+(stdlib) proc_lib.erl:239: :proc_lib.init_p_do_apply/3
+iex(4)> Sequence.Server.next_number
+123
+iex(5)> Sequence.Server.next_number
+124
+```
+We notice that on passing a bad argument, we get a detailed error report. Moreover,on again calling the next_number function we see that the server has restarted with the initial parameter that was 123.
+However,this process doesnt have any memory of the last previous value.Hence, when our server has a meaning of "state" to it, it is essential that we keep track of the last state before it crashes.
+
+A natural solution that comes up is to make a different worker process which keeps track of the state so that whenever the server crashes, we can recover the number from this process. Lets call it "stash".
+
+Note that, we will also have to monitor and supervise the stash process itself, for which we will create another umbrella supervisor. The structure proposed is as follows-
+
+[[/images/supervisor_tree]]
+
+The main supervisor will keep track of the stash worker and the second supervisor,which further takes care of our sequence server.
+
+In order to access the last value,the sequence server needs to know the PID of the stash.
+
+-----------------------------------------
+
+
 
 
 
