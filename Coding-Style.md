@@ -37,3 +37,4 @@
 
 #### References
 1. [Elixir Style Guide](https://github.com/christopheradams/elixir_style_guide)
+1. [Elixir language documentation](https://hexdocs.pm/elixir/api-reference.html)
