@@ -11,15 +11,15 @@
 
 #### Elixir Language ####
 * [Coding Style](https://github.com/prasadtalasila/TransportScheduler/wiki/Coding-Style)    
-* [Introducing Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/Introducing-Elixir)
-* [Programming Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/Programming-Elixir)
 * [Process Model](https://github.com/prasadtalasila/TransportScheduler/wiki/Process-Model)
-* [Behaviors, Protocols and Polymorphism](https://github.com/prasadtalasila/TransportScheduler/wiki/Behaviour,-Protocols-and-Polymorphism)
 * [Data structures and polymorphism](https://github.com/prasadtalasila/TransportScheduler/wiki/Structures-and-data-polymorphism)
 * Testing
     * [TDD in Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/TDD-in-Elixir)
     * [Testing Patterns](https://github.com/prasadtalasila/TransportScheduler/wiki/Testing-Patterns)
 * [Code Profiling](https://github.com/prasadtalasila/TransportScheduler/wiki/Code-Profiling)    
+* Book Reviews
+    * [Introducing Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/Introducing-Elixir)
+    * [Programming Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/Programming-Elixir)
 
 
 #### Miscellaneous ####
