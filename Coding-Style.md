@@ -13,6 +13,7 @@
 * [Processes](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Processes)
 * [IO and File Systems](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-IO-and-File-Systems)
 * [Protocols](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Protocols)
+* [Behaviours, Protocols, Modules and Structs](https://github.com/prasadtalasila/TransportScheduler/wiki/Behaviours,-Protocols,-Modules-and-Structs)
 * [Sigils](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Sigils)
 * [Exceptions](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Exceptions)
 * [Names](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Names)
