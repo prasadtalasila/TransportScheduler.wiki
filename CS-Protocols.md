@@ -64,4 +64,24 @@ IO.puts(inspect %{:a => 1, 2 => :b})
 # %{2 => :b, :a => 1}
 ```
 
+## Modules and Protocols
+Elixir also allows us to define protocols and provide its implementation in different modules (Caution: Fully qualified name must be used during the implementation of the protocol). 
+```elixir
+defmodule First do
+    defprotocol Empty do
+        def empty?(arg)
+    end
+end
+
+defmodule Second do
+    defimpl First.Empty, for: List do #Note the usage of the fully qualified name of the protocol
+	   def empty?([]), do: true
+	   def empty?(_), do: false
+    end
+end
+
+IO.puts(First.Empty.empty? []) # true
+IO.puts(First.Empty.empty? [12]) # false
+```
+
 
