@@ -11,7 +11,6 @@ Since there is no standard implementation of packages in elixir to obtain a logi
 1. Elixir allows one to define sub modules within a module by this does not have any significance above semantics as the sub module will be defined as a top level module with the name of the parent module followed by a dot prefixed. This need not imply an relation between the parent and child module, hence in the project no module will be defined within another module as it does not provide any benefit at least in case of this project.
 
 2. Another reason sub modules will not be used as one can straight away define a module with the parent module name prefixed to imply any semantic relation.
-eg: All modules in the TransportScheduler application will be prefixed by TS. to show that the modules are a part of the application.
 
 ### Naming
 1. The Naming of all the modules will be done in camel case while the ".ex" or ".exs" files in which the modules are defined will be named in snake case of the Module name.
