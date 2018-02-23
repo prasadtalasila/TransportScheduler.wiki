@@ -1,5 +1,5 @@
 ## Interaction among behaviours, protocols, modules and structs
-Elixir also allows having structs, behaviours and protocols within the same module if the need arises, as shown below - 
+Elixir allows having structs, behaviours and protocols within the same module if the need arises, as shown below - 
 ```elixir
 defmodule First do
     @callback say_hello(name :: String.t) :: nil
