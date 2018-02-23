@@ -10,7 +10,10 @@ defmodule First do
 end
 defmodule Second do
     @behaviour First
+    
+    @impl First
     def say_hello(name), do: IO.puts("Hello " <> name)
+
     defimpl First.Empty, for: List do
         def empty?([]), do: true
         def empty?(_), do: false
