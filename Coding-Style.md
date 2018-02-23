@@ -16,7 +16,7 @@
 * [Behaviours, Protocols, Modules and Structs](https://github.com/prasadtalasila/TransportScheduler/wiki/Behaviours,-Protocols,-Modules-and-Structs)
 * [Sigils](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Sigils)
 * [Exceptions](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Exceptions)
-* [Names](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Names) (TODO)
+* [Names](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Names)
 
 ### Standard Libraries
 * [Process Monitoring and Recovery](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Process-Monitoring-and-Recovery) (TODO)
