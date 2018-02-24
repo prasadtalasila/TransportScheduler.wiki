@@ -67,6 +67,7 @@ ETS in-memory DB options - [docs](https://elixirschool.com/lessons/specifics/ets
 [Advice on using ETS](http://stackoverflow.com/questions/6918712/erlang-ets-tables-versus-message-passing-optimization-concerns)    
 EEx - Embedded Elixir, to be used for obtaining station transit time functions from another module at run time [docs](https://hexdocs.pm/eex/EEx.html)    
 Graceful GenServer shutdown in Elixir - [1](https://jbodah.github.io/blog/2017/05/18/implementing-graceful-exits-elixir/), [2](https://groups.google.com/forum/#!topic/elixir-lang-talk/vxOtIXdqiWw)    
+[Elixir closures](https://www.amberbit.com/blog/2015/6/14/closures-elixir-vs-ruby-vs-javascript/)    
 
 ### Elixir Process Model ###
 [Concurrency in Erlang and Scala: The Actor Model](https://rocketeer.be/articles/concurrency-in-erlang-scala/)
