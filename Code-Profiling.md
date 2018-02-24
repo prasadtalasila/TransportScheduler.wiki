@@ -264,3 +264,4 @@ for more information on the usage refer [https://github.com/alco/benchfella](htt
 
 #### References
 1. [References from profiling issue](https://github.com/prasadtalasila/TransportScheduler/issues/28)
+1. [Elixir and Erlang Performance Monitoring](https://www.cogini.com/files/elixir-performance.pdf)
