@@ -55,4 +55,4 @@ The function `hello/0` traverses through the list of connected nodes and for rea
 ### References
 1. [Elixir Node module](https://hexdocs.pm/elixir/Node.html)
 1. [Elixir Application module](https://hexdocs.pm/elixir/Application.html)
-1. [Erlang documentation on distributed applications](http://erlang.org/doc/design_principles/distributed_applications.html)
+1. [Erlang documentation on distributed applications](http://erlang.org/doc/design_principles/distributed_applications.html), [a review article](http://learnyousomeerlang.com/distributed-otp-applications)    
