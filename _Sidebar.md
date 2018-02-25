@@ -11,8 +11,6 @@
 
 #### Elixir Language ####
 * [Coding Style](https://github.com/prasadtalasila/TransportScheduler/wiki/Coding-Style)    
-* [Process Model](https://github.com/prasadtalasila/TransportScheduler/wiki/Process-Model)
-* [Data structures and polymorphism](https://github.com/prasadtalasila/TransportScheduler/wiki/Structures-and-data-polymorphism)
 * Testing
     * [TDD in Elixir](https://github.com/prasadtalasila/TransportScheduler/wiki/TDD-in-Elixir)
     * [Testing Patterns](https://github.com/prasadtalasila/TransportScheduler/wiki/Testing-Patterns)
@@ -23,6 +21,7 @@
 
 
 #### Miscellaneous ####
+* [Process Model](https://github.com/prasadtalasila/TransportScheduler/wiki/Process-Model)
 * [Brain Dump](https://github.com/prasadtalasila/TransportScheduler/wiki/Brain-dump)
 * [UML Diagrams](https://github.com/prasadtalasila/TransportScheduler/wiki/UML-diagrams)
 * [References](https://github.com/prasadtalasila/TransportScheduler/wiki/References)
