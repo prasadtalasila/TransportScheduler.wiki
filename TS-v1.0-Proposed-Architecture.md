@@ -79,7 +79,7 @@ compute_itinerary -> query_fulfilment_check : check_stop
 </pre>
 </details>
 
-The [station code outline page](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-Code-Outline) contains more information about the state machine used in station process.
+The [station FSM](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-FSM) page contains more information about the state machine used in station process.
 
 ### Tests on Station
 The tests for the Station module have been documented in [Station Tests For TS-v1.0-alpha](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-Tests-for-TS-v1.0-alpha).
