@@ -37,29 +37,135 @@ elixir assertion_test.exs
 Some of the common functions are given below:
 * `configuration()` - returns ExUnit configuration.
 
-* `configure(options)` - Configures ExUnit. The following options are supported-
-   * `:as_receive_timeout`
-   * `:autorun`
-   * `:capture_log`
-   * `:colors`
-   * `:exclude`
-   * `:formatters`
-   * `:include`
-   * `:max_cases`
-   * `:module_load_timeout`
-   * `:refute_receive_timeout`
-   * `:seed`
-   * `:slowest`
-   * `:stacktrace_depth`
-   * `:timeout`
-   * `:trace`
-
-  More information about these options can be found at [ExUnit](https://hexdocs.pm/ex_unit/ExUnit.html).
-
 * `run()` - Runs the tests. It is invoked automatically if ExUnit is started using `start/1`. It returns a map containing the total number of tests, the number of failures and the number of skipped tests.
 
 * `start(options \\ [])` - Starts ExUnit and automatically runs tests right before the VM terminates. It accepts a set of options to configure
-### Case, Callbacks and Assertions
-See [ExUnit.Case](https://hexdocs.pm/ex_unit/ExUnit.Case.html#content) and [ExUnit.Callbacks](https://hexdocs.pm/ex_unit/ExUnit.Callbacks.html#content) for more information about defining test cases and setting up callbacks.
+### Assertions
+This module contains a set of assertion functions that are imported by default into the test cases.
+Some of the commonly used functions are given below-
 
-The [ExUnit.Assertions](https://hexdocs.pm/ex_unit/ExUnit.Assertions.html#content) module contains a set of macros to generate assertions with appropriate error messages.
+* `assert(assertion)` - asserts its argument is a value which is `true`.
+```elixir
+assert 1 + 2 + 3 + 4 > 15     
+** (ExUnit.AssertionError) 
+Assertion with > failed
+code:  assert 1 + 2 + 3 + 4 > 15
+left:  10
+right: 15
+
+assert 'a' = 'b' 
+** (ExUnit.AssertionError) 
+match (=) failed
+code:  assert 'a' = 'b'
+right: 'b'
+```
+* `assert(value, message)` - asserts `value` is `true`, otherwise `message` is displayed.
+```elixir
+assert false, "the value is false"
+** (ExUnit.AssertionError) 
+the value is false
+
+assert true, "the value is true" # true
+```
+* `assert_in_delta(value1, value2, delta, message \\ nil)` - Asserts that `value1` and `value2` do not differ by more than `delta`. Useful when dealing with floating point numbers.
+```elixir
+assert_in_delta 1.1, 1.5, 0.2
+** (ExUnit.AssertionError) 
+Expected the difference between 1.1 and 1.5 (0.3999999999999999) to be less than or equal to 0.2
+
+assert_in_delta 10, 15, 5 # true (The difference is inclusive, therefore difference equal to delta will also pass)
+```
+* `assert_raise(exception, function)` - asserts the `exception` is raised during the `function` execution. Returns the rescued exception, fails otherwise.
+```elixir
+assert_raise ArithmeticError, fn -> 1 + "test" end
+%ArithmeticError{message: "bad argument in arithmetic expression"}
+
+assert_raise ArithmeticError, fn -> 1 + 2 end 
+** (ExUnit.AssertionError) 
+Expected exception ArithmeticError but nothing was raised
+```
+* `assert_raise(exception, message, function)` - Asserts the `exception` is raised during `function` execution with the expected `message` (can be a String or a Regex). Returns the rescued exception, fails otherwise.
+```elixir
+assert_raise ArithmeticError, "Arithmetic Error", fn -> 1 + "test" end
+** (ExUnit.AssertionError) 
+Wrong message for ArithmeticError
+     expected:
+       "Arithmetic Error"
+     actual:
+       "bad argument in arithmetic expression"
+
+assert_raise ArithmeticError, "bad argument in arithmetic expression", fn -> 1 + "test" end
+%ArithmeticError{message: "bad argument in arithmetic expression"}
+
+assert_raise RuntimeError, ~r/today's lucky number is 0.*/, fn -> raise "today's lucky number is 0.2937005304886062!" end
+%RuntimeError{message: "today's lucky number is 0.2937005304886062!"}
+```
+* `assert_receive(pattern, timeout \\ Application.fetch_env!(:ex_unit, :assert_receive_timeout), failure_message \\ nil)` - asserts that a message matching the `pattern` was or going to be received within the `timeout` period in milliseconds. Default timeout is 100 milliseconds.
+
+```elixir
+assert_receive :hello, 20000
+** (ExUnit.AssertionError) 
+No message matching :hello after 20000ms.
+     The process mailbox is empty.
+```
+* `assert_received(pattern, failure_message \\ nil)` - asserts that a message matching `pattern` was received and is in the current process' mailbox. The timeout is set to 0.
+```elixir
+assert_received :hello
+** (ExUnit.AssertionError) 
+No message matching :hello after 0ms.
+     The process mailbox is empty.
+
+send self(), :hello #:hello
+assert_received :hello #:hello
+
+#We can also match against specific patterns
+send self(), {:hello, "world"} # {:hello, "world"}
+assert_received {:hello, _} #{:hello, "world"}
+```
+* `refute(assertion)` - asserts that the expression is either `false` or `nil`.
+```elixir
+age = 17 #17
+refute age < 0 #false
+refute age > 0
+** (ExUnit.AssertionError) 
+
+Refute with > failed
+code:  refute age > 0
+left:  17
+right: 0
+```
+* `refute(value, message)` - asserts that the value is nil or false.
+```elixir
+refute false, "Message not displayed" #false
+
+refute true, "Message displayed"
+** (ExUnit.AssertionError) 
+Message displayed
+```
+* `refute_in_delta(value1, value2, delta, message \\ nil)` - asserts `value1` and `value2` are not within `delta`. 
+```elixir
+refute_in_delta 1.1, 1.2, 0.2
+** (ExUnit.AssertionError) 
+Expected the difference between 1.1 and 1.2 (0.09999999999999987) to be more than 0.2
+
+refute_in_delta 10, 15, 2 #false
+```
+* `refute_receive(pattern, timeout \\ Application.fetch_env!(:ex_unit, :refute_receive_timeout), failure_message \\ nil)` - asserts that a message matching `pattern` was not received within the `timeout` period(milliseconds).
+```elixir
+refute_receive :bye, 1000 #false
+
+send self(), :bye # :bye
+refute_receive :bye, 1000
+** (ExUnit.AssertionError) 
+Unexpectedly received message :bye (which matched :bye)
+```
+* `refute_received(pattern, failure_message \\ nil)` - asserts a message matching `pattern` was not received. Timeout is set to 0.
+```elixir
+send self(), :hello # :hello
+refute_received :bye #false
+
+send self(), :hello # :hello
+refute_received :hello, "Message to be displayed"
+** (ExUnit.AssertionError) 
+Message to be displayed
+```
