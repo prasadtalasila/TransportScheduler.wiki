@@ -152,5 +152,6 @@ references-
 
 https://www.safaribooksonline.com/library/view/erlang-programming/9780596803940/ch04s03.html
 
+https://elixirforum.com/t/otp-genserver-and-selective-receive/3159
 
 
