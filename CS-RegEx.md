@@ -10,11 +10,26 @@ A Regex is represented internally as the `Regex` struct. Therefore, `%Regex{}` c
 ```elixir
 %Regex{opts: binary(), re_pattern: term(), source: binary()}
 ```
+The modifiers available as options when creating a Regex are:
+* `unicode` (u) - enables unicode specific patterns like `\p`.
+* `caseless` (i) - adds case insensitivity.
+* `dotall` (s) - causes dot to match newlines.
+* `multiline` (m) - causes `^` and `$` to mark the beginning and end of each line.
+* `extended` (x) - whitespace characters are ignored except when escaped and allow `#` to delimit comments.
+* `firstline` (f) - forces the unanchored pattern to match before or at the first newline.
+* `ungreedy` (U) - inverts the greediness of the regexp.
+
+The `re_pattern` is Erlang's opaque data type, which is a tuple where the first element is always the atom `:re_pattern`, the last element is always the compiled regex pattern in binary, and the integers in elements 2-4 define some options including the encoding, which tells us whether the regular expression has been compiled to match Unicode or not.
 ```elixir
 regex = ~r/foo/
-Regex.opts(regex) # ""
+Regex.opts(regex) # "" (Since no modifier is specified)
 Regex.re_pattern(regex) # {:re_pattern, 0, 0, 0, <<69, 82, 67, 80, 77, 0, 0, 0, 0, 0, 0, 0, 81, ...>>}
 Regex.source(regex) # "foo"
+
+regex = ~r/foo/u
+# Or equivalently
+regex = Regex.compile("foo", "u")
+Regex.opts(regex) # "u" (implies unicode)
 ```
 Some of the commonly used functions are as follows-
 * `compile(source, options \\ "")` - compiles the regular expression. It returns `{:ok, regex}` in case of success and `{:error, reason}` otherwise.
