@@ -183,7 +183,7 @@ capture_io(fn -> IO.write "john" end) #"john"
 capture_io("this is the input", fn -> input = IO.gets ">"; IO.write input end) == ">this is the input"
 #true
 ```
-For more information click [ExUnit.CaptureIO](https://hexdocs.pm/ex_unit/ExUnit.CaptureIO.html#content).
+For more information, click [ExUnit.CaptureIO](https://hexdocs.pm/ex_unit/ExUnit.CaptureIO.html#content).
 ### CaptureLog
 Functionality to capture logs for testing.
 
@@ -196,3 +196,109 @@ capture_log(fn -> Logger.error "log message" end)
 "\e[31m\n19:03:52.819 [error] log message\n\e[0m"
 ```
 For more information, click [ExUnit.CaptureLog](https://hexdocs.pm/ex_unit/ExUnit.CaptureLog.html#content).
+
+### Case
+Helpers for defining test cases. This module must be used in other modules as a way to configure and prepare them for testing. 
+
+Provides the option of `:async` to configure this specific test case to run in parallel with other test cases. Defaults to `false`. The usage is illustrated below-
+```elixir
+defmodule AssertionTest do
+   # Use the module
+   use ExUnit.Case, async: true
+
+   # The "test" macro is imported by ExUnit.Case
+   test "always pass" do
+     assert true
+   end
+ end
+```
+Some of the functions of ExUnit.Case module are given below-
+* `describe(message, list)` - Describes tests together. 
+```elixir
+defmodule StringTest do
+  use ExUnit.Case, async: true
+
+  describe "String.capitalize/1" do
+    test "first grapheme is in uppercase" do
+      assert String.capitalize("hello") == "Hello"
+    end
+
+    test "converts remaining graphemes to lowercase" do
+      assert String.capitalize("HELLO") == "Hello"
+    end
+  end
+end
+```
+When using Mix, we can run all the tests in a describe block by-
+```elixir
+mix test --only describe:"String.capitalize/1"
+```
+Note that describe blocks cannot be nested.
+* `test(message)` - Defines a not implemented test with a string.The resulting test will always fail and print "Not implemented" error message.
+```elixir
+test "this will be a test in future"
+```
+* `test(message, var \\ quote() do _ end, contents)` - Defines a test with a string. It automatically inserts the atom `:ok` as the last line of the test, therefore, a passing test always returns `:ok`. This also forces Elixir to not tail call optimize the test and therefore avoids hiding lines from the backtrace.
+```elixir
+test "true is equal to true" do
+  assert true == true
+end
+```
+For more information, click [ExUnit.Case](https://hexdocs.pm/ex_unit/ExUnit.Case.html#content).
+### Callbacks
+Defines ExUnit callbacks. This module mainly defines both `setup` and `setup_all` callbacks.
+
+The `setup_all` callbacks are invoked only once per module, before any test runs, while all `setup` callbacks are run before each test. Failures in `setup` and `setup_all` will stop all remaining setup callbacks from executing. Also, `setup_all` callbacks run in a separate process per module, while all `setup` callbacks run in the same process as the test itself.
+
+Some of the functions are given as follows-
+* `on_exit(name_or_ref \\ make_ref(), callback)` - defines a callback that runs once the test exits. `callback` is a function that receives no arguments and runs in a separate process than the caller.
+* `setup(block)` - defines a callback to be run before each test in a case.
+```elixir
+setup :clean_up_tmp_directory
+```
+* `setup(var, block)` - defines a callback to be run before each test in a case.
+```elixir
+setup context do
+  [conn: Plug.Conn.build_conn()]
+end
+```
+* `setup_all(block)` - defines a callback to be run before all tests in a case.
+```elixir
+setup_all :clean_up_tmp_directory
+```
+* `setup_all(var, block)` - defines a callback to be run before all tests in a case.
+```elixir
+setup_all context do
+  [conn: Plug.Conn.build_conn()]
+end
+```
+For more information, click [ExUnit.Callbacks](https://hexdocs.pm/ex_unit/ExUnit.Callbacks.html#content).
+
+Some of the snippets from the code base, which use the above described modules are given below -
+```elixir
+use ExUnit.Case, async: true
+# async: true, runs the test case concurrently with other test cases, however, individual tests within each test case are still run serially.
+```
+```elixir
+setup_all do
+    Mox.defmock(MockCollector, for: Collector)
+    Mox.defmock(MockRegister, for: Registry)
+    Mox.defmock(MockStation, for: StationBehaviour)
+    :ok
+end
+# The above code is run before all tests in the case. Uses the ExUnit.Callbacks module.
+```
+```elixir
+assert Station.get_timetable(pid) == schedule
+# if Station.get_timetable(pid) is equal to the schedule then true is returned, however, if they are not equal an ExUnit.AssertionError is raised.
+# Uses the ExUnit.Assertions module.
+```
+```elixir
+test "Check compute_congestion_delay1" do
+    delay = 10
+    factor = 0.5
+    cd = Station.Functions.compute_congestion_delay1(delay, factor)
+    assert cd == 5.0
+end
+# Defines a test with the string "Check compute_congestion_delay1". Uses the ExUnit.Case and ExUnit.Assertions modules.
+```
