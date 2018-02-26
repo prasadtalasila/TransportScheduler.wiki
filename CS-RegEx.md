@@ -1,5 +1,4 @@
-Initially to be used for User Preferences processing.
-The regex information from sigils page can be brought here.
+Initially the regular expressions are to be used for User Preferences processing.
 
 The [Regex](https://hexdocs.pm/elixir/Regex.html) module provides regular expressions for Elixir. Regex is based on PCRE(Perl Compatible Regular Expressions) and built on top of Erlang's [:re](www.erlang.org/doc/man/re.html) module.
 
