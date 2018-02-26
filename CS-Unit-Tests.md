@@ -169,3 +169,30 @@ refute_received :hello, "Message to be displayed"
 ** (ExUnit.AssertionError) 
 Message to be displayed
 ```
+For more information on the use of assertions for testing, visit [ExUnit.Assertions](https://hexdocs.pm/ex_unit/ExUnit.Assertions.html#content).
+
+### CaptureIO
+Functionality to capture IO for testing.
+
+`capture_io(fun)` - Captures IO generated when evaluating `fun`. Returns the binary which is the captured output.
+```elixir
+import ExUnit.CaptureIO
+
+capture_io(fn -> IO.write "john" end) #"john"
+
+capture_io("this is the input", fn -> input = IO.gets ">"; IO.write input end) == ">this is the input"
+#true
+```
+For more information click [ExUnit.CaptureIO](https://hexdocs.pm/ex_unit/ExUnit.CaptureIO.html#content).
+### CaptureLog
+Functionality to capture logs for testing.
+
+`capture_log(opts \\ [], fun)` - Captures Logger messages generated when evaluating `fun`. It mutes the `:console` backend and captures any log messages sent to Logger from the calling processes.
+```elixir
+import ExUnit.CaptureLog
+require Logger
+
+capture_log(fn -> Logger.error "log message" end)
+"\e[31m\n19:03:52.819 [error] log message\n\e[0m"
+```
+For more information, click [ExUnit.CaptureLog](https://hexdocs.pm/ex_unit/ExUnit.CaptureLog.html#content).
