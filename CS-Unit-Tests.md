@@ -303,3 +303,6 @@ test "Check compute_congestion_delay1" do
 end
 # Defines a test with the string "Check compute_congestion_delay1". Uses the ExUnit.Case and ExUnit.Assertions modules.
 ```
+
+## References
+1. https://github.com/vic/test_async
