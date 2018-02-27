@@ -48,7 +48,7 @@ allow(MyMock, self(), child_pid)
 
 * `defmock(name, options)` - Defines a mock with the given name `:for` the given behaviour.
 ```elixir
-Mox.defmock MyMock, for: MyBehaviour
+Mox.defmock(MyMock, for: MyBehaviour)
 ```
 
 * `expect(mock, name, n \\ 1, code)` - Defines that the name in mock with arity given by `code` will be invoked `n` (1 by default) times.
