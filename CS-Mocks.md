@@ -84,12 +84,13 @@ setup :set_mox_global
 ```elixir
 setup :set_mox_private
 ```
-**NOTE**: In this project, we don't use Mox in global mode, instead we set the Mox to private mode.
+**NOTE**: In this project, we don't use Mox in global mode, instead we set the Mox to process private mode. 
 
 Hence, in this project we use - 
 ```elixir
 setup :set_mox_private
 ```
+If we want to share a mock with another process during testing we use `allow(mock, owner_pid, allowed_pid)`.
 ### Additional Resources
 * Article by Martin Fowler on [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html) 
 * [Test-driven development](https://en.wikipedia.org/wiki/Test-driven_development#Fakes,_mocks_and_integration_tests)
