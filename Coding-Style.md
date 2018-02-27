@@ -33,8 +33,6 @@
 * [Build with Mix](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Buid-with-Mix) (TODO)
 * [Release-and-Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Release-and-Install) (TODO)
 * [Application Monitoring](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Application-Monitoring) (TODO)
-* [Message Passing](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Message-Passing) (TODO)
-
 
 #### References
 1. [Elixir Style Guide](https://github.com/christopheradams/elixir_style_guide)
