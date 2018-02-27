@@ -1,3 +1,8 @@
+
+* GenServer
+* Agent
+* Task
+
 UNDER MODIFICATION DO NOT REFER
 
 A processes is said to be created when we "spawn" a certain function which returns us the PID of that process,which is a unique identifier for the given process.
