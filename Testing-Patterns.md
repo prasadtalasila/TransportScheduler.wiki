@@ -14,7 +14,7 @@ Hence the general format of most of the unit tests can be expressed as follows.
 
 2. A Query(s) to the Station process is sent via the Station GenServer API asynchronously.
 
-3. A message is sent to the Station Process for the Station Process to terminate normally. This not being a forced shutdown will not interrupt the Station while it is processing the itinerary, hence the shutdown will occur only after the Station Process completes processing the query. This is done because we want to ensure that the Station has finished processing the query as if we assert while the Station is processing the query (the mock has not been called) then the test will give a false negative.
+3. A message is sent to the Station Process for the Station Process to terminate normally. This not being a forced shutdown will not interrupt the Station while it is processing the itinerary, hence the shutdown will occur only after the Station Process completes processing the query. This is done because we want to ensure that the Station has finished processing the query as if we assert while the Station is processing the query (the mock has not been called) then the test will give a false negative.  
 
 4. The test process busy waits for the termination of the Test process.
 
@@ -45,3 +45,5 @@ end
 ```
 
 Note: Previously before Mox was available the tests were written with mocks made using GenServer or the :erlang.trace function to track message passing within processes. This introduced additional boilerplate code, hence the tests were rewritten to use Mox.
+
+Note (Regarding the use of verify) : We can use verify!/1 to verify that all the expectations have been fulfilled but in case of negative testing where we want to assert that the mock is not queried the function would throw an exception. In this case we would have to assert that an exception has been raised. It would be preferred to have refute verify instead. If such a functionality becomes available in Mox in a future release, then verify would be used over message passing.
