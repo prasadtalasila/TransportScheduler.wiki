@@ -81,3 +81,11 @@ Note: For further comparison between the two data structures against various ope
 | Access / Read | O(n) | O(log n) | O(1) | O(1) |
 
 Note : The pattern matching in reference to a stack mostly refers to a pattern match to obtain the top of the stack (head of the linked list).
+
+
+### Summary Advice
+1. For any data structure that requires frequent modifications, use maps.
+1. Since structs are maps underneath, any well-defined map must be defined as a struct.
+1. All LIFO (stack-like) structures should be implemented using lists.
+1. Prefer maps over tuples.
+1. Don't use keyword lists.
