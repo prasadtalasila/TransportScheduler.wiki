@@ -1,11 +1,18 @@
-The architecture for TS-v1.0-alpha is a refactored version of the architecture of the previous version. There are a few changes in the modules and their interactions with each other. The architecture is described in detail below:
+The architecture for TS-v1.0-alpha is a refactored version of the architecture of the [previous version](https://github.com/prasadtalasila/TransportScheduler/wiki/System-Architecture).
 
-In this page all references to process do not refer to system processes rather they refer to elixir/erlang processes on the BeamVM.
+## Overview
+
+[[/images/architecture.png|alt = proposed-architecture-ts-v1.0-alpha]]
+
+* Explain the overall allocation of functionality to each of the modules
+* Module descriptions follow in the subsequent sections.
+
 
 ## Stations:
+1. Station is responsible for computing itinerary.
+1. Station receives partial itinerary, updates the same and sends it to neighbours or to the query collection module.
+1. Station is also responsible for keeping its own state and responding to messages that manage the state.
 
-
----
 
 ## Input Parser
 
@@ -15,19 +22,25 @@ Next step is to parse the input text files. The files of interest are:
 * Schedule.txt - has entries of the form (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). See ref for sample format.
 * Local_variables.txt - has entries of the form (station, local_var1, val1, local_var2, val2, local_var3, val3). At present, the three local variables are always: delay, congestion and local_disturbance.
 
-The input parser has to read these files into the RAM and keep the data in a proper form ready to hand over to the respective processes.
+The input parser has to read these files into the application and keep the data in a proper form ready to hand over to the respective modules.
+
+The input parser needs to be used to construct proper state data structure. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids.
 
 
----
-
-## Registry and Network Constructor
-
-The Registry module is a behavior that the Network Constructor adopts. 
-
-As in the previous architecture, we use the Network Constructor (NC) to construct and populate (with state) each station. The input parser needs to be used to construct proper state data structure. The NC keeps track of the mapping between a station number and its' corresponding process id. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids. After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
+## Registry 
+The Registry module is a behavior that the Network Constructor adopts. The registry keeps track of the mapping between a station number and its' corresponding process id. 
 
 The Registry behavior is adopted by maintaining ets tables that keep track of the queries and the spawned station processes. These include:
+
 * Active stations table (station_code -> pid): It maps each station_code with the corresponding pid of the station, with the key as station_code.
+
+
+## Network Constructor
+
+As in the previous architecture, we use the Network Constructor (NC) to construct and populate (with state) each station. The input parser gives the station state to network constructor.  After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
+
+The Registry behavior is adopted by maintaining ets tables that keep track of the queries and the spawned station processes. These include:
+
 * Active queries table (qid -> active -> qc_pid): For each query, it maps the qid of the query with a boolean variable field indicating if the query is active or inactive and to the pid of the corresponding pid of the query collector, with the key as qid.
 
 ---
