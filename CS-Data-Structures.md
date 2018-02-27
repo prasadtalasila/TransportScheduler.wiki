@@ -79,5 +79,5 @@ Note: For further comparison between the two data structures against various ope
 | Pattern Matching | Yes | Yes |
 | Insert | Very fast | fast |
 | Access / Read | slow | fast |
-| Modify |  |  |
-| Access / Read |  |  |
+| Modify | O(1) stack access | O(log n) |
+| Access / Read | O(1) top of stack | O(log n) |
