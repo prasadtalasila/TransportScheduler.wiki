@@ -84,6 +84,10 @@ setup :set_mox_global
 ```elixir
 setup :set_mox_private
 ```
+**NOTE**: In this project, we don't use Mox in global mode, instead we set the Mox to private mode. Hence, in this project we use - 
+```elixir
+setup :set_mox_private
+```
 ### Additional Resources
 * Article by Martin Fowler on [Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html) 
 * [Test-driven development](https://en.wikipedia.org/wiki/Test-driven_development#Fakes,_mocks_and_integration_tests)
