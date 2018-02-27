@@ -1,3 +1,10 @@
+## Broad Advice
+1. Any structures that get reused across modules will be put in separate modules and placed in util package.
+1. All concrete modules shall implement their abstrct equivalent modules. For example, Station module would implement StationBehaviour module.
+1. Any struct that is used only by the functions of one module gets defined in that module. It is preferable to define the struct in abstract module rather than a concrete module.
+1. Any protocol or behaviour shall be declared only in an abstract module.
+
+
 ## Interaction among behaviours, protocols, modules and structs
 Elixir allows having structs, behaviours and protocols within the same module if the need arises, as shown below - 
 ```elixir
