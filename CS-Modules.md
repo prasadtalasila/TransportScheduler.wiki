@@ -107,6 +107,3 @@ To ```import```, use the fully qualified name or use the fully qualified while c
 import Calculator.Addition
 calc(4, 5) # 9
 ```
-
-### Questions:
-1. Creation of nested modules in separate files.
