@@ -40,7 +40,7 @@ Like the alias directive, require is also lexically scoped.
 We use ```import``` directive to easily access functions or macros from other modules without using the fully-qualified name.
 ```elixir
 import List, only: [duplicate: 2]
-duplicate :ok, 3 #[:ok, :ok, :ok]
+duplicate(:ok, 3) #[:ok, :ok, :ok]
 ```
 Although ```:only``` is optional, its usage is recommended in order to avoid importing all the functions of a given module inside the namespace. ```:except``` could also be given as an option in order to import everything in a module except a list of functions.
 
