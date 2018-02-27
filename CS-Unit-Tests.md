@@ -274,7 +274,8 @@ end
 ```
 For more information, click [ExUnit.Callbacks](https://hexdocs.pm/ex_unit/ExUnit.Callbacks.html#content).
 
-Some of the snippets from the code base, which use the above described modules are given below -
+### Code Snippets
+Some of the snippets from the code base, which use the above described modules are given below-
 ```elixir
 use ExUnit.Case, async: true
 # async: true, runs the test case concurrently with other test cases, however, individual tests within each test case are still run serially.
