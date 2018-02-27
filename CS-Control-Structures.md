@@ -4,10 +4,10 @@ An if statement consists of a boolean expression followed by a do – end block.
 #if
 a = true
 if a === true do
-   IO.puts "Variable a is true!"
-   IO.puts "So this code block is executed"
+   IO.puts("Variable a is true!")
+   IO.puts("So this code block is executed")
 end
-IO.puts "Outside the if statement"
+IO.puts("Outside the if statement")
 #Variable a is true!
 #So this code block is executed
 #Outside the if statement
@@ -18,11 +18,11 @@ An if statement can be followed by an optional else statement, which executes wh
 #if else
 a = false
 if a === true do
-   IO.puts "Variable a is true!"
+   IO.puts("Variable a is true!")
 else
-   IO.puts "Variable a is false!"
+   IO.puts("Variable a is false!")
 end
-IO.puts "Outside the if statement"
+IO.puts("Outside the if statement")
 #Variable a is false! 
 #Outside the if statement
 ```
@@ -32,10 +32,10 @@ An unless statement has the same body as an if statement. The code within unless
 #unless
 a = false
 unless a === true do
-   IO.puts "Condition is not satisfied"
-   IO.puts "So this code block is executed"
+   IO.puts("Condition is not satisfied")
+   IO.puts("So this code block is executed")
 end
-IO.puts "Outside the unless statement"
+IO.puts("Outside the unless statement")
 #Condition is not satisfied
 #So this code block is executed
 #Outside the unless statement
@@ -46,11 +46,11 @@ An unless..else statement has the same body as an if..else statement. The code w
 #unless else
 a = false
 unless a === false do
-   IO.puts "Condition is not satisfied"
+   IO.puts("Condition is not satisfied")
 else
-   IO.puts "Condition was satisfied!"
+   IO.puts("Condition was satisfied!")
 end
-IO.puts "Outside the unless statement"
+IO.puts("Outside the unless statement")
 #Condition was satisfied!
 #Outside the unless statement
 ```
@@ -60,10 +60,10 @@ A cond statement is used where we want to execute code on basis of several condi
 #cond
 guess = 46
 cond do
-   guess == 10 -> IO.puts "You guessed 10!"
-   guess == 46 -> IO.puts "You guessed 46!"
-   guess == 42 -> IO.puts "You guessed 42!"
-   true        -> IO.puts "I give up."
+   guess == 10 -> IO.puts("You guessed 10!")
+   guess == 46 -> IO.puts("You guessed 46!")
+   guess == 42 -> IO.puts("You guessed 42!")
+   true        -> IO.puts("I give up.")
 end
 #You guessed 46!
 ```
