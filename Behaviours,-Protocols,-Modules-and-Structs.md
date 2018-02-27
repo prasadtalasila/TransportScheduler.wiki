@@ -1,6 +1,6 @@
 ## Broad Advice
 1. Any structures that get reused across modules will be put in separate modules and placed in util package.
-1. All concrete modules shall implement their abstrct equivalent modules. For example, Station module would implement StationBehaviour module.
+1. All concrete modules shall implement their abstract equivalent modules. For example, Station module would implement StationBehaviour module.
 1. Any struct that is used only by the functions of one module gets defined in that module. It is preferable to define the struct in abstract module rather than a concrete module.
 1. Any protocol or behaviour shall be declared only in an abstract module.
 
@@ -35,4 +35,25 @@ Second.say_hello("User")
 # true
 # false
 # Hello User
+```
+An example illustrating point 3. of the Broad Advice is given below-
+```elixir
+# In file1.ex
+defmodule A do       
+    defstruct title: "hello", price: 78
+    @callback my_func(var :: %A{}) :: nil
+end
+
+defmodule B do
+    @behaviour A
+    @impl true
+    def my_func(%A{title: title, price: price}) do
+        IO.puts "Title #{title}, price #{price}"
+    end
+end
+```
+```elixir
+# In file2.ex
+B.my_func(%A{})
+# Title hello, price 78
 ```
