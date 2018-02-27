@@ -18,7 +18,7 @@ eg: For module TeslaModelX in the package hierarchy Vehicle.Car would be defined
 
 #### Sub Module Names 
 * No module will be defined within another module as it does not provide any benefit at least in case of this project.    
-    (Elixir allows one to define sub modules within a module by this does not have any significance above semantics as the sub module will be defined as a top level module with the name of the parent module followed by a dot prefixed. This need not imply an relation between the parent and child module). 
+    (Elixir allows one to define sub modules within a module but this does not have any significance above semanticsOn this project, a sub module will be defined as a top level module with the name of the parent module followed by a dot prefixed. This need not imply an relation between the parent and child module). 
 * Module hierarchy is indicated using package prefix in the module name.
 
 
