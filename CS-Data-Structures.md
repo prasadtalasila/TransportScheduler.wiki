@@ -72,10 +72,12 @@ map.c
 ```
 Note: For further comparison between the two data structures against various operations, please refer to the table below-
 
-| Operation | Keyword List | Map/Struct | Stack (Implemented as a list) |
-| --- | --- | --- | --- |
-| Duplicate keys | Yes | No | - |
-| Ordered | Yes | No | no |
-| Pattern Matching | Yes | Yes | yes |
-| Insert | O(n) | O(log n) | O(1) |
-| Access / Read | O(n) | O(log n) | O(1) |
+| Operation | Keyword List | Map/Struct | Stack (Implemented as a list) | Tuple |
+| --- | --- | --- | --- | --- |
+| Duplicate keys | Yes | No | - | yes |
+| Ordered | Yes | No | no | no |
+| Pattern Matching | Yes | Yes | yes | yes |
+| Insert | O(n) | O(log n) | O(1) | O(n) |
+| Access / Read | O(n) | O(log n) | O(1) | O(1) |
+
+Note : The pattern matching in reference to a stack mostly refers to a pattern match to obtain the top of the stack (head of the linked list).
