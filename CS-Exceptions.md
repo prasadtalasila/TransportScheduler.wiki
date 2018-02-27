@@ -7,9 +7,9 @@ Errors (or exceptions) are used when exceptional things happen in the code.
 ```
 An error can also be raised any time by using ```raise```, however by default it raises a ```RuntimeError```.
 ```elixir
-raise "error to be raised"
+raise("error to be raised")
 ** (RuntimeError) error to be raised
-raise ArgumentError, message: "invalid arguments"
+raise(ArgumentError, message: "invalid arguments")
 ** (ArgumentError) invalid arguments
 ```
 We can define our own errors by creating a module and using ```defexception```.
@@ -18,7 +18,7 @@ defmodule ErrorToBeRaised do #The error will have the same name as the module it
     defexception message: "We are going to raise this error"
 end
 
-raise ErrorToBeRaised #Raises error with default message
+raise(ErrorToBeRaised) #Raises error with default message
 ** (ErrorToBeRaised) We are going to raise this error
 
 raise ErrorToBeRaised, message: "custom message" #Raises error with custom message
@@ -27,7 +27,7 @@ raise ErrorToBeRaised, message: "custom message" #Raises error with custom messa
 Errors can be rescued using the ```try/rescue``` construct.
 ```elixir
 err = try do
-    raise "oops"
+    raise("oops")
 rescue
     e in RuntimeError -> e
 end
@@ -44,13 +44,13 @@ IO.puts(err) # Arithmetic Error is raised
 ```
 However, Elixir developers rarely use ```try/rescue``` construct. Instead, in the case of handling multiple outcomes of an operation, pattern matching is used. For example, let's say we want to read the contents of a file, Elixir provides ```File.read/1``` function which returns a tuple and then pattern matching can be done on that tuple by using the ```case``` construct.
 ```elixir
-File.read "hello" #{:error, :enoent}
-File.write "hello", "world" #:ok
-File.read "hello" #{:ok, "world"}
+File.read("hello") #{:error, :enoent}
+File.write("hello", "world") #:ok
+File.read("hello") #{:ok, "world"}
 
-case File.read "hello" do
-   {:ok, body}      -> IO.puts "Success: #{body}"
-   {:error, reason} -> IO.puts "Error: #{reason}"
+case File.read("hello") do
+   {:ok, body}      -> IO.puts("Success: #{body}")
+   {:error, reason} -> IO.puts("Error: #{reason}")
 end
 ```
 ## Throws
@@ -77,9 +77,9 @@ However, ```throw/catch``` are quite uncommon and typically exist as stopgaps wh
 ```elixir
 # An Elixir program which gives the first multiple of 13 in a range
 val = try do
-   Enum.each 20..100, fn(x) ->
+   Enum.each(20..100, fn(x) ->
       if rem(x, 13) == 0, do: throw(x)
-   end
+   end)
    "Got nothing"
 catch
    x -> "Got #{x}"
@@ -95,12 +95,12 @@ Enum.find(20..100, &(rem(&1, 13) == 0))
 Sometimes it’s necessary to ensure that a resource is cleaned up after some action that could potentially raise an error.
 This is especially helpful when we are working with the File system.
 ```elixir
-{:ok, file} = File.open "filename", [:write]
+{:ok, file} = File.open("filename", [:write])
 try do
-    IO.write file, "things to be written in the file"
-    raise "error message"
+    IO.write(file, "things to be written in the file")
+    raise("error message")
 after
-    File.close (file)
+    File.close(file)
 end
 ** (RuntimeError) error message
 ```
