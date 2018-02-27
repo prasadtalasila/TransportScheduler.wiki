@@ -7,7 +7,7 @@ defmodule ExampleTest do
   doctest Example
 
   test "greets the world" do
-    assert Example.hello() == :world
+    assert(Example.hello() == :world)
   end
 end
 ```
@@ -26,7 +26,7 @@ defmodule AssertionTest do
 
   # 4) Use the "test" macro instead of "def" for clarity.
   test "the truth" do
-    assert true
+    assert(true)
   end
 end
 ```
@@ -46,14 +46,14 @@ Some of the commonly used functions are given below-
 
 * `assert(assertion)` - asserts its argument is a value which is `true`.
 ```elixir
-assert 1 + 2 + 3 + 4 > 15     
+assert(1 + 2 + 3 + 4 > 15)     
 ** (ExUnit.AssertionError) 
 Assertion with > failed
 code:  assert 1 + 2 + 3 + 4 > 15
 left:  10
 right: 15
 
-assert 'a' = 'b' 
+assert('a' = 'b') 
 ** (ExUnit.AssertionError) 
 match (=) failed
 code:  assert 'a' = 'b'
@@ -61,32 +61,32 @@ right: 'b'
 ```
 * `assert(value, message)` - asserts `value` is `true`, otherwise `message` is displayed.
 ```elixir
-assert false, "the value is false"
+assert(false, "the value is false")
 ** (ExUnit.AssertionError) 
 the value is false
 
-assert true, "the value is true" # true
+assert(true, "the value is true") # true
 ```
 * `assert_in_delta(value1, value2, delta, message \\ nil)` - Asserts that `value1` and `value2` do not differ by more than `delta`. Useful when dealing with floating point numbers.
 ```elixir
-assert_in_delta 1.1, 1.5, 0.2
+assert_in_delta(1.1, 1.5, 0.2)
 ** (ExUnit.AssertionError) 
 Expected the difference between 1.1 and 1.5 (0.3999999999999999) to be less than or equal to 0.2
 
-assert_in_delta 10, 15, 5 # true (The difference is inclusive, therefore difference equal to delta will also pass)
+assert_in_delta(10, 15, 5) # true (The difference is inclusive, therefore difference equal to delta will also pass)
 ```
 * `assert_raise(exception, function)` - asserts the `exception` is raised during the `function` execution. Returns the rescued exception, fails otherwise.
 ```elixir
-assert_raise ArithmeticError, fn -> 1 + "test" end
+assert_raise(ArithmeticError, fn -> 1 + "test" end)
 %ArithmeticError{message: "bad argument in arithmetic expression"}
 
-assert_raise ArithmeticError, fn -> 1 + 2 end 
+assert_raise(ArithmeticError, fn -> 1 + 2 end)
 ** (ExUnit.AssertionError) 
 Expected exception ArithmeticError but nothing was raised
 ```
 * `assert_raise(exception, message, function)` - Asserts the `exception` is raised during `function` execution with the expected `message` (can be a String or a Regex). Returns the rescued exception, fails otherwise.
 ```elixir
-assert_raise ArithmeticError, "Arithmetic Error", fn -> 1 + "test" end
+assert_raise(ArithmeticError, "Arithmetic Error", fn -> 1 + "test" end)
 ** (ExUnit.AssertionError) 
 Wrong message for ArithmeticError
      expected:
@@ -94,39 +94,39 @@ Wrong message for ArithmeticError
      actual:
        "bad argument in arithmetic expression"
 
-assert_raise ArithmeticError, "bad argument in arithmetic expression", fn -> 1 + "test" end
+assert_raise(ArithmeticError, "bad argument in arithmetic expression", fn -> 1 + "test" end)
 %ArithmeticError{message: "bad argument in arithmetic expression"}
 
-assert_raise RuntimeError, ~r/today's lucky number is 0.*/, fn -> raise "today's lucky number is 0.2937005304886062!" end
+assert_raise(RuntimeError, ~r/today's lucky number is 0.*/, fn -> raise "today's lucky number is 0.2937005304886062!" end)
 %RuntimeError{message: "today's lucky number is 0.2937005304886062!"}
 ```
 * `assert_receive(pattern, timeout \\ Application.fetch_env!(:ex_unit, :assert_receive_timeout), failure_message \\ nil)` - asserts that a message matching the `pattern` was or going to be received within the `timeout` period in milliseconds. Default timeout is 100 milliseconds.
 
 ```elixir
-assert_receive :hello, 20000
+assert_receive(:hello, 20000)
 ** (ExUnit.AssertionError) 
 No message matching :hello after 20000ms.
      The process mailbox is empty.
 ```
 * `assert_received(pattern, failure_message \\ nil)` - asserts that a message matching `pattern` was received and is in the current process' mailbox. The timeout is set to 0.
 ```elixir
-assert_received :hello
+assert_received(:hello)
 ** (ExUnit.AssertionError) 
 No message matching :hello after 0ms.
      The process mailbox is empty.
 
-send self(), :hello #:hello
-assert_received :hello #:hello
+send(self(), :hello) #:hello
+assert_received(:hello) #:hello
 
 #We can also match against specific patterns
-send self(), {:hello, "world"} # {:hello, "world"}
-assert_received {:hello, _} #{:hello, "world"}
+send(self(), {:hello, "world"}) # {:hello, "world"}
+assert_received({:hello, _}) #{:hello, "world"}
 ```
 * `refute(assertion)` - asserts that the expression is either `false` or `nil`.
 ```elixir
 age = 17 #17
-refute age < 0 #false
-refute age > 0
+refute(age < 0) #false
+refute(age > 0)
 ** (ExUnit.AssertionError) 
 
 Refute with > failed
@@ -136,36 +136,36 @@ right: 0
 ```
 * `refute(value, message)` - asserts that the value is nil or false.
 ```elixir
-refute false, "Message not displayed" #false
+refute(false, "Message not displayed") #false
 
-refute true, "Message displayed"
+refute(true, "Message displayed")
 ** (ExUnit.AssertionError) 
 Message displayed
 ```
 * `refute_in_delta(value1, value2, delta, message \\ nil)` - asserts `value1` and `value2` are not within `delta`. 
 ```elixir
-refute_in_delta 1.1, 1.2, 0.2
+refute_in_delta(1.1, 1.2, 0.2)
 ** (ExUnit.AssertionError) 
 Expected the difference between 1.1 and 1.2 (0.09999999999999987) to be more than 0.2
 
-refute_in_delta 10, 15, 2 #false
+refute_in_delta(10, 15, 2) #false
 ```
 * `refute_receive(pattern, timeout \\ Application.fetch_env!(:ex_unit, :refute_receive_timeout), failure_message \\ nil)` - asserts that a message matching `pattern` was not received within the `timeout` period(milliseconds).
 ```elixir
-refute_receive :bye, 1000 #false
+refute_receive(:bye, 1000) #false
 
-send self(), :bye # :bye
-refute_receive :bye, 1000
+send(self(), :bye) # :bye
+refute_receive(:bye, 1000)
 ** (ExUnit.AssertionError) 
 Unexpectedly received message :bye (which matched :bye)
 ```
 * `refute_received(pattern, failure_message \\ nil)` - asserts a message matching `pattern` was not received. Timeout is set to 0.
 ```elixir
-send self(), :hello # :hello
-refute_received :bye #false
+send(self(), :hello) # :hello
+refute_received(:bye) #false
 
-send self(), :hello # :hello
-refute_received :hello, "Message to be displayed"
+send(self(), :hello) # :hello
+refute_received(:hello, "Message to be displayed")
 ** (ExUnit.AssertionError) 
 Message to be displayed
 ```
@@ -208,7 +208,7 @@ defmodule AssertionTest do
 
    # The "test" macro is imported by ExUnit.Case
    test "always pass" do
-     assert true
+     assert(true)
    end
  end
 ```
@@ -220,11 +220,11 @@ defmodule StringTest do
 
   describe "String.capitalize/1" do
     test "first grapheme is in uppercase" do
-      assert String.capitalize("hello") == "Hello"
+      assert(String.capitalize("hello") == "Hello")
     end
 
     test "converts remaining graphemes to lowercase" do
-      assert String.capitalize("HELLO") == "Hello"
+      assert(String.capitalize("HELLO") == "Hello")
     end
   end
 end
@@ -241,7 +241,7 @@ test "this will be a test in future"
 * `test(message, var \\ quote() do _ end, contents)` - Defines a test with a string. It automatically inserts the atom `:ok` as the last line of the test, therefore, a passing test always returns `:ok`. This also forces Elixir to not tail call optimize the test and therefore avoids hiding lines from the backtrace.
 ```elixir
 test "true is equal to true" do
-  assert true == true
+  assert(true == true)
 end
 ```
 For more information, click [ExUnit.Case](https://hexdocs.pm/ex_unit/ExUnit.Case.html#content).
@@ -290,7 +290,7 @@ end
 # The above code is run before all tests in the case. Uses the ExUnit.Callbacks module.
 ```
 ```elixir
-assert Station.get_timetable(pid) == schedule
+assert(Station.get_timetable(pid) == schedule)
 # if Station.get_timetable(pid) is equal to the schedule then true is returned, however, if they are not equal an ExUnit.AssertionError is raised.
 # Uses the ExUnit.Assertions module.
 ```
@@ -299,10 +299,7 @@ test "Check compute_congestion_delay1" do
     delay = 10
     factor = 0.5
     cd = Station.Functions.compute_congestion_delay1(delay, factor)
-    assert cd == 5.0
+    assert(cd == 5.0)
 end
 # Defines a test with the string "Check compute_congestion_delay1". Uses the ExUnit.Case and ExUnit.Assertions modules.
 ```
-
-## References
-1. https://github.com/vic/test_async
