@@ -22,18 +22,18 @@
 * [Process Monitoring and Recovery](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Process-Monitoring-and-Recovery) (TODO)
 * [Unit Tests](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Unit-Tests)
 * [Mocks](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Mocks)
-* [Queue Management](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Queue-Management)
-* [Registry](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Registry)
-* [Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger)
+* [Queue Management](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Queue-Management) (TODO)
+* [Registry](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Registry) (TODO)
+* [Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger) (TODO)
 * [RegEx](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-RegEx)
-* [REST API](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-REST-API)
+* [REST API](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-REST-API) (TODO)
 
 ### Infrastructure Services
-* [Distributed Application](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Distributed-Application)
-* [Build with Mix](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Buid-with-Mix)
-* [Release-and-Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Release-and-Install)
-* [Application Monitoring](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Application-Monitoring)
-* [Message Passing](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Message-Passing)
+* [Distributed Application](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Distributed-Application) (TODO)
+* [Build with Mix](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Buid-with-Mix) (TODO)
+* [Release-and-Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Release-and-Install) (TODO)
+* [Application Monitoring](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Application-Monitoring) (TODO)
+* [Message Passing](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Message-Passing) (TODO)
 
 
 #### References
