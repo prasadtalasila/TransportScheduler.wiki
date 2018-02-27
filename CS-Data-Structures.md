@@ -72,12 +72,10 @@ map.c
 ```
 Note: For further comparison between the two data structures against various operations, please refer to the table below-
 
-| Operation | Keyword List | Map/Struct |
-| --- | --- | --- |
-| Duplicate keys | Yes | No |
-| Ordered | Yes | No |
-| Pattern Matching | Yes | Yes |
-| Insert | Very fast | fast |
-| Access / Read | slow | fast |
-| Modify | O(1) stack access | O(log n) |
-| Access / Read | O(1) top of stack | O(log n) |
+| Operation | Keyword List | Map/Struct | Stack (Implemented as a list) |
+| --- | --- | --- | --- |
+| Duplicate keys | Yes | No | - |
+| Ordered | Yes | No | no |
+| Pattern Matching | Yes | Yes | yes |
+| Insert | O(n) | O(log n) | O(1) |
+| Access / Read | O(n) | O(log n) | O(1) |
