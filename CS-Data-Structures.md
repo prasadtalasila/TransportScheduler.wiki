@@ -74,7 +74,7 @@ Note: For further comparison between the two data structures against various ope
 
 | Operation | Keyword List | Map/Struct | Stack (Implemented as a list) | Tuple |
 | --- | --- | --- | --- | --- |
-| Duplicate keys | Yes | No | - | yes |
+| Duplicate keys | Yes | No | - | - |
 | Ordered | Yes | No | no | no |
 | Pattern Matching | Yes | Yes | yes | yes |
 | Insert | O(n) | O(log n) | O(1) | O(n) |
