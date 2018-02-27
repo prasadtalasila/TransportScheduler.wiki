@@ -1,3 +1,27 @@
+
+
+### Summary Advice
+1. For any data structure that requires frequent modifications, use maps.
+1. Since structs are maps underneath, any well-defined map must be defined as a struct.
+1. All LIFO (stack-like) structures should be implemented using lists.
+1. Prefer maps over tuples.
+1. Don't use keyword lists.
+
+The performance of the Elixir data structures is as follows.
+
+| Operation | Keyword List | Map/Struct | Stack (Implemented as a list) | Tuple |
+| --- | --- | --- | --- | --- |
+| Duplicate keys | Yes | No | - | - |
+| Ordered | Yes | No | no | no |
+| Pattern Matching | Yes | Yes | yes | yes |
+| Insert | O(n) | O(log n) | O(1) | O(n) |
+| Access / Read | O(n) | O(log n) | O(1) | O(1) |
+
+Note : The pattern matching in reference to a stack mostly refers to a pattern match to obtain the top of the stack (head of the linked list).
+
+
+---
+
 Now we discuss some associative data structures, i.e. data structures that are able to associate a certain value (or multiple values) to a key.
 
 ## Keyword Lists
@@ -70,22 +94,4 @@ map.a #1
 map.c
 ** (KeyError) key :c not found in: %{2 => :b, :a => 1}
 ```
-Note: For further comparison between the two data structures against various operations, please refer to the table below-
 
-| Operation | Keyword List | Map/Struct | Stack (Implemented as a list) | Tuple |
-| --- | --- | --- | --- | --- |
-| Duplicate keys | Yes | No | - | - |
-| Ordered | Yes | No | no | no |
-| Pattern Matching | Yes | Yes | yes | yes |
-| Insert | O(n) | O(log n) | O(1) | O(n) |
-| Access / Read | O(n) | O(log n) | O(1) | O(1) |
-
-Note : The pattern matching in reference to a stack mostly refers to a pattern match to obtain the top of the stack (head of the linked list).
-
-
-### Summary Advice
-1. For any data structure that requires frequent modifications, use maps.
-1. Since structs are maps underneath, any well-defined map must be defined as a struct.
-1. All LIFO (stack-like) structures should be implemented using lists.
-1. Prefer maps over tuples.
-1. Don't use keyword lists.
