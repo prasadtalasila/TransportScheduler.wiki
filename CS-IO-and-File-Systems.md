@@ -1,22 +1,22 @@
 ## IO module
 The IO module is the main mechanism in Elixir for reading and writing to standard input/output (```:stdio```), standard error (```:stderr```), files, and other IO devices. 
 ```elixir
-IO.puts "hello world" #hello world
+IO.puts("hello world") #hello world
 
-IO.gets "yes or no? "
+IO.gets("yes or no? ")
 yes or no? yes
 "yes\n"
 
-IO.puts :stderr, "hello world" #hello world (In order to write to the standard error device)
+IO.puts(:stderr, "hello world") #hello world (In order to write to the standard error device)
 ```
 ## File module
 The File module contains functions that allow us to open files as IO devices. By default, files are opened in binary mode.
 ```elixir
-{:ok, file} = File.open "filename", [:write] # {:ok, #PID<0.47.0>}
-IO.binwrite file, "Content of the file" #:ok
-File.close file #:ok
-File.read "filename" #{:ok, "Content of the file"} (returns the tuple)
-File.read! "filename" #{"Content of the file"} (just returns the content present in the file)
+{:ok, file} = File.open("filename", [:write]) # {:ok, #PID<0.47.0>}
+IO.binwrite(file, "Content of the file") #:ok
+File.close(file) #:ok
+File.read("filename") #{:ok, "Content of the file"} (returns the tuple)
+File.read!("filename") #{"Content of the file"} (just returns the content present in the file)
 ```
 Notice that the version with ```!``` returns the contents of the file instead of a tuple, and if anything goes wrong the function raises an error. The version without ```!``` is preferred when you want to handle different outcomes using pattern matching. However, if you expect the file to be there, the variation with ```!``` is more useful.
 
