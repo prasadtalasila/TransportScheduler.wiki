@@ -14,58 +14,47 @@ The application aims to implement an Itinerary planning application that can han
 * Each query is assigned a unique Query Collector instance that supervises the intialisation of the query and its completion.
 
 ## Stations:
-1. Station is responsible for computing the itinerary according to the constraints set by the query.
-2. The Station may receive a just initialised query, a partially computed itinerary or Completely computed (terminal) itinerary
-3. The Station forwards the query to a neighbouring station that has a valid connection after updating the query itinerary.
-4. Station receives partially computed itinerary and sends it to each of its neighbours with a valid connection updating the itinerary with the connection with the least cost.
-5. If a station receives a terminal query (the station is the destination of the query) it is forwarded to the Query Collector.
-1. Station is also responsible for keeping its own state and responding to messages that manage the state.
+* Station is responsible for computing the itinerary according to the constraints set by the query.
+* The Station may receive a just initialised query, a partially computed itinerary or Completely computed (terminal) itinerary
+* The Station forwards the query to a neighbouring station that has a valid connection after updating the query itinerary.
+* Station receives partially computed itinerary and sends it to each of its neighbours with a valid connection updating the itinerary with the connection with the least cost.
+* If a station receives a terminal query (the station is the destination of the query) it is forwarded to the Query Collector.
+* The Station also queries the Registry to keep track of the status of its neighbouring Stations and the status of the query being processed.
+* Station is also responsible for keeping its own state and responding to messages that manage the state.
 
-
+ 
 ## Input Parser
-
-Next step is to parse the input text files. The files of interest are:
-
-* Stations.txt - contains entries of the form "station_number station_name_string". See ref for sample format.
-* Schedule.txt - has entries of the form (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). See ref for sample format.
-* Local_variables.txt - has entries of the form (station, local_var1, val1, local_var2, val2, local_var3, val3). At present, the three local variables are always: delay, congestion and local_disturbance.
-
-The input parser has to read these files into the application and keep the data in a proper form ready to hand over to the respective modules.
-
-The input parser needs to be used to construct proper state data structure. The schedule information read by input parser contains station numbers. The station numbers need to be updated with the corresponding process ids.
-
+* The Input Parser reads the Station Data (Station name, id, schedule, condition) stored on the Disk and uses it to construct a proper state data structure usable by the Station.
 
 ## Registry 
-The Registry module is a behavior that the Network Constructor adopts. The registry keeps track of the mapping between a station number and its' corresponding process id. 
-
-The Registry behavior is adopted by maintaining ets tables that keep track of the queries and the spawned station processes. These include:
-
-* Active stations table (station_code -> pid): It maps each station_code with the corresponding pid of the station, with the key as station_code.
-
+* The Registry maintains a mapping of the station id to its instance.
+* It also maintains a table of all active queries and their respective Query Collectors.
 
 ## Network Constructor
+* The Network Constructor is responsible for ensuring that each Station in the application is running.
+* It gives us a supervision tree structure to the management of different Station instances.
+* As in the previous architecture, we use the Network Constructor (NC) to construct and populate (with state) each station. This is done by querying the Input parser for the Station Data.
+* It also fills the application global Tables in the Registry with the required Station Data.
 
-As in the previous architecture, we use the Network Constructor (NC) to construct and populate (with state) each station. The input parser gives the station state to network constructor.  After schedule is updated, each station process needs to get correct state from station constructor process via the GenServer.
+## UQC
+* The User Query Controller (UQC) provides the API for communincating with the application.
+* It is not responsible for handling any query rather offloads query management by creating query specific Query Collector instances.
+* Multiple instances of UQC can be running in the distributed application.
 
-The Registry behavior is adopted by maintaining ets tables that keep track of the queries and the spawned station processes. These include:
-
-* Active queries table (qid -> active -> qc_pid): For each query, it maps the qid of the query with a boolean variable field indicating if the query is active or inactive and to the pid of the corresponding pid of the query collector, with the key as qid.
-
----
-
-## UC and UQC
-
-The Update Controller (UC) and the User Query Controller (UQC) would be the APIs for the TransportScheduler app, which would handle the queries by the users. Any queries pertaining to the state of the stations would be handled by the UC, while any queries pertaining to the way the schedules would be executed would be handled by the UQC.
-
-Queries from the user requesting updates in the schedules of the stations would also be handled by the UC.
+## UC
+* The Update Controller (UC) provides the API for any updates or modifications to the Station State (for Example change in the Schedule).
+* It will also handle the additions to the Station Network (Creation of a new Station) via NC  (Will UC have this functionality?).
+* It also handles any requests regarding the State of the Stations in the Station Network (would we allow the end user to request the schedule of any station?).
+* The UC is not available to query for the end user.
 
 ---
 
 ## Query Collector
-
-For each query there would be a corresponding query collector. The query collector collects any completed itineraries until a particular number of itineraries is reached. The query is then declared stale by the query collector, which it implements by changing the corresponding active entry in the Active queries table in the Registry.
-
-The query collector then forwards all collected itineraries to the UQC.
+* For each query there will be a corresponding Query collector instance.
+* The Query Collector handles the initialisation of the Query (sending it to the source Station).
+* It collects all completed itinerary until certain conditions are fulfilled (say until a certain number of completed itineraries are received).
+* It also updates the status of the Query in Registry.
+* The list of itineraries after further processing are sent to the UQC (or to the user?).
 
 ---
 
@@ -75,20 +64,17 @@ The interactions of all modules are briefly described in the following diagram:
 
 [[/images/architecture.png|alt = proposed-architecture-ts-v1.0-alpha]]
 
-The application starts with the Network Constructor (NC) spawning all the stations and storing their codes and pids in the Active stations table. 
-
-The user enters a query in the API. Following is the computation process for the query:
-
+* The application starts with the Network Constructor (NC) spawning all the stations and storing their codes and pids in the Active stations table in the Registry.
+* The user sends a query to the UQC starting the query pipeline in the application.
 * If the query requests information or changes regarding a station process, it is handled by the UC. These can include:
 1. Schedule: Getting a station's schedule, adding to a station's schedule, updating a station's schedule.
-2. State: Getting a station's state, updating a station's state.
-3. Create: Creating a new station.
-
-* If the query requests a search on the schedules, it is handled by the UQC. The full process entails the following steps:
-1. A Query Collector (QC) is spawned for the query, and the qid of the query, along with the pid of the query collector is stored in the Active query ets table in the NC along with the active field being marked as true.
-2. The Registry looks up the corresponding process for the source station in the Active stations table, and hands over the query to it.
-3. The query is forwarded to other stations, identified by the Time-Domain Dijkstra algorithm, and each station updates the itinerary it receives along the way.
-4. The QC collects all completed itineraries, and declares the query stale after collecting a particular number of itineraries.
-5. The itineraries are then forwarded to the NC.
-6. The NC forwards the itineraries to the UQC.
-7. The UQC forwards the results to the user. 
+2. Create: Adding a new Station to the the Station Network (Will UC have this functionality?).
+* If the query requests for an itinerary then it is handled as follows
+1. A QC instance is spawned for the query.
+2. The QC will add the query to the Registry.
+3. The QC then queries the Registry for the instance of the Source Station and forwards the query to the Source Station.
+3. The query is forwarded to other stations as identified by the Time-Domain Dijkstra algorithm, and each station updates the itinerary as it is passed along the way with the selected least cost connection.
+4. The QC collects all completed itineraries (or until a certain requirement by the query is fulfilled).
+5. The query is then declared stale by updating the Registry entry of the query (the query will be removed from the table).
+6. The final itinerary list is then forwarded to the UQC (or back to the User directly without having the UQC in the way?).
+7. The UQC then forwards the final result to the user.
