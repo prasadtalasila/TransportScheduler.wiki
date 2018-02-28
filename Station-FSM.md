@@ -14,6 +14,8 @@ The state of the state machine would be represented by the following structures:
 
 3. Mapping functions: These mapping functions translate one local variable to another one. For now, we have a mapping function from congestion to delay. 
 
+Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, schedule is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station. This data structure is defined in a module StationStruct.
+
 ## FSM Structure
 ```python
 switch (state):
