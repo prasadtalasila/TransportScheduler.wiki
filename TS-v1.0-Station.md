@@ -1,6 +1,6 @@
 To describe:
-* GenServer (summary)
 * Station Behavior (in detail with code snippet)
+* Implementation (contains Genserver summary)
 * dependency diagram
 * Station Struct, StationFsm, Query, Connection, Preference (summary)
 
