@@ -9,10 +9,6 @@ Each station is to be allocated a dedicated process on BeamVM. Each station impl
 * User queries to be given by User Query Controller (UQC) process.
 * Virtual vehicle arrivals at scheduled time periods.
 
-The above mentioned State of the station (process) needs to be set by the station(process) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating process through GenServer. It is appropriate to create one GenServer for one station graph.
-
-Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, schedule is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station. This data structure is defined in a module StationStruct.
-
 ### Dependency Injection
 
 To decouple the station for its various dependencies all dependency modules have to be explicitly passed to the Station at the time of initialization. This helps in giving a more logical and independent view of the station functionality while facilitating a more streamlined testing paradigm.
