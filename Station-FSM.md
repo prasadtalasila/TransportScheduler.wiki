@@ -77,4 +77,23 @@ switch (state):
 ```
 We can visualize the FSM as follows:
 
-[[images/station_fsm.png]]
+[[/images/state_diagram.png|alt = Station State Diagram]]
+
+<details><summary>PlantUML code for Station State Diagram</summary>
+<pre>
+@startuml
+[*] -> start
+start -down-> ready : input_data(station_vars, registry, qc)
+ready -left-> ready : update(new_vars)
+ready -down-> query_rcvd : query_input(itinerary)
+query_rcvd -> ready : check_query_status && query_status(station_vars, registry, itinerary) == :invalid | :collect
+query_rcvd -down-> query_init : check_query_status && query_status(station_vars, registry, itinerary) == :valid
+query_init -down-> query_fulfilment_check : intialize
+query_fulfilment_check -down-> compute_itinerary : check_stop && stop_fn() == true
+query_fulfilment_check -down-> ready : check_stop && stop_fn() == false
+compute_itinerary -> query_fulfilment_check : check_stop
+@enduml
+</pre>
+</details>
+
+The [station FSM](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-FSM) page contains more information about the state machine used in station process.
