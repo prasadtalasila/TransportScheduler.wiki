@@ -1,5 +1,19 @@
 The Station module in TS-v1.0 is modeled as a Finite State Machine, with predefined states and transitions. The following code outline aims at laying out the FSM functionality of the Station module.
 
+### Station State
+
+The state of the state machine would be represented by the following structures:
+
+1. Schedule of transport vehicles departing from the station in the format of (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). For our case, src_station will be same with in a process representing a station, hence, can be ignored. All the variables are int type except for vehicleID and mode_of_transport. vehicleID and mode_of_transport are of string type.
+
+2. Local variables representing the Station module are stored in an Elixir map, and these currently include 
+* delay: value for average delay in seconds at the station,
+* congestion_delay: computed value from delay and congestion, 
+* congestion: can be "none", "low" or "high", and
+* disturbance: "yes" or "no" for whether any disturbance is present. 
+
+3. Mapping functions: These mapping functions translate one local variable to another one. For now, we have a mapping function from congestion to delay. 
+
 ```python
 switch (state):
 	start:
