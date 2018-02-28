@@ -3,7 +3,7 @@ The architecture for TS-v1.0-alpha is a refactored version of the architecture o
 ## Overview
 The application aims to implement an Itinerary planning application that can handle queries/requests in a concurrent, scalable and fault tolerant manner. It does so using the Actor model for concurrency with various Actors in the application as represented below.  
 
-[[/images/architecture.png|alt = proposed-architecture-ts-v1.0-alpha]]
+[[/images/architectureBackup.png|alt = proposed-architecture-ts-v1.0-alpha]]
 
 * An instance of a "Station" in the application represents a Station analogous to a Real life Station.
 * The Network Constructor is responsible for constructing The Network of Stations.
