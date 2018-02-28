@@ -42,7 +42,7 @@ The application aims to implement an Itinerary planning application that can han
 
 ## UC
 * The Update Controller (UC) provides the API for any updates or modifications to the Station State (for Example change in the Schedule).
-* It also handles any requests regarding the State of the Stations in the Station Network (would we allow the end user to request the schedule of any station?).
+* It also handles requests for the fetching schedule of any station.
 * The UC is not available to query for the end user.
 
 ## Query Collector
