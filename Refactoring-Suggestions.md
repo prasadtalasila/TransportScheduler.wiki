@@ -1,6 +1,4 @@
-* Use gen_server + fsm for representing a transport station
-* Use Elixir task for creating a query collector
-* Utilize async wait at UQC for all the query collectors spawned.
+* Utilize async wait at UQC for all the query collectors spawned. Use Elixir task for creating a query collector.
 
 Possible Performance Optimisations:
 
