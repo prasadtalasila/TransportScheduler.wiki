@@ -1,3 +1,8 @@
+To describe:
+* GenServer (summary)
+* Station Behavior (in detail with code snippet)
+* Station Struct, StationFsm, Query, Connection, Preference (summary)
+* dependency diagram
 
 Each station is to be allocated a dedicated process on BeamVM. Each station implements the state machine whose primary inputs are the following.
 
