@@ -42,20 +42,15 @@ The application aims to implement an Itinerary planning application that can han
 
 ## UC
 * The Update Controller (UC) provides the API for any updates or modifications to the Station State (for Example change in the Schedule).
-* It will also handle the additions to the Station Network (Creation of a new Station) via NC  (Will UC have this functionality?).
 * It also handles any requests regarding the State of the Stations in the Station Network (would we allow the end user to request the schedule of any station?).
 * The UC is not available to query for the end user.
-
----
 
 ## Query Collector
 * For each query there will be a corresponding Query collector instance.
 * The Query Collector handles the initialisation of the Query (sending it to the source Station).
 * It collects all completed itinerary until certain conditions are fulfilled (say until a certain number of completed itineraries are received).
 * It also updates the status of the Query in Registry.
-* The list of itineraries after further processing are sent to the UQC (or to the user?).
-
----
+* The list of itineraries after further processing are sent back to the user.
 
 ## The Complete Application
 
@@ -67,7 +62,6 @@ The interactions of all modules are briefly described in the following diagram:
 * The user sends a query to the UQC starting the query pipeline in the application.
 * If the query requests information or changes regarding a station process, it is handled by the UC. These can include:
 1. Schedule: Getting a station's schedule, adding to a station's schedule, updating a station's schedule.
-2. Create: Adding a new Station to the the Station Network (Will UC have this functionality?).
 * If the query requests for an itinerary then it is handled as follows
 1. A QC instance is spawned for the query.
 2. The QC will add the query to the Registry.
@@ -75,5 +69,4 @@ The interactions of all modules are briefly described in the following diagram:
 3. The query is forwarded to other stations as identified by the Time-Domain Dijkstra algorithm, and each station updates the itinerary as it is passed along the way with the selected least cost connection.
 4. The QC collects all completed itineraries (or until a certain requirement by the query is fulfilled).
 5. The query is then declared stale by updating the Registry entry of the query (the query will be removed from the table).
-6. The final itinerary list is then forwarded to the UQC (or back to the User directly without having the UQC in the way?).
-7. The UQC then forwards the final result to the user.
+6. The final itinerary list is then sent back to the User directly without having the UQC in the way.
