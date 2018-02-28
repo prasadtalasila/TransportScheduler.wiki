@@ -116,3 +116,11 @@ compute_itinerary -> query_fulfilment_check : check_stop
 </details>
 
 The [station FSM](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-FSM) page contains more information about the state machine used in station process.
+
+
+### Query Format
+Addition of qid: ```qid``` or query_id is an element that has been added to the query map as:
+```elixir
+query = [%{qid: "0300", src_station: 0, dst_station: 3, day: 0, arrival_time: 0, end_time: 67_000}]
+```
+The qid would be used to help identify a query uniquely.
