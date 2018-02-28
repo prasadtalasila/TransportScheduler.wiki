@@ -21,7 +21,6 @@ The application aims to implement an Itinerary planning application that can han
 * If a station receives a terminal query (the station is the destination of the query) it is forwarded to the Query Collector.
 * The Station also queries the Registry to keep track of the status of its neighbouring Stations and the status of the query being processed.
 * Station is also responsible for keeping its own state and responding to messages that manage the state.
-
  
 ## Input Parser
 * The Input Parser reads the Station Data (Station name, id, schedule, condition) stored on the Disk and uses it to construct a proper state data structure usable by the Station.
