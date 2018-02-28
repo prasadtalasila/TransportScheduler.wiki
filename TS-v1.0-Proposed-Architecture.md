@@ -1,16 +1,24 @@
 The architecture for TS-v1.0-alpha is a refactored version of the architecture of the [previous version](https://github.com/prasadtalasila/TransportScheduler/wiki/System-Architecture).
 
 ## Overview
+The application aims to implement an Itinerary planning application that can handle queries/requests in a concurrent, scalable and fault tolerant manner. It does so using the Actor model for concurrency with various Actors in the application as represented below.  
 
 [[/images/architecture.png|alt = proposed-architecture-ts-v1.0-alpha]]
 
-* Explain the overall allocation of functionality to each of the modules
-* Module descriptions follow in the subsequent sections.
-
+* An instance of a "Station" in the application represents a Station analogous to a Real life Station.
+* The Network Constructor is responsible for constructing The Network of Stations.
+* The Input Parser parses the given Station Data to a format that can be handled at a "Station".
+* The Registry is an application global store for any data that is shared across the application.
+* The UC (Update Controller) is responsible for updating the State of the Station when there is a change in the Schedule.
+* The UQC (User Query Controller) is responsible for handling requests from the user.
+* Each query is assigned a unique Query Collector instance that supervises the intialisation of the query and its completion.
 
 ## Stations:
-1. Station is responsible for computing itinerary.
-1. Station receives partial itinerary, updates the same and sends it to neighbours or to the query collection module.
+1. Station is responsible for computing the itinerary according to the constraints set by the query.
+2. The Station may receive a just initialised query, a partially computed itinerary or Completely computed (terminal) itinerary
+3. The Station forwards the query to a neighbouring station that has a valid connection after updating the query itinerary.
+4. Station receives partially computed itinerary and sends it to each of its neighbours with a valid connection updating the itinerary with the connection with the least cost.
+5. If a station receives a terminal query (the station is the destination of the query) it is forwarded to the Query Collector.
 1. Station is also responsible for keeping its own state and responding to messages that manage the state.
 
 
