@@ -61,12 +61,12 @@ The interactions of all modules are briefly described in the following diagram:
 * The application starts with the Network Constructor (NC) spawning all the stations and storing their codes and instance identifiers in the Active stations table in the Registry.
 * The user sends a query to the UQC starting the query pipeline in the application.
 * If the query requests information or changes regarding a station process, it is handled by the UC. These can include:
-1. Schedule: Getting a station's schedule, adding to a station's schedule, updating a station's schedule.
+    1. Schedule: Getting a station's schedule, adding to a station's schedule, updating a station's schedule.
 * If the query requests for an itinerary then it is handled as follows
-1. A QC instance is spawned for the query.
-2. The QC will add the query to the Registry.
-3. The QC then queries the Registry for the instance of the Source Station and forwards the query to the Source Station.
-3. The query is forwarded to other stations as identified by the Time-Domain Dijkstra algorithm, and each station updates the itinerary as it is passed along the way with the selected least cost connection.
-4. The QC collects all completed itineraries (or until a certain requirement by the query is fulfilled).
-5. The query is then declared stale by updating the Registry entry of the query (the query will be removed from the table).
-6. The final itinerary list is then sent back to the User directly without having the UQC in the way.
+    1. A QC instance is spawned for the query.
+    2. The QC will add the query to the Registry.
+    3. The QC then queries the Registry for the instance of the Source Station and forwards the query to the Source Station.
+    4. The query is forwarded to other stations as identified by the Time-Domain Dijkstra algorithm, and each station updates the itinerary as it is passed along the way with the selected least cost connection.
+    5. The QC collects all completed itineraries (or until a certain requirement by the query is fulfilled).
+    6. The query is then declared stale by updating the Registry entry of the query (the query will be removed from the table).
+    7. The final itinerary list is then sent back to the User directly without having the UQC in the way.
