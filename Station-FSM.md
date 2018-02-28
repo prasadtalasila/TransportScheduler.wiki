@@ -1,4 +1,4 @@
-The Station module in TS-v1.0 is modeled as a Finite State Machine, with predefined states and transitions. The following code outline aims at laying out the FSM functionality of the Station module.
+``The Station module in TS-v1.0 is modeled as a Finite State Machine, with predefined states and transitions. The following code outline aims at laying out the FSM functionality of the Station module.
 
 ### Station State
 
@@ -14,6 +14,7 @@ The state of the state machine would be represented by the following structures:
 
 3. Mapping functions: These mapping functions translate one local variable to another one. For now, we have a mapping function from congestion to delay. 
 
+## FSM Structure
 ```python
 switch (state):
 	start:
