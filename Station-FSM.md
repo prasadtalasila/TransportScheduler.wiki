@@ -16,6 +16,8 @@ The state of the state machine would be represented by the following structures:
 
 Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, schedule is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station. This data structure is defined in a module StationStruct.
 
+The above mentioned State of the Fsm needs to be set by the Station GenServer process (Each Station Fsm will have a GenServer process attached to it through which it receives input).
+
 ## FSM Structure
 ```python
 switch (state):
