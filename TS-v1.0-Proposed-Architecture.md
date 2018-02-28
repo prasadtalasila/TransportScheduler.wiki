@@ -31,6 +31,7 @@ The application aims to implement an Itinerary planning application that can han
 
 ## Network Constructor
 * The Network Constructor is responsible for ensuring that each Station in the application is running.
+* It also handles the shutdown of the Station network.
 * It gives us a supervision tree structure to the management of different Station instances.
 * As in the previous architecture, we use the Network Constructor (NC) to construct and populate (with state) each station. This is done by querying the Input parser for the Station Data.
 * It also fills the application global Tables in the Registry with the required Station Data.
@@ -38,7 +39,6 @@ The application aims to implement an Itinerary planning application that can han
 ## UQC
 * The User Query Controller (UQC) provides the API for communincating with the application.
 * It is not responsible for handling any query rather offloads query management by creating query specific Query Collector instances.
-* Multiple instances of UQC can be running in the distributed application.
 
 ## UC
 * The Update Controller (UC) provides the API for any updates or modifications to the Station State (for Example change in the Schedule).
