@@ -9,20 +9,6 @@ Each station is to be allocated a dedicated process on BeamVM. Each station impl
 * User queries to be given by User Query Controller (UQC) process.
 * Virtual vehicle arrivals at scheduled time periods.
 
-### Station State
-
-The state of the state machine would be represented by the following structures:
-
-1. Schedule of transport vehicles departing from the station in the format of (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). For our case, src_station will be same with in a process representing a station, hence, can be ignored. All the variables are int type except for vehicleID and mode_of_transport. vehicleID and mode_of_transport are of string type.
-
-2. Local variables representing the Station module are stored in an Elixir map, and these currently include 
-* delay: value for average delay in seconds at the station,
-* congestion_delay: computed value from delay and congestion, 
-* congestion: can be "none", "low" or "high", and
-* disturbance: "yes" or "no" for whether any disturbance is present. 
-
-3. Mapping functions: These mapping functions translate one local variable to another one. For now, we have a mapping function from congestion to delay. 
-
 The above mentioned State of the station (process) needs to be set by the station(process) creator. We must have one module representing all the code required for properly representing one station. This module gets reused a lot by a much higher-level module to create a station graph. The process must be able to receive state from the creating process through GenServer. It is appropriate to create one GenServer for one station graph.
 
 Appropriate data structures must be chosen for storing state inside a station. Of all the local variables, schedule is the one that is likely to be most used. Schedule is most likely to contribute to 95% of all accesses to state variables. Of all the accesses to schedule data structure, 90% of the uses are for lookups and 10% are for updates of schedules. Also the schedules data structure must naturally represent the periodicity of a schedule at a station. This data structure is defined in a module StationStruct.
