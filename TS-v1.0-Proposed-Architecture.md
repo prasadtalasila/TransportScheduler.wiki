@@ -58,7 +58,7 @@ The interactions of all modules are briefly described in the following diagram:
 
 [[/images/architectureBackup.png|alt = proposed-architecture-ts-v1.0-alpha]]
 
-* The application starts with the Network Constructor (NC) spawning all the stations and storing their codes and pids in the Active stations table in the Registry.
+* The application starts with the Network Constructor (NC) spawning all the stations and storing their codes and instance identifiers in the Active stations table in the Registry.
 * The user sends a query to the UQC starting the query pipeline in the application.
 * If the query requests information or changes regarding a station process, it is handled by the UC. These can include:
 1. Schedule: Getting a station's schedule, adding to a station's schedule, updating a station's schedule.
