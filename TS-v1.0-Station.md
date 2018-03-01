@@ -32,7 +32,8 @@ To implement its core functionality the Station uses many other modules as depen
   	# start station
 	{:ok, pid} = Station.start_link [station_state, dependency]
 ```
- 
+
+[[/images/module_diagram.png|alt = Station Dependency Diagram]]
 <details><summary>PlantUML code for Station Dependency Diagram</summary>
 <pre>
 @startuml
@@ -57,6 +58,7 @@ Station -down-> Itinerary
 @enduml
 </pre>
 </details>
+
 ### Station Design in UML
 
 One will note that Connection, Query, Preference and Itinerary are not included in the dependencies injected as the Station doesn't directly make use of them rather it just passes them along to the Station Fsm when received.
@@ -73,7 +75,7 @@ Station -> "query lookup table" as QLT: check_active(query)
 Station <-- QLT
 alt query_status(query, station_state) == :valid
 loop for all destinations in schedule && stop_function() == false
-opt check_feasibility(connection) && check_preferences() && !neighbour_map[connection.dst_station] 
+opt check_feasibility(connection) && check_preferences() && !neighbour_map[connection.dst_station]
 Station -> "Station lookup Table" as SLT:lookup_code(connection.dst_station)
 Station <-- SLT
 Station -> Neighbour: send_query(neighbour, computed_itinerary)
@@ -89,4 +91,3 @@ end
 
 ### Tests on Station
 The tests for the Station module have been documented in [Station Tests For TS-v1.0-alpha](https://github.com/prasadtalasila/TransportScheduler/wiki/Station-Tests-for-TS-v1.0-alpha).
-
