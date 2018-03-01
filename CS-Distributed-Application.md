@@ -17,14 +17,14 @@ with the help of a single command.
 
 This can be done with-
 
-`elixir --detached --sname foo@localhost -S mix run --no-halt`
+`$elixir --detached --sname foo@localhost -S mix run --no-halt`
 
 * the `--detached` flag helps us get rid of any outputs ,i.e. runs it in _detached mode_.
 The output is redirected to /dev/null
 
 * We can check if this BEAM instance is running by-
 
-`epmd -names`
+`$epmd -names`
 
 which returns -
 
