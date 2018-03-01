@@ -112,14 +112,12 @@ defmodule Frequency do
   
 end
 ```
+---------------------------------------------------------------------------
+**NOTE:DEPENDING ON OUR REQUIREMENTS WE CAN USE EITHER TASKS AND AGENTS OR GENSERVER. HENCE, WE SHOULD ALWAYS WRAP OUR IMPLEMENTATION IN MODULES SO THAT WE CAN SWITCH BETWEEN EITHER WAYS WITHOUT AFFECTING THE REST OF THE CODE.**
 
-### DEPENDING ON OUR REQUIREMENTS WE CAN USE EITHER TASKS AND AGENTS OR GENSERVER. HENCE, WE SHOULD ALWAYS WRAP OUR IMPLEMENTATION IN MODULES SO THAT WE CAN SWITCH BETWEEN EITHER WAYS WITHOUT AFFECTING THE REST OF THE CODE.
-
-----------
-references-
+------------------------------------------------------------------------------
+References-
 
 https://www.safaribooksonline.com/library/view/erlang-programming/9780596803940/ch04s03.html
-
-https://elixirforum.com/t/otp-genserver-and-selective-receive/3159
 
 
