@@ -33,6 +33,7 @@ To implement its core functionality the Station uses many other modules as depen
 	{:ok, pid} = Station.start_link [station_state, dependency]
 ```
 
+### Station Dependency Diagram
 [[/images/module_diagram.png|alt = Station Dependency Diagram]]
 <details><summary>PlantUML code for Station Dependency Diagram</summary>
 <pre>
