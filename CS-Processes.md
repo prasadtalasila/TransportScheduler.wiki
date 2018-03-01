@@ -1,10 +1,4 @@
 
-* GenServer
-* Agent
-* Task
-
-UNDER MODIFICATION DO NOT REFER
-
 ### PROCESS
 
 * A process is created when we "spawn" a certain function-returns us the PID of that process.
