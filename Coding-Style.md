@@ -10,7 +10,7 @@
 * [Behaviours](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Behaviours)
 * [Structs](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Structs)
 * [Enumerables](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Enumerables)
-* [Processes](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Processes) (TODO)
+* [Processes](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Processes)
 * [IO and File Systems](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-IO-and-File-Systems)
 * [Protocols](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Protocols)
 * [Behaviours, Protocols, Modules and Structs](https://github.com/prasadtalasila/TransportScheduler/wiki/Behaviours,-Protocols,-Modules-and-Structs) (TODO)
@@ -29,7 +29,7 @@
 * [REST API](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-REST-API) (TODO)
 
 ### Infrastructure Services
-* [Distributed Application](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Distributed-Application) (TODO)
+* [Distributed Application](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Distributed-Application)
 * [Build with Mix](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Buid-with-Mix) (TODO)
 * [Release-and-Install](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Release-and-Install) (TODO)
 * [Application Monitoring](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Application-Monitoring) (TODO)
