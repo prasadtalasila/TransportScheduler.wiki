@@ -9,9 +9,9 @@ The basic setup involves-
 
 Once we are thorough with the above,we would like to let our application to run in daemon mode, which 
 
-     1. Compiles 
-     2. Sets up the cluster
-     3. In fail safe mode
+* Compiles 
+* Sets up the cluster
+* In fail safe mode
 
 with the help of a single command.
 
