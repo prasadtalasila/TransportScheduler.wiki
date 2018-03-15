@@ -47,7 +47,7 @@ defmodule B do
     @behaviour A
     @impl true
     def my_func(%A{title: title, price: price}) do
-        IO.puts "Title #{title}, price #{price}"
+        IO.puts("Title #{title}, price #{price}")
     end
 end
 ```
