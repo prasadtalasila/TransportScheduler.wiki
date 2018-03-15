@@ -34,17 +34,17 @@ query_init -right-> ready : intialize
 </pre>
 </details>
 
-Start
+#### tart  
 The Station FSM starts in the start state. The input_data event that provides the station state as the input triggers a transition to the next state ready and the station state is stored as FSM data (while this can also be modelled as a part of the input to all follwing FSM events it makes the implementation more clear cut to store obligatory event inputs as FSM data).
 
-Ready
+#### ready  
 The ready state signals that the FSM is ready to process queries.
 
 On receiving an update query via the update event the Station State is updated in the FSM data.
 
 On receiving an itinerary query (a query to generate an itinerary following the query constraints) a transition to the state query_rcvd is triggered and the itinerary is stored as a part of the FSM data.
 
-query_rcvd
+#### query_rcvd  
 This state signals that an itinerary query is available to be processed.
 
 On receiving a check_query_status event the query_status(station_vars, itinerary, dependency) function is invoked and depending on its return value the following state transitions occur.
@@ -53,7 +53,7 @@ On receiving a check_query_status event the query_status(station_vars, itinerary
 :collect -> ready (the query received is terminal hence is sent to the query collector and the FSM return to the ready state)
 :valid -> query_init (the query processed is of valid format hence can be processed further to generate valid itineraries to be sent to neighbouring stations)
 
-query_init
+#### query_init  
 This state signals that presently a valid query is available for processing.
 
 On the trigger of the initialize event the FSM generates valid itineraries to be sent to its neighbours (via functions available in the Itinerary module) and then queries the registry via registry.lookup_code/1 to obtain the instance ids of each of the neighbours and uses the send_query/2 function of the Station module to forward the computed itineraries to their respective neighbours.
