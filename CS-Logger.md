@@ -95,24 +95,24 @@ With this configuration, the `:logger` will start `LoggerFileBackend` named `{Lo
 config :logger, :info,
 	level: :info,
 	path: "path-to-file/info.log",
-	format: "[INFO] $message\n"
+	format: "[$time] $message\n"
 
 # configuration for the {LoggerFileBackend, :debug} backend
 config :logger, :debug,
 	level: :debug,
 	path: "path-to-file/debug.log",
-	format: "[DEBUG] $message\n"
+	format: "[$time] $message\n"
 
 # configuration for the {LoggerFileBackend, :error} backend
 config :logger, :error,
 	level: :error,
 	path: "path-to-file/error.log",
-	format: "[ERROR] $message\n"
+	format: "[$time] $message\n"
 
 # configuration for the {LoggerFileBackend, :warn} backend
 config :logger, :warn,
 	level: :warn,
 	path: "path-to-file/warn.log",
-	format: "[WARN] $message\n"
+	format: "[$time] $message\n"
 ```
 More information can be found out at [Logger](https://hexdocs.pm/logger/Logger.html#metadata/1) module documentation and [LoggerFileBackend](https://github.com/onkel-dirtus/logger_file_backend).
