@@ -13,7 +13,7 @@ Suggested outline:
 
 ---
 
-``The Station module in TS-v1.0 is modeled as a Finite State Machine, with predefined states and transitions. The following code outline aims at laying out the FSM functionality of the Station module.
+The functionality of a Station in the application is modelled as a Finite State Machine, with predefined states and transitions. The following code outline aims at laying out the FSM functionality of the Station module.
 
 ### Station State
 
