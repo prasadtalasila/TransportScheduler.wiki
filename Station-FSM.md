@@ -34,7 +34,9 @@ query_init -right-> ready : intialize
 </pre>
 </details>
 
-#### tart  
+An overview of the operations carried out in the FSM is given below.
+
+#### Start  
 The Station FSM starts in the start state. The input_data event that provides the station state as the input triggers a transition to the next state ready and the station state is stored as FSM data (while this can also be modelled as a part of the input to all follwing FSM events it makes the implementation more clear cut to store obligatory event inputs as FSM data).
 
 #### ready  
@@ -62,7 +64,6 @@ After the completion of the above tasks within intialize the FSM undergoes a tra
   
 
 ### Station State
-
 The state of the state machine would be represented by the following structures:
 
 1. Schedule of transport vehicles departing from the station in the format of (vehicleID, src_station, dst_station, dept_time, arrival_time, mode_of_transport). For our case, src_station will be same with in a process representing a station, hence, can be ignored. All the variables are int type except for vehicleID and mode_of_transport. vehicleID and mode_of_transport are of string type.
