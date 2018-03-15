@@ -13,7 +13,7 @@
 * [Processes](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Processes)
 * [IO and File Systems](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-IO-and-File-Systems)
 * [Protocols](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Protocols)
-* [Behaviours, Protocols, Modules and Structs](https://github.com/prasadtalasila/TransportScheduler/wiki/Behaviours,-Protocols,-Modules-and-Structs) (TODO)
+* [Behaviours, Protocols, Modules and Structs](https://github.com/prasadtalasila/TransportScheduler/wiki/Behaviours,-Protocols,-Modules-and-Structs)
 * [Sigils](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Sigils)
 * [Exceptions](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Exceptions)
 * [Names](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Names)
@@ -24,7 +24,7 @@
 * [Mocks](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Mocks)
 * [Queue Management](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Queue-Management) (TODO)
 * [Registry](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Registry) (TODO)
-* [Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger) (TODO)
+* [Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger)
 * [RegEx](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-RegEx)
 * [REST API](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-REST-API) (TODO)
 
