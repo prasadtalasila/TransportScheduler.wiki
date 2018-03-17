@@ -1,6 +1,7 @@
 Useful references to the project.    
 
 ### Elixir Libraries ###
+[hex](https://hex.pm/) package manager for Elixir and Erlang    
 [Compilation on GitHub](https://github.com/h4cc/awesome-elixir)    
 [workex](https://github.com/sasa1977/workex) - message load control for an Elixir process    
 [flowex](https://github.com/antonmi/flowex) - module for flow-based programming and railway oriented programming    
