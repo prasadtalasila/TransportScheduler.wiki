@@ -123,6 +123,7 @@ A Connection represents a link between any two stations via a means of transport
   ],
   %Util.Preference{day: 0}
 }
+```
 
 The itinerary is essentially a 3 tuple consisting of the query, list of connection in the itinerary in LIFO order and the preference. It defines the format of the message that is passed between station to process intermediate (partially processed itineraries).
 
