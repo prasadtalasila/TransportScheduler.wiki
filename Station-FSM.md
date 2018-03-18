@@ -11,12 +11,13 @@ We can visualize the FSM as follows:
 <pre>
 @startuml
 [*] -> start
-start -down-> ready : input_data(station_vars, registry, qc)
-ready -left-> ready : update(new_vars)
+start -down-> ready : input_data(station_data, dependency)
+ready -right-> ready : update(new_station_data)
 ready -down-> query_rcvd : query_input(itinerary)
-query_rcvd -> ready : check_query_status && query_status(station_vars, registry, itinerary) == :invalid | :collect
-query_rcvd -down-> query_init : check_query_status && query_status(station_vars, registry, itinerary) == :valid
-query_init -right-> ready : intialize
+query_rcvd -> ready : check_query_status \n  q_stat == :invalid || :collect
+query_rcvd -left-> process_query : check_query_status \n q_stat == :valid
+process_query -right-> ready : intialize
+note right of query_rcvd : q_stat = query_status(station_data, dependency, itinerary)
 @enduml
 </pre>
 </details>
