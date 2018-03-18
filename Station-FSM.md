@@ -85,7 +85,7 @@ The query is forwarded to stations as a part of the itinerary.
 
 ### Preference Format
 ```elixir
-preference = %util.Preference{day: 0, mode_of_transport: "bus"}
+%Util.Preference{day: 0, mode_of_transport: "bus"}
 ```
 the field ```day``` denotes the present day of travel of the itinerary and ```mode_of_transport``` gives the preference for a particular mode of transport (if nil then no preference).
 
@@ -130,20 +130,20 @@ The itinerary is essentially a 3 tuple consisting of the query, list of connecti
 ### StationStruct format
 
 ```elixir
-station_state = %Util.StationStruct{
-      loc_vars: %{delay: 0.38, congestion: "low", disturbance: "no"},
-      schedule: [
-        connection_1a,
-        connection_1b,
-        connection_2a,
-        connection_2b,
-        connection_3a,
-        connection_3b
-      ],
-      station_number: 1,
-      congestion_low: 4,
-      choose_fn: 1
-    }
+%Util.StationStruct{
+  loc_vars: %{delay: 0.38, congestion: "low", disturbance: "no"},
+  schedule: [
+    connection_1a,
+    connection_1b,
+    connection_2a,
+    connection_2b,
+    connection_3a,
+    connection_3b
+  ],
+  station_number: 1,
+  congestion_low: 4,
+  choose_fn: 1
+}
 ```
 
 The StationStruct is the data structure that is used to contain the state of a Station in the application.
