@@ -3,7 +3,8 @@ Page Outline
 * Create Elixir module
 * Modify to add application structure - mix.exs, Application.ex
 * Basic mix commands
-* Application (Mix) configuration
+* Life cycle of mix commands
+* Application (mix) configuration
 * Application dependencies
     * Multilevel dependencies
     * Dedicated configuration for each dependency
