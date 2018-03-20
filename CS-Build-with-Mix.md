@@ -1,5 +1,12 @@
-
-
+Page Outline
+* Generate a new mix project
+* Create Elixir module
+* Modify to add application structure - mix.exs, Application.ex
+* Basic mix commands
+* Application (Mix) configuration
+* Application dependencies
+    * Multilevel dependencies
+    * Dedicated configuration for each dependency
 
 ## Application Configuration
 Elixir applications typically have files with two kinds of extensions: ex and exs. When `mix compile` is executed, files with ex extension are compiled to corresponding .beam files. The files with .exs extension are treated as script files. These script files are not compiled; they are interpreted at run-time (see [the explanation](https://elixir-lang.org/getting-started/modules-and-functions.html#scripted-mode)).
