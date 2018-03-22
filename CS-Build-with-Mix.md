@@ -15,8 +15,33 @@ Edit the elixir module to add the basic logic and implementation for the applica
 
 Till now, we have created a normal elixir project. It is here that we add the application element to our project.
 
-Firstly,create a module which will implement the Application behaviour.The convention is to name it as  "projectName.Application"
-For instance, if the project is Sequence,then we name our application callback module as 'Sequence.Application'
+Firstly,create a module which will implement the Application behavior.The convention is to name it as  `projectName.Application`. For instance, if the project is Sequence,then we name our application callback module as `Sequence.Application.
+
+
+When implementing the Application behavior,we need to define a function `start/2` which then typically calls the main supervisor.
+
+```elixir
+
+defmodule Sequence.Application do
+
+  use Application
+
+  def start(_type, _args) do #Invoked on starting the application
+    children = [
+      { Sequence.Server, 123},
+    ]
+ 
+    IO.puts("Starting application in Sequence.application")
+
+
+    opts = [strategy: :one_for_one, name: Sequence.Supervisor]
+   	Supervisor.start_link(children, opts)
+  end
+end
+
+```
+
+
 
 
 
