@@ -15,7 +15,7 @@ Edit the elixir module to add the basic logic and implementation for the applica
 
 Till now, we have created a normal elixir project. It is here that we add the application element to our project.
 
-Firstly,create a module which will implement the Application behavior.The convention is to name it as  `projectName.Application`. For instance, if the project is Sequence,then we name our application callback module as `Sequence.Application.
+Firstly,create a module which will implement the Application behavior.The convention is to name it as  `projectName.Application`. For instance, if the project is Sequence,then we name our application callback module as `Sequence.Application`.
 
 
 When implementing the Application behavior,we need to define a function `start/2` which then typically calls the main supervisor.
@@ -40,6 +40,45 @@ defmodule Sequence.Application do
 end
 
 ```
+Now,our `mix.exs` file needs to be modified accordingly to accommodate the added Application behaviour.
+
+```elixir
+defmodule Sequence.MixProject do
+  use Mix.Project
+
+  def project do
+    [
+      app: :sequence,
+      version: "0.1.0",
+      elixir: "~> 1.5.2",
+      start_permanent: Mix.env() == :prod,
+      deps: deps()
+    ]
+  end
+
+  # Run "mix help compile.app" to learn about applications.
+  def application do
+    [
+      extra_applications: [:logger],
+      mod: {Sequence.Application, []}
+    ]
+  end
+
+  # Run "mix help deps" to learn about dependencies.
+  defp deps do
+
+    [
+      # {:dep_from_hexpm, "~> 0.3.0"},
+      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"},
+    ]
+  end
+end
+```
+The `mod: {Sequence.Application, []}` specifies which module needs to be invoked when the  application is started.Without this,the .app file will be generated but the application wont get started.
+
+The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list).The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and failovers are configured.
+
+
 
 
 
