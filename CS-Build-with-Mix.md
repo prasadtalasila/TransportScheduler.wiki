@@ -98,11 +98,17 @@ Generated sequence app
 Simply generates a `.app` file based on the mix configuration.
 
 ```
-mix compile.app
+$ mix compile.app
 Generated sequence app
 
 ```
-3. `mix clean
+3. `mix clean`
+
+Removes any generated `.app` files.
+
+4. Difference in mix app.start and mix run??
+
+
 * Life cycle of mix commands
 * Application (mix) configuration
 * Application dependencies
