@@ -18,7 +18,7 @@ Till now, we have created a normal elixir project. It is here that we add the ap
 Firstly,create a module which will implement the Application behavior.The convention is to name it as  `projectName.Application`. For instance, if the project is Sequence,then we name our application callback module as `Sequence.Application`.
 
 
-When implementing the Application behavior,we need to define a function `start/2` which then typically calls the main supervisor.
+When implementing the Application behavior,we need to define `start/2` which typically calls the main supervisor.
 
 ```elixir
 
