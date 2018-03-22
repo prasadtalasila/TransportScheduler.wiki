@@ -79,12 +79,30 @@ The `mod: {Sequence.Application, []}` specifies which module needs to be invoked
 The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list).The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and failovers are configured.
 
 
+* BASIC MIX COMMANDS
 
+Now that we have completed the code structure,following are few typical Mix commands which are used when running applications.
 
+1. `mix run`  
 
+Compiles and starts the application.(Also runs,if :mod value is specified in mix)
+```
+$ mix run
+Compiling 3 files (.ex)
+Generated sequence app
 
+```
 
-* Basic mix commands
+2. `mix compile.app`
+
+Simply generates a `.app` file based on the mix configuration.
+
+```
+mix compile.app
+Generated sequence app
+
+```
+3. `mix clean
 * Life cycle of mix commands
 * Application (mix) configuration
 * Application dependencies
