@@ -74,6 +74,8 @@ defmodule Sequence.MixProject do
   end
 end
 ```
+The `application` function lets us set up the environment for booting application such as the startup module,the extra modules which need to be started before etc
+
 The `mod: {Sequence.Application, []}` specifies which module needs to be invoked when the  application is started.Without this,the .app file will be generated but the application wont get started.
 
 The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list).The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and failovers are configured.
