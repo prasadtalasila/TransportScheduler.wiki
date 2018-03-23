@@ -74,7 +74,7 @@ defmodule Sequence.MixProject do
   end
 end
 ```
-The `application` function lets us set up the environment for booting the application such as the startup module,the extra modules which need to be started before, etc
+The `application` function lets us set up the environment for booting the application such as the startup module,runtime dependencies, etc
 
 The `mod: {Sequence.Application, []}` specifies which module needs to be invoked when the  application is started.Without this,the .app file will be generated but the application wont get started.
 
