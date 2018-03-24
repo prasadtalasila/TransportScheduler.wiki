@@ -267,7 +267,7 @@ defmodule Multiplier do
 end
 ```
 
-* Editing lib/multiplier/application.ex
+#### Editing lib/multiplier/application.ex
 
 ```elixir
 defmodule Multiplier.Application do
@@ -358,6 +358,11 @@ For the sake of completeness, the alternative ways of configuring Elixir apps ar
 1. If we want the standard INI style for specifying the configuration variables, then we can use conform ([github](https://github.com/bitwalker/conform) and [docs](https://hexdocs.pm/conform/getting-started.html)). See the [tutorial](https://medium.com/@jeffweiss/continuous-delivery-for-elixir-part-3-conform-is-the-new-norm-f6a2e8552bff).
 
 1. For the list of packages that handle application configuration, please see [awesome elixir](https://github.com/h4cc/awesome-elixir#configuration).
+
+#### Configuration of Dependencies
+
+
+#### Communication Between OTP Applications
 
 
 ---
