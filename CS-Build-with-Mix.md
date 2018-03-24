@@ -33,7 +33,6 @@ Edit the elixir module to add the basic logic and implementation for the applica
 ```elixir
 defmodule InputParser do
         
-        
         use GenServer
 
         def start_link(_) do
@@ -90,6 +89,18 @@ defmodule InputParser do
 
 end
 ```
+
+Be sure to place 'queries.txt' in the main project folder with the queries in the form of-
+
+```
+1 2
+4 3
+2 4
+```
+
+Our code will take this file and convert it into a map (qmap) during `init/0` maintain it as a state.
+
+` %{1 => 2, 4 => 3, 2 => 4} `
 
 
 * **ADDING APPLICATION STRUCTURE**
