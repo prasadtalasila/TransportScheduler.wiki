@@ -4,7 +4,7 @@ An application is specified with a `.app` file(which resides in the ebin directo
 
 Consider the example of an input parser which takes a text file containing two space separated numbers on each line,and inserts them into a map.
 
-* **GENERATING A NEW PROJECT** 
+### GENERATING A NEW PROJECT 
 
 `mix new input_parser --sup`
 
@@ -26,7 +26,7 @@ This leads to the creation of the following directory-
 * creating test/input_parser_test.exs
 ```
 
-* **CREATING ELIXIR MODULE** 
+### CREATING ELIXIR MODULE 
 
 Edit the elixir module to add the basic logic and implementation for the application. Here is the code for our `lib/input_parser.ex` file.
 
@@ -101,7 +101,7 @@ Our code will take this file and convert it into a map (qmap) during `init/0` an
 ` %{1 => 2, 4 => 3, 2 => 4} `
 
 
-* **ADDING APPLICATION STRUCTURE**
+### ADDING APPLICATION STRUCTURE
 
 We move on to adding the implementation for the Application behaviour,which will be contained in `lib/input_parser/application.ex`.(this was automatically added because of the `--sup` option)
 
@@ -129,6 +129,7 @@ defmodule InputParser.Application do
 
 end
 ```
+
 Now,let us move to the mix.exs fie.
 
 ```elixir
@@ -163,7 +164,7 @@ defmodule InputParser.Mixfile do
 end
 ```
 
-The `application` function lets us set up the environment for booting the application such as the startup module,runtime dependencies, etc.
+The `application` function lets us set up the environment for booting the application such as the startup module, run-time dependencies, etc.
 
 Note that the `--sup` option in our `mix new` command automatically added a `mod: {InputParser.Application, []}` in the application function.This specifies which module needs to be invoked when the  application is started.Without this,the `.app` file will be generated but the application wont get started.
 
@@ -172,7 +173,7 @@ The second list `[]` of arguments is sent to the `_args` parameter of the `start
 Our application is ready and we can test it either in interactive mode or by using `mix run`.
 
 
-* **BASIC MIX COMMANDS**
+### BASIC MIX TASKS
 
 Now that we have completed the code structure,following are few typical Mix commands which are used when running applications.
 
@@ -205,7 +206,7 @@ Removes any generated `.app` files.
 * Life cycle of mix commands
 * Application (mix) configuration
 
-* **APPLICATION DEPENDENCIES**
+### APPLICATION DEPENDENCIES
 
 Continuing with the example of the `input_parser` application created earlier, let us create a user application called `multiplier` which fetches the map from `input_parser`,multiplies the key with the value and stores it in a file results.txt.
 
@@ -337,7 +338,7 @@ We have two ways of specifying dependencies.One is through `applications: [.....
 The other preferred way is to have `deps/0` and `extra_applications: [.....]` containing all our dependencies.Elixir collects the list of applications from both of them and starts them for us beforehand.
 
 
-## Application Configuration
+### Application Configuration
 Elixir applications typically have files with two kinds of extensions: ex and exs. When `mix compile` is executed, files with ex extension are compiled to corresponding .beam files. The files with .exs extension are treated as script files. These script files are not compiled; they are interpreted at run-time (see [the explanation](https://elixir-lang.org/getting-started/modules-and-functions.html#scripted-mode)).
 
 Hence, config/config.exs files remain as text files. These files can be modified before each run of the Elixir application. Even [Phoenix blog](http://phoenixframework.org/blog/config) recommends this form of configuration.
@@ -360,8 +361,9 @@ For the sake of completeness, the alternative ways of configuring Elixir apps ar
 
 Questions to answer:
 1. How to send messages between processes of an elixir application and processes created by its dependencies? Is there any extra overhead in doing this kind of messaging vs messaging between processes of a single application?
-1. How to create an application and its dependencies under one mix project?
-
+1. ~~How to create an application and its dependencies under one mix project?~~
+1. How to define a new mix task?
+1. What is the relation between a mix task, mix.exs file and application structure file?
 
 #### References
 1. Mix configuration tutorials - [part 1](https://www.erlang-solutions.com/blog/elixir-module-attributes-alchemy-101-part-1.html), [part 2](https://www.erlang-solutions.com/blog/from-elixir-mix-configuration-to-release-configuration-alchemy-101-part-2.html), [part 3](https://www.erlang-solutions.com/blog/fault-tolerance-doesn-t-come-out-of-the-box-alchemy-101-part-3.html)    
