@@ -103,7 +103,7 @@ Our code will take this file and convert it into a map (qmap) during `init/0` ma
 
 * **ADDING APPLICATION STRUCTURE**
 
-We move on to adding the implementation for the Application behaviour,which will be contained in `lib/input_parser/application.ex`.
+We move on to adding the implementation for the Application behaviour,which will be contained in `lib/input_parser/application.ex`.(this was automatically added because of the `--sup` option)
 
 When we open the application.ex file,we will see a basic skeleton.The `start/2` function is the entry point and calls the main supervisor.We edit it as follows-
 
