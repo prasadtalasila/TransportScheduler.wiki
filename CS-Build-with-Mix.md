@@ -264,6 +264,37 @@ defmodule Multiplier do
 end
 ```
 
+* Editing lib/multiplier/application.ex
+
+```elixir
+defmodule Multiplier.Application do
+
+	use Application
+
+	def start(_type, _args) do
+
+	children = [
+	  { Multiplier,[]}
+	]
+
+	IO.puts("Starting application in Multiplier.Application")
+
+
+	opts = [strategy: :one_for_one, name: Multiplier.Supervisor]
+	Supervisor.start_link(children, opts)   
+
+	end
+end
+```
+
+* Editing mix.exs
+
+Note that in `lib/multiplier.ex` we have assumed that the `input_parser` app is already running. How do we make sure that this application is started before our `multiplier` starts?
+This can be done by modification in the `mix.exs` file of our multiplier app.r application 
+
+Dependencies of our application are mentioned in the deps function 
+ 
+
 
 
 
