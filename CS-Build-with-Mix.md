@@ -207,7 +207,6 @@ Removes any generated `.app` files.
 
 * **APPLICATION DEPENDENCIES**
 
-Let us now understand how one application can make use of another application ( which can help us in building a multilevel hierarchy).
 Continuing with the example of the `input_parser` application created earlier, let us create a user application called `multiplier` which fetches the map from `input_parser`,multiplies the key with the value and stores it in a file results.txt.
 
 Following the earlier steps,we do the following-
