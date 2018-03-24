@@ -330,7 +330,7 @@ end
 
 ```
 
-By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `input_parser/_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
+By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
 
 We have two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
 
