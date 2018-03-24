@@ -290,9 +290,9 @@ end
 * Editing mix.exs
 
 Note that in `lib/multiplier.ex` we have assumed that the `input_parser` app is already running. How do we make sure that this application is started before our `multiplier` starts?
-This can be done by modification in the `mix.exs` file of our multiplier application 
+This can be done by modification in the `mix.exs` file of our multiplier application. 
 
-Dependencies of our application are mentioned in the `deps/0` function in the mix file. Elixir goes through our list of dependencies and starts them beforehand. 
+The applications on which our application depends on during runtime(i.e. dependencies) are mentioned in the `deps/0` function in the mix file. Elixir goes through our list of dependencies and starts them beforehand. 
 
 ```elixir
 defmodule Multiplier.Mixfile do
