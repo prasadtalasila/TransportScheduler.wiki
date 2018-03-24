@@ -26,6 +26,9 @@ This leads to the creation of the following directory-
 * creating test/input_parser_test.exs
 ```
 
+### CREATE TESTS
+NOTE: We need directory structure for unit and integration tests. 
+
 ### CREATING ELIXIR MODULE 
 
 Edit the elixir module to add the basic logic and implementation for the application. Here is the code for our `lib/input_parser.ex` file.
@@ -130,7 +133,7 @@ defmodule InputParser.Application do
 end
 ```
 
-Now,let us move to the mix.exs fie.
+Now, let us move to the `mix.exs` fie.
 
 ```elixir
 defmodule InputParser.Mixfile do
