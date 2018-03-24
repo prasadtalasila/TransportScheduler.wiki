@@ -105,12 +105,11 @@ Our code will take this file and convert it into a map (qmap) during `init/0` ma
 
 We move on to adding the implementation for the Application behaviour,which will be contained in `lib/input_parser/application.ex`.
 
-When we open the application.ex file,we will see a basic skeleton.The `start/2` function calls the main supervisor.We edit it as follows-
+When we open the application.ex file,we will see a basic skeleton.The `start/2` function is the entry point and calls the main supervisor.We edit it as follows-
 
 ```elixir
 defmodule InputParser.Application do
-  
-
+ 
   use Application
 
   def start(_type, _args) do
@@ -130,39 +129,18 @@ defmodule InputParser.Application do
 
 end
 ```
+Now,let us move to the mix.exs fie.
 
 ```elixir
-
-defmodule Sequence.Application do
-
-  use Application
-
-  def start(_type, _args) do #Invoked on starting the application
-    children = [
-      { Sequence.Server, 123},
-    ]
- 
-    IO.puts("Starting application in Sequence.application")
-
-
-    opts = [strategy: :one_for_one, name: Sequence.Supervisor]
-   	Supervisor.start_link(children, opts)
-  end
-end
-
-```
-Now,our `mix.exs` file needs to be modified accordingly to accommodate the added Application behaviour.
-
-```elixir
-defmodule Sequence.MixProject do
+defmodule InputParser.Mixfile do
   use Mix.Project
 
   def project do
     [
-      app: :sequence,
+      app: :input_parser,
       version: "0.1.0",
-      elixir: "~> 1.5.2",
-      start_permanent: Mix.env() == :prod,
+      elixir: "~> 1.5",
+      start_permanent: Mix.env == :prod,
       deps: deps()
     ]
   end
@@ -171,13 +149,12 @@ defmodule Sequence.MixProject do
   def application do
     [
       extra_applications: [:logger],
-      mod: {Sequence.Application, []}
+      mod: {InputParser.Application, []}
     ]
   end
 
   # Run "mix help deps" to learn about dependencies.
   defp deps do
-
     [
       # {:dep_from_hexpm, "~> 0.3.0"},
       # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"},
@@ -185,11 +162,12 @@ defmodule Sequence.MixProject do
   end
 end
 ```
-The `application` function lets us set up the environment for booting the application such as the startup module,runtime dependencies, etc
 
-The `mod: {Sequence.Application, []}` specifies which module needs to be invoked when the  application is started.Without this,the .app file will be generated but the application wont get started.
+The `application` function lets us set up the environment for booting the application such as the startup module,runtime dependencies, etc.
 
-The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list).The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and failovers are configured.
+Note that the `--sup` option in our `mix new` command automatically added a `mod: {InputParser.Application, []}` in the application function.This specifies which module needs to be invoked when the  application is started.Without this,the `.app` file will be generated but the application wont get started.
+
+The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list). The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and fail-overs are configured.
 
 
 * **BASIC MIX COMMANDS**
