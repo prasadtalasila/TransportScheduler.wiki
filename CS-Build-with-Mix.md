@@ -331,9 +331,9 @@ end
 
 ```
 
-By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file. This will be referred to for first starting off input_parser,then multiplier.
+By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
 
-We ave two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
+We have two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
 
 The other preferred way is to have `deps/0` and `extra_applications: [.....]` containing all our dependencies.Elixir collects the list of applications from both of them and starts them for us beforehand.
 
