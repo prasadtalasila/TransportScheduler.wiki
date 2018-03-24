@@ -96,7 +96,7 @@ Be sure to place 'queries.txt' in the main project folder with the queries in th
 2 4
 ```
 
-Our code will take this file and convert it into a map (qmap) during `init/0` maintain it as a state.
+Our code will take this file and convert it into a map (qmap) during `init/0` and maintain it as a state.
 
 ` %{1 => 2, 4 => 3, 2 => 4} `
 
