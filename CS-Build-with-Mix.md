@@ -167,7 +167,9 @@ The `application` function lets us set up the environment for booting the applic
 
 Note that the `--sup` option in our `mix new` command automatically added a `mod: {InputParser.Application, []}` in the application function.This specifies which module needs to be invoked when the  application is started.Without this,the `.app` file will be generated but the application wont get started.
 
-The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list). The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and fail-overs are configured.
+The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list). The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and fail-overs are configured. 
+
+Our application is ready and we can test it either in interactive mode or by using `mix run`.
 
 
 * **BASIC MIX COMMANDS**
@@ -202,8 +204,73 @@ Removes any generated `.app` files.
 
 * Life cycle of mix commands
 * Application (mix) configuration
-* Application dependencies
-    * Multilevel dependencies
+
+* **APPLICATION DEPENDENCIES**
+
+Let us now understand how one application can make use of another application ( which can help us in building a multilevel hierarchy).
+Continuing with the example of the `input_parser` application created earlier, let us create a user application called `multiplier` which fetches the map after parsing by `input_parser`,multiplies the key with the value and stores it in a file results.txt.
+
+Following the earlier steps,we do the following-
+
+* `mix new multiplier --sup`
+
+* Editing lib/multiplier.ex
+
+```elixir
+defmodule Multiplier do
+  
+        use GenServer
+    
+        def start_link(_) do
+                GenServer.start_link(__MODULE__,:ok)
+        end
+
+        def write_products(pid) do
+                GenServer.call(pid,:write_products)
+        end
+
+        def init(:ok) do
+                IO.puts "Multiplier initialised"
+                list=[]              #A dummy list being maintained as a state.
+                {:ok,list}
+        end
+
+        def handle_call(:write_products,_from,list) do
+
+                [tuple]=Supervisor.which_children(IP.Supervisor)
+                pid=elem(tuple,1)    #Fetching PID of already running input_parser app
+                calculate(pid)
+                {:reply,list,list}
+        end    
+    
+        def calculate(pid) do
+                    
+                IO.puts "Multiplying...."
+                qmap=InputParser.get_query_map(pid)
+
+                Enum.each(qmap,fn{k,v} -> 
+
+                        res=k*v           
+                        {:ok, file} = File.open "results.txt", [:append]
+                        IO.binwrite file, "#{k} * #{v} = #{res} \n"
+
+                end
+                )
+
+                IO.puts "Done calculating,please open results.txt"
+
+        end
+
+end
+```
+
+
+
+
+
+
+
+    * Multilevel dependencies 
     * Dedicated configuration for each dependency
 
 ## Application Configuration
