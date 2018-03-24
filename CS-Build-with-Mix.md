@@ -290,19 +290,53 @@ end
 * Editing mix.exs
 
 Note that in `lib/multiplier.ex` we have assumed that the `input_parser` app is already running. How do we make sure that this application is started before our `multiplier` starts?
-This can be done by modification in the `mix.exs` file of our multiplier app.r application 
+This can be done by modification in the `mix.exs` file of our multiplier application 
 
-Dependencies of our application are mentioned in the deps function 
- 
+Dependencies of our application are mentioned in the `deps/0` function in the mix file. Elixir goes through our list of dependencies and starts them beforehand. 
+
+```elixir
+defmodule Multiplier.Mixfile do
+  use Mix.Project
+
+  def project do
+    [
+      app: :multiplier,
+      version: "0.1.0",
+      elixir: "~> 1.5",
+      start_permanent: Mix.env == :prod,
+      deps: deps()
+    ]
+  end
+
+  # Run "mix help compile.app" to learn about applications.
+  def application do
+    [
+      extra_applications: [:logger],
+      mod: {Multiplier.Application,[]} 
+    ]
+  end
+
+  # Run "mix help deps" to learn about dependencies.
 
 
+  defp deps do
+    [
 
+      {:input_parser,  path: "/home/bgargi/Documents/input_parser"}
+      # {:dep_from_hexpm, "~> 0.3.0"},
+      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"},
+    ]
+  end
+end
 
+```
 
+By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file. This will be referred to for first starting off input_parser,then multiplier.
 
+We ave two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
 
-    * Multilevel dependencies 
-    * Dedicated configuration for each dependency
+The other preferred way is to have `deps/0` and `extra_applications: [.....]` containing all our dependencies.Elixir collects the list of applications from both of them and starts them for us beforehand.
+
 
 ## Application Configuration
 Elixir applications typically have files with two kinds of extensions: ex and exs. When `mix compile` is executed, files with ex extension are compiled to corresponding .beam files. The files with .exs extension are treated as script files. These script files are not compiled; they are interpreted at run-time (see [the explanation](https://elixir-lang.org/getting-started/modules-and-functions.html#scripted-mode)).
