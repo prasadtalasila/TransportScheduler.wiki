@@ -68,8 +68,6 @@ defmodule InputParser do
                 [num,pow]=file|>IO.binread(:line)|>String.trim()|>String.split(" ",parts: 2)
                 num=String.to_integer(num)
                 pow=String.to_integer(pow)
-                
-                #IO.puts("Num1 is #{num},power is #{pow}")
                 query_map=Map.put(query_map,num,pow)
  
                 obtain_query(file,n-1,query_map)
@@ -105,12 +103,33 @@ Our code will take this file and convert it into a map (qmap) during `init/0` ma
 
 * **ADDING APPLICATION STRUCTURE**
 
-Till now, we have created a normal elixir project. It is here that we add the application element to our project.
+We move on to adding the implementation for the Application behaviour,which will be contained in `lib/input_parser/application.ex`.
 
-Firstly,create a module which will implement the Application behavior.The convention is to name it as  `projectName.Application`. For instance, if the project is Sequence,then we name our application callback module as `Sequence.Application`.
+When we open the application.ex file,we will see a basic skeleton.The `start/2` function calls the main supervisor.We edit it as follows-
+
+```elixir
+defmodule InputParser.Application do
+  
+
+  use Application
+
+  def start(_type, _args) do
+	
+	children = [
+      { InputParser,[]}
+    ]
+ 
+	IO.puts("Starting application in InputParser.Application")
+ 
+   
+	opts = [strategy: :one_for_one, name: InputParser.Supervisor]
+	Supervisor.start_link(children, opts)   
+	
+	end
 
 
-When implementing the Application behavior,we need to define `start/2` which typically calls the main supervisor.
+end
+```
 
 ```elixir
 
