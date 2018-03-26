@@ -167,7 +167,6 @@ defmodule InputParser.Mixfile do
 end
 ```
 
-The `application` function lets us set up the environment for booting the application such as the startup module, run-time dependencies, etc.
 
 Note that the `--sup` option in our `mix new` command automatically added a `mod: {InputParser.Application, []}` in the application function.This specifies which module needs to be invoked when the  application is started.Without this,the `.app` file will be generated but the application wont get started.
 
@@ -336,7 +335,13 @@ end
 
 By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
 
-We have two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
+## MIX.EXS IN DEPENDENCY MANAGEMENT
+
+We have seen that the `mix.exs` file lets us include our dependencies in the application.
+
+* The `application` function lets us set up the environment for booting the application such as the startup module, run-time dependencies, etc.
+
+* There are two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
 
 The other preferred way is to have `deps/0` and `extra_applications: [.....]` containing all our dependencies.Elixir collects the list of applications from both of them and starts them for us beforehand.
 
