@@ -248,6 +248,44 @@ Qmap is %{6 => 9, 7 => 9, 12 => 3},command line args are 12
 
 Note that we have manually started the supervisor and have called the `:get_query_map/1` function.Thus,tasks let us customize the actions based on our own needs. We will also see how we can have different mix tasks that use different application configurations.
 
+Note the following directory structure for customized user defined mix tasks-
+```
+.
+├── _build
+│   └── dev
+│       └── lib
+│           └── input_parser
+│               ├── consolidated
+│               │   ├── Elixir.Collectable.beam
+│               │   ├── Elixir.Enumerable.beam
+│               │   ├── Elixir.IEx.Info.beam
+│               │   ├── Elixir.Inspect.beam
+│               │   ├── Elixir.List.Chars.beam
+│               │   └── Elixir.String.Chars.beam
+│               └── ebin
+│                   ├── Elixir.InputParser.Application.beam
+│                   ├── Elixir.InputParser.beam
+│                   ├── Elixir.Mix.Tasks.Debug.beam
+│                   └── input_parser.app
+├── config
+│   └── config.exs
+├── lib
+│   ├── input_parser
+│   │   └── application.ex
+│   ├── input_parser.ex
+│   └── mix
+│       └── debug.ex
+├── mix.exs
+├── queries.txt
+├── README.md
+└── test
+    ├── input_parser_test.exs
+    └── test_helper.exs
+
+11 directories, 19 files
+```
+
+
 Some of the other commonly used mix tasks are listed below. It is recommended to see their implementation at-
 [Elixir Github Page](https://github.com/elixir-lang/elixir/tree/master/lib/mix/lib/mix/tasks)
 
@@ -276,7 +314,7 @@ Removes any generated `.app` files.
 
 
 * Life cycle of mix commands
-* Application (mix) configuration
+
 
 ### APPLICATION DEPENDENCIES
 
@@ -406,8 +444,6 @@ end
 By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
 
 
-
-
 ### MIX.EXS IN DEPENDENCY MANAGEMENT
 
 We have seen that the `mix.exs` file lets us include our dependencies in the application.
@@ -460,6 +496,10 @@ The other preferred way is to have `deps/0` and `extra_applications: [.....]` co
 ```
 
 ### Application Configuration
+
+we know about the application structure and how to run an application using either default options (like predefined mix tasks) or by specifically defining our own mix tasks. 
+
+
 Elixir applications typically have files with two kinds of extensions: ex and exs. When `mix compile` is executed, files with ex extension are compiled to corresponding .beam files. The files with .exs extension are treated as script files. These script files are not compiled; they are interpreted at run-time (see [the explanation](https://elixir-lang.org/getting-started/modules-and-functions.html#scripted-mode)).
 
 Hence, config/config.exs files remain as text files. These files can be modified before each run of the Elixir application. Even [Phoenix blog](http://phoenixframework.org/blog/config) recommends this form of configuration.
@@ -488,7 +528,7 @@ For the sake of completeness, the alternative ways of configuring Elixir apps ar
 Questions to answer:
 1. How to send messages between processes of an elixir application and processes created by its dependencies? Is there any extra overhead in doing this kind of messaging vs messaging between processes of a single application?
 1. ~~How to create an application and its dependencies under one mix project?~~
-1. How to define a new mix task?
+1. ~~How to define a new mix task?~~
 1. What is the relation between a mix task, mix.exs file and application structure file?
 
 #### References
