@@ -203,7 +203,53 @@ Other options in the map include-
 
 ### BASIC MIX TASKS
 
-Now that we have completed the code structure,following are few typical Mix commands which are used when running applications.
+Mix tasks are implementation of the [Mix.Task](https://hexdocs.pm/mix/Mix.Task.html) behavior which let us carry out various functionalities such as compile,test,run etc.
+It is common to add more function i.e. manipulate mix tasks for our own convinience given the context in which we are running our application.
+
+Let us see how to create a task,by defining a `mix debug` task for our input parser.The implementation requires us to define a `run/1` function which receives arguments as `args` from the command line,and acts as a "main" for our application. Note that, earlier we used to specify `mix run` which went to the application callback module as defined by `mod:` and started the supervisors accordingly.Now we do it manually as shown.
+
+**CREATING lib/mix/task1.ex**
+
+```elixir
+defmodule Mix.Tasks.Debug do
+  use Mix.Task
+
+  def run(args) do
+    children = [
+      { InputParser,[]}
+    ]
+ 
+    IO.puts("Starting application in debug")
+ 
+   
+    opts = [strategy: :one_for_one, name: InputParser.Supervisor]
+    Supervisor.start_link(children, opts)
+
+    [tuple]=Supervisor.which_children(InputParser.Supervisor)
+      pid=elem(tuple,1)
+
+    qmap=InputParser.get_query_map(pid)
+
+    IO.puts("Qmap is #{inspect qmap},command line args are #{args}")
+
+  
+  end
+end
+```
+Running `mix debug 12` will give us-
+
+```
+$ mix debug 12
+Compiling 1 file (.ex)
+Starting application in debug
+Input Parser Initialised and Queries are Obtained
+Qmap is %{6 => 9, 7 => 9, 12 => 3},command line args are 12
+```
+
+Note that we have manually started the supervisor and have called the `:get_query_map/1` function.Thus,tasks let us customize the actions based on our own needs. We will also see how we can have different mix tasks that use different application configurations.
+
+Some of the other commonly used mix tasks are listed below. It is recommended to see their implementation at-
+[Elixir Github Page](https://github.com/elixir-lang/elixir/tree/master/lib/mix/lib/mix/tasks)
 
 1. `mix run`  
 
@@ -227,8 +273,6 @@ Generated sequence app
 3. `mix clean`
 
 Removes any generated `.app` files.
-
-4. Difference in mix app.start and mix run??
 
 
 * Life cycle of mix commands
