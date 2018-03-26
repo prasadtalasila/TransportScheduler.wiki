@@ -204,7 +204,7 @@ Other options in the map include-
 ### BASIC MIX TASKS
 
 Mix tasks are implementation of the [Mix.Task](https://hexdocs.pm/mix/Mix.Task.html) behavior which let us carry out various functionalities such as compile,test,run etc.
-It is common to add more function i.e. manipulate mix tasks for our own convinience given the context in which we are running our application.
+It is common to add more functionality i.e. manipulate mix tasks for our own convenience given the context in which we are running our application.
 
 Let us see how to create a task,by defining a `mix debug` task for our input parser.The implementation requires us to define a `run/1` function which receives arguments as `args` from the command line,and acts as a "main" for our application. Note that, earlier we used to specify `mix run` which went to the application callback module as defined by `mod:` and started the supervisors accordingly.Now we do it manually as shown.
 
