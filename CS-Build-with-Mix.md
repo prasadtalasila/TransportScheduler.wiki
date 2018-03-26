@@ -174,6 +174,32 @@ The second list `[]` of arguments is sent to the `_args` parameter of the `start
 
 Our application is ready and we can test it either in interactive mode or by using `mix run`.
 
+### STRUCTURE OF APPLICATION IMPLEMENTATION 
+
+In the above examples, the `application.ex` file contains the application callback module,which is the starting point of the supervision tree.
+
+* The `start/2` function body includes defining 
+1. A list of children to be supervised- `children = [ {InputParser,[]},{....]` where [] are the arguments to be passed to the start link function in the children modules.(in this case,empty)
+2. A list of options,containing strategies and name for the supervisor as - `opts = [strategy: :one_for_one, name: InputParser.Supervisor]`.Alternatively,we may have the children specification as a map-
+```elixir
+children = [
+  %{
+    id: input_parser,
+    start: {InputParser, :start_link, []}
+    
+
+  }
+]
+```
+
+where `id` is used to uniquely identify a child internally by the supervisor,and `start` has a tuple of the form `ModuleName,function(as an atom),arguments`.
+Other options in the map include-
+
+-- `:restart` - when a child process should be restarted,defaults to `:permanent`
+
+-- `:type` - If the child process is a `:worker` or a `:supervisor`.
+
+
 
 ### BASIC MIX TASKS
 
@@ -335,23 +361,7 @@ end
 
 By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
 
-### STRUCTURE OF APPLICATION IMPLEMENTATION 
 
-In the above examples, the `application.ex` file contains the application callback module,which is the starting point of the supervision tree.
-
-* The `start/2` function body includes defining 
-1. A list of children to be supervised- `children = [ {InputParser,[]},{....]` where [] are the arguments to be passed to the start link function in the children modules.(in this case,empty)
-2. A list of options,containing strategies and name for the supervisor as - `opts = [strategy: :one_for_one, name: InputParser.Supervisor]`.Alternatively,we may have the children specification as a map-
-```elixir
-children = [
-  %{
-    id: input_parser,
-    start: {InputParser, :start_link, []}
-  }
-]
-```
-
-where `id` is used to uniquely identify a child internally by the supervisor,and `start` has a tuple of the form `ModuleName,function(as an atom),arguments`.
 
 
 ### MIX.EXS IN DEPENDENCY MANAGEMENT
