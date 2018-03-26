@@ -398,7 +398,6 @@ The other preferred way is to have `deps/0` and `extra_applications: [.....]` co
 │                   ├── Elixir.Multiplier.Application.beam
 │                   ├── Elixir.Multiplier.beam
 │                   └── multiplier.app
-├── commands_mult
 ├── config
 │   └── config.exs
 ├── erl_crash.dump
