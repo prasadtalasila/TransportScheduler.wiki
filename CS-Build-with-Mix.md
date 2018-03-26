@@ -404,7 +404,6 @@ The other preferred way is to have `deps/0` and `extra_applications: [.....]` co
 ├── lib
 │   ├── applicationm.ex
 │   └── multiplier.ex
-├── Links
 ├── mix.exs
 ├── queries.txt
 ├── README.md
