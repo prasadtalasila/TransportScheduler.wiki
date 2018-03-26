@@ -375,6 +375,48 @@ We have seen that the `mix.exs` file lets us include our dependencies in the app
 The other preferred way is to have `deps/0` and `extra_applications: [.....]` containing all our dependencies.Elixir collects the list of applications from both of them and starts them for us beforehand.
 
 
+**IT IS WORTH NOTING THE DIRECTORY STRUCTURE FOR SUCH A SETUP**
+```
+.
+├── _build
+│   └── dev
+│       └── lib
+│           ├── input_parser
+│           │   └── ebin
+│           │       ├── Elixir.InputParser.beam
+│           │       ├── Elixir.IP.Application.beam
+│           │       └── input_parser.app
+│           └── multiplier
+│               ├── consolidated
+│               │   ├── Elixir.Collectable.beam
+│               │   ├── Elixir.Enumerable.beam
+│               │   ├── Elixir.IEx.Info.beam
+│               │   ├── Elixir.Inspect.beam
+│               │   ├── Elixir.List.Chars.beam
+│               │   └── Elixir.String.Chars.beam
+│               └── ebin
+│                   ├── Elixir.Multiplier.Application.beam
+│                   ├── Elixir.Multiplier.beam
+│                   └── multiplier.app
+├── commands_mult
+├── config
+│   └── config.exs
+├── erl_crash.dump
+├── lib
+│   ├── applicationm.ex
+│   └── multiplier.ex
+├── Links
+├── mix.exs
+├── queries.txt
+├── README.md
+├── results.txt
+└── test
+    ├── multiplier_test.exs
+    └── test_helper.exs
+
+11 directories, 24 files
+```
+
 ### Application Configuration
 Elixir applications typically have files with two kinds of extensions: ex and exs. When `mix compile` is executed, files with ex extension are compiled to corresponding .beam files. The files with .exs extension are treated as script files. These script files are not compiled; they are interpreted at run-time (see [the explanation](https://elixir-lang.org/getting-started/modules-and-functions.html#scripted-mode)).
 
