@@ -304,4 +304,7 @@ end
 # Defines a test with the string "Check compute_congestion_delay1". Uses the ExUnit.Case and ExUnit.Assertions modules.
 ```
 ### References:
-[ExUnit Cheatsheet](http://blog.lucidsimple.com/2016/01/31/exunit-cheat-sheet.html#tags)
+[ExUnit Cheatsheet](http://blog.lucidsimple.com/2016/01/31/exunit-cheat-sheet.html#tags)    
+https://littlelines.com/blog/2017/11/06/exunit-quick-reference    
+https://elixirforum.com/t/testing-a-mix-app-with-exunit-changing-config-values-set-at-compile-time/3594/5    
+http://blog.lucidsimple.com/2016/01/31/exunit-cheat-sheet.html    
