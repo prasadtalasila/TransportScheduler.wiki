@@ -1,6 +1,19 @@
 Testing is an important part of developing software. Unit testing is a level of software testing where individual units/ components of a software are tested. [ExUnit](https://hexdocs.pm/ex_unit/ExUnit.html) is the unit testing framework for Elixir.
 
 Tests are implemented as Elixir scripts so we use the `.exs` file extension. Before we can run our tests we need to start ExUnit with `ExUnit.start()`, which is commonly done in `test/test_helper.exs`.
+
+A typical `test_helper.exs` looks like - 
+```elixir
+ExUnit.start() # To start ExUnit
+
+Mox.defmock(MockCollector, for: Station.Collector)
+Mox.defmock(MockRegister, for: Station.Registry)
+Mox.defmock(MockStation, for: Station.StationBehaviour)
+
+# In case we want to exclude some particular tests
+# Here, all tests with tag `:slow` are skipped.
+ExUnit.configure exclude: [:slow]
+```
 ```elixir
 defmodule ExampleTest do
   use ExUnit.Case
