@@ -766,16 +766,22 @@ The other preferred way is to have `deps/0` and `extra_applications: [.....]` co
 
 11 directories, 24 files
 ```
+---
+SUMMARIZING-
+
+[[images/application_flow.png]]
 
 ---
 
 Questions to answer:
-1. How to send messages between processes of an elixir application and processes created by its dependencies? Is there any extra overhead in doing this kind of messaging vs messaging between processes of a single application?
-1. ~~How to create an application and its dependencies under one mix project?~~
-1. ~~How to define a new mix task?~~
-1. What is the relation between a mix task, mix.exs file and application structure file?
+1. ~~How to send messages between processes of an elixir application and processes created by its dependencies?~~ 
+
+Is there any extra overhead in doing this kind of messaging vs messaging between processes of a single application?
+2. ~~How to create an application and its dependencies under one mix project?~~
+3. ~~How to define a new mix task?~~
+4. ~~What is the relation between a mix task, mix.exs file and application structure file?~~
 
 #### References
 1. Mix configuration tutorials - [part 1](https://www.erlang-solutions.com/blog/elixir-module-attributes-alchemy-101-part-1.html), [part 2](https://www.erlang-solutions.com/blog/from-elixir-mix-configuration-to-release-configuration-alchemy-101-part-2.html), [part 3](https://www.erlang-solutions.com/blog/fault-tolerance-doesn-t-come-out-of-the-box-alchemy-101-part-3.html)    
-1. https://www.amberbit.com/blog/2016/5/10/creating-elixir-libraries-as-otp-applications/    
-1. https://www.amberbit.com/blog/2017/9/22/elixir-applications-vs-extra_applications-guide/    
+2. https://www.amberbit.com/blog/2016/5/10/creating-elixir-libraries-as-otp-applications/    
+3. https://www.amberbit.com/blog/2017/9/22/elixir-applications-vs-extra_applications-guide/    
