@@ -160,7 +160,7 @@ Other options in the map include-
 
 -- `:type` - If the child process is a `:worker` or a `:supervisor`.
 
-Now, let us move to the `mix.exs` fie.
+### EDITING MIX.EXS
 
 ```elixir
 defmodule InputParser.Mixfile do
