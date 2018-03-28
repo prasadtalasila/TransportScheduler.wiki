@@ -126,12 +126,24 @@ end
 Case statement can be considered as a replacement for switch statement. Case takes a variable and applies pattern matching to it with different cases. If any case matches, Elixir executes code associated with that case and exits case statement.
 ```elixir
 #case
-case 2 do
-   1 -> IO.puts("Hi, I'm one")
-   2 -> IO.puts("Hi, I'm two")
-   3 -> IO.puts("Hi, I'm three")
-   _ -> IO.puts("Oops, you dont match!")
+case {1, 2, 3} do
+  {4, 5, 6} ->
+    "This clause won't match"
+  {1, x, 3} ->
+    "This clause will match and bind x to 2 in this clause"
+  _ ->
+    "This clause would match any value"
 end
-#Hi, I'm three
+# This clause will match and bind x to 2 in this clause
+```
+Clauses also allow extra conditions to be specified via guards:
+```elixir
+case {1, 2, 3} do
+  {1, x, 3} when x > 0 ->
+    "Will match"
+  _ ->
+    "Would match, if guard condition were not satisfied"
+end
+# Will match
 ```
 **NOTE**: We use ```if``` with one condition and a possible ```else```, that's it. We use the ```cond``` statement when we have more than one condition and an ```if``` statement isn't enough, by the end, the ```case``` statement is used when you want to pattern match some data. 
