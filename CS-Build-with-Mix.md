@@ -383,7 +383,7 @@ This means that by `import_config "#{Mix.env}.exs` ,depending upon the current v
 As a continuing example,let us run our `input_parser` application in debug mode. This means-
 
 1. Define a custom mix task which extracts debug information and logs it.
-2. Have a configuration for our extra application `logger` which has `log level : debug`. ([Logger])(https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger)
+2. Have a configuration for our extra application `logger` which has `log level : debug`. ([Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger))
 
 
 Create a file `config/debug.exs` which will be imported when the MIX_ENV variable is set to `debug`.
@@ -452,6 +452,8 @@ Also Ensure that the `mix.exs` file contains `{:logger_file_backend, "~> 0.0.10"
 
 We create a shell script file `script/debug.sh` containing -
 
+**Editing script/debug.sh**
+
 ```bash
 
 mix deps.get                  #loading the dependencies  
@@ -481,6 +483,84 @@ Let us check the `log/debug.log` file. As expected,the contents are-
 ```
 
 The mix debug now ran with an environment variable `debug` . Due to the import statement in `config.exs` the `debug.exs` file was referred to, which configured the logger accordingly.
+
+Let us observe the complete directory structure now-
+
+```
+.
+├── _build
+│   ├── debug
+│   │   └── lib
+│   │       ├── input_parser
+│   │       │   ├── consolidated
+│   │       │   │   ├── Elixir.Collectable.beam
+│   │       │   │   ├── Elixir.Enumerable.beam
+│   │       │   │   ├── Elixir.IEx.Info.beam
+│   │       │   │   ├── Elixir.Inspect.beam
+│   │       │   │   ├── Elixir.List.Chars.beam
+│   │       │   │   └── Elixir.String.Chars.beam
+│   │       │   └── ebin
+│   │       │       ├── Elixir.InputParser.Application.beam
+│   │       │       ├── Elixir.InputParser.beam
+│   │       │       ├── Elixir.Mix.Tasks.Debug.beam
+│   │       │       └── input_parser.app
+│   │       └── logger_file_backend
+│   │           └── ebin
+│   │               ├── Elixir.LoggerFileBackend.beam
+│   │               └── logger_file_backend.app
+│   └── dev
+│       └── lib
+│           ├── input_parser
+│           │   ├── consolidated
+│           │   │   ├── Elixir.Collectable.beam
+│           │   │   ├── Elixir.Enumerable.beam
+│           │   │   ├── Elixir.IEx.Info.beam
+│           │   │   ├── Elixir.Inspect.beam
+│           │   │   ├── Elixir.List.Chars.beam
+│           │   │   └── Elixir.String.Chars.beam
+│           │   └── ebin
+│           │       ├── Elixir.InputParser.Application.beam
+│           │       ├── Elixir.InputParser.beam
+│           │       ├── Elixir.Mix.Tasks.Debug.beam
+│           │       └── input_parser.app
+│           └── logger_file_backend
+│               └── ebin
+│                   ├── Elixir.LoggerFileBackend.beam
+│                   └── logger_file_backend.app
+├── config
+│   ├── config.exs
+│   ├── debug.exs
+│   └── dev.exs
+├── deps
+│   └── logger_file_backend
+│       ├── hex_metadata.config
+│       ├── lib
+│       │   └── logger_file_backend.ex
+│       ├── LICENSE
+│       ├── mix.exs
+│       └── README.md
+├── lib
+│   ├── input_parser
+│   │   └── application.ex
+│   ├── input_parser.ex
+│   └── mix
+│       └── tasks
+│           └── debug.ex
+├── log
+│   └── debug.log
+├── mix.exs
+├── mix.lock
+├── queries.txt
+├── README.md
+├── script
+│   └── debug.sh
+└── test
+    ├── input_parser_test.exs
+    └── test_helper.exs
+
+26 directories, 43 files
+```
+
 
  
 Elixir applications typically have files with two kinds of extensions: ex and exs. When `mix compile` is executed, files with ex extension are compiled to corresponding .beam files. The files with .exs extension are treated as script files. These script files are not compiled; they are interpreted at run-time (see [the explanation](https://elixir-lang.org/getting-started/modules-and-functions.html#scripted-mode)).
