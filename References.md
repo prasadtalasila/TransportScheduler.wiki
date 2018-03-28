@@ -23,7 +23,7 @@ custom elixir registry using via module - [tutorial-1](https://m.alphasights.com
 Erlang global process registry - Erlang global ([docs](http://erlang.org/doc/man/global.html), [stackoverflow](https://stackoverflow.com/questions/5319553/what-distributed-process-registries-are-available-for-erlang), [global vs gproc](http://erlang.org/pipermail/erlang-questions/2015-February/083175.html) ), [Elixir wrapper](https://github.com/mgwidmann/global), [global vs Registry](https://www.reddit.com/r/elixir/comments/6u2xdv/processregistry_vs_elixirregistry/)    
 [Mnemonix](https://christhekeele.github.io/mnemonix/) - global key/value pair backed by DB    
 [cachex](https://github.com/whitfin/cachex) - A powerful caching library for Elixir with support for transactions, fallbacks and expirations    
-[pg2](http://erlang.org/doc/man/pg2.html) - distributed process groups in Erlang, [elixir port](https://github.com/antipax/repg2); prefer PG2 over global, see [tutorial](https://medium.com/@StevenLeiva1/elixir-process-registries-a27f813d94e3)    
+[pg2](http://erlang.org/doc/man/pg2.html) - distributed process groups in Erlang, [elixir port](https://github.com/antipax/repg2); prefer PG2 over global, see [tutorial](https://medium.com/@StevenLeiva1/elixir-process-registries-a27f813d94e3), [slides](https://speakerdeck.com/antipax/pg2-and-you-getting-distributed-with-elixir), [video](https://www.youtube.com/watch?v=_O-bLuVhcCA)    
 
 
 
