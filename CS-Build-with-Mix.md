@@ -172,7 +172,7 @@ Other options in the map include-
 -- `:type` - If the child process is a `:worker` or a `:supervisor`.
 
 
-### MAKING CHANGES MIX.EXS
+### MAKING CHANGES IN MIX.EXS
 
 We modify `mix.exs` as follows-
 
