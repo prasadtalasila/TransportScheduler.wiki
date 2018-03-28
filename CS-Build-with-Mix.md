@@ -426,15 +426,8 @@ defmodule Mix.Tasks.Debug do
   def run(args) do
 
     Mix.Task.run "app.start"
-    children = [
-      { InputParser,[]}
-    ]
- 
-    Logger.debug ("Starting application in debug")
- 
    
-    opts = [strategy: :one_for_one, name: InputParser.Supervisor]
-    Supervisor.start_link(children, opts)
+    Logger.debug ("Starting application in debug")
 
     [tuple]=Supervisor.which_children(InputParser.Supervisor)
       pid=elem(tuple,1)
@@ -447,7 +440,7 @@ defmodule Mix.Tasks.Debug do
 end
 ```
 
-Note -
+Note that we have used `Mix.Task.run "app.start"` which starts all the registered apps. Which automatically implies that we dont need to start our own application again. Also  -
 
 "Logger application is restarted when you start your application but not before. So the configuration is loaded but it takes no effect until Mix.Task.run "app.start" is called. If your mix task is meant to be called inside an application, you can add Mix.Task.run "app.start" to it, otherwise, you can't really configure Logger for a custom/bare task."
 
