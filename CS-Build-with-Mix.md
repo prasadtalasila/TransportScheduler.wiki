@@ -26,8 +26,6 @@ This leads to the creation of the following directory-
 * creating test/input_parser_test.exs
 ```
 
-### CREATE TESTS
-NOTE: We need directory structure for unit and integration tests. 
 
 ### CREATING ELIXIR MODULE 
 
@@ -104,6 +102,10 @@ Our code will take this file and convert it into a map (qmap) during `init/0` an
 ` %{1 => 2, 4 => 3, 2 => 4} `
 
 
+### CREATE TESTS
+NOTE: We need directory structure for unit and integration tests. 
+
+
 ### ADDING APPLICATION STRUCTURE
 
 We move on to adding the implementation for the Application behaviour,which will be contained in `lib/input_parser/application.ex`.(this was automatically added because of the `--sup` option)
@@ -132,6 +134,31 @@ defmodule InputParser.Application do
 
 end
 ```
+
+### STRUCTURE OF APPLICATION IMPLEMENTATION 
+
+In the above examples, the `application.ex` file contains the application callback module,which is the starting point of the supervision tree.
+
+* The `start/2` function body includes defining 
+1. A list of children to be supervised- `children = [ {InputParser,[]},{....]` where [] are the arguments to be passed to the start link function in the children modules.(in this case,empty)
+2. A list of options,containing strategies and name for the supervisor as - `opts = [strategy: :one_for_one, name: InputParser.Supervisor]`.Alternatively,we may have the children specification as a map-
+```elixir
+children = [
+  %{
+    id: input_parser,
+    start: {InputParser, :start_link, []}
+    
+
+  }
+]
+```
+
+where `id` is used to uniquely identify a child internally by the supervisor,and `start` has a tuple of the form `ModuleName,function(as an atom),arguments`.
+Other options in the map include-
+
+-- `:restart` - when a child process should be restarted,defaults to `:permanent`
+
+-- `:type` - If the child process is a `:worker` or a `:supervisor`.
 
 Now, let us move to the `mix.exs` fie.
 
@@ -167,38 +194,11 @@ defmodule InputParser.Mixfile do
 end
 ```
 
-
 Note that the `--sup` option in our `mix new` command automatically added a `mod: {InputParser.Application, []}` in the application function.This specifies which module needs to be invoked when the  application is started.Without this,the `.app` file will be generated but the application wont get started.
 
 The second list `[]` of arguments is sent to the `_args` parameter of the `start/2` function(and is usually an empty list). The `type` argument passed to `start/2` is usually `:normal` unless in a distributed setup where application takeovers and fail-overs are configured. 
 
 Our application is ready and we can test it either in interactive mode or by using `mix run`.
-
-### STRUCTURE OF APPLICATION IMPLEMENTATION 
-
-In the above examples, the `application.ex` file contains the application callback module,which is the starting point of the supervision tree.
-
-* The `start/2` function body includes defining 
-1. A list of children to be supervised- `children = [ {InputParser,[]},{....]` where [] are the arguments to be passed to the start link function in the children modules.(in this case,empty)
-2. A list of options,containing strategies and name for the supervisor as - `opts = [strategy: :one_for_one, name: InputParser.Supervisor]`.Alternatively,we may have the children specification as a map-
-```elixir
-children = [
-  %{
-    id: input_parser,
-    start: {InputParser, :start_link, []}
-    
-
-  }
-]
-```
-
-where `id` is used to uniquely identify a child internally by the supervisor,and `start` has a tuple of the form `ModuleName,function(as an atom),arguments`.
-Other options in the map include-
-
--- `:restart` - when a child process should be restarted,defaults to `:permanent`
-
--- `:type` - If the child process is a `:worker` or a `:supervisor`.
-
 
 
 ### BASIC MIX TASKS
@@ -316,185 +316,6 @@ Removes any generated `.app` files.
 
 * Life cycle of mix commands
 
-
-### APPLICATION DEPENDENCIES
-
-Continuing with the example of the `input_parser` application created earlier, let us create a user application called `multiplier` which fetches the map from `input_parser`,multiplies the key with the value and stores it in a file results.txt.
-
-Following the earlier steps,we do the following-
-
-* `mix new multiplier --sup`
-
-* Editing lib/multiplier.ex
-
-```elixir
-defmodule Multiplier do
-  
-        use GenServer
-    
-        def start_link(_) do
-                GenServer.start_link(__MODULE__,:ok)
-        end
-
-        def write_products(pid) do
-                GenServer.call(pid,:write_products)
-        end
-
-        def init(:ok) do
-                IO.puts "Multiplier initialised"
-                list=[]              #A dummy list being maintained as a state.
-                {:ok,list}
-        end
-
-        def handle_call(:write_products,_from,list) do
-
-                [tuple]=Supervisor.which_children(IP.Supervisor)
-                pid=elem(tuple,1)    #Fetching PID of already running input_parser app
-                calculate(pid)
-                {:reply,list,list}
-        end    
-    
-        def calculate(pid) do
-                    
-                IO.puts "Multiplying...."
-                qmap=InputParser.get_query_map(pid)
-
-                Enum.each(qmap,fn{k,v} -> 
-
-                        res=k*v           
-                        {:ok, file} = File.open "results.txt", [:append]
-                        IO.binwrite file, "#{k} * #{v} = #{res} \n"
-
-                end
-                )
-
-                IO.puts "Done calculating,please open results.txt"
-
-        end
-
-end
-```
-
-#### Editing lib/multiplier/application.ex
-
-```elixir
-defmodule Multiplier.Application do
-
-	use Application
-
-	def start(_type, _args) do
-
-	children = [
-	  { Multiplier,[]}
-	]
-
-	IO.puts("Starting application in Multiplier.Application")
-
-
-	opts = [strategy: :one_for_one, name: Multiplier.Supervisor]
-	Supervisor.start_link(children, opts)   
-
-	end
-end
-```
-
-* Editing mix.exs
-
-Note that in `lib/multiplier.ex` we have assumed that the `input_parser` app is already running. How do we make sure that this application is started before our `multiplier` starts?
-This can be done by modification in the `mix.exs` file of our multiplier application. 
-
-The applications on which our application depends on during runtime(i.e. dependencies) are mentioned in the `deps/0` function in the mix file. Elixir goes through our list of dependencies and starts them beforehand. 
-
-```elixir
-defmodule Multiplier.Mixfile do
-  use Mix.Project
-
-  def project do
-    [
-      app: :multiplier,
-      version: "0.1.0",
-      elixir: "~> 1.5",
-      start_permanent: Mix.env == :prod,
-      deps: deps()
-    ]
-  end
-
-  # Run "mix help compile.app" to learn about applications.
-  def application do
-    [
-      extra_applications: [:logger],
-      mod: {Multiplier.Application,[]} 
-    ]
-  end
-
-  # Run "mix help deps" to learn about dependencies.
-
-
-  defp deps do
-    [
-
-      {:input_parser,  path: "/home/bgargi/Documents/input_parser"}
-      # {:dep_from_hexpm, "~> 0.3.0"},
-      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"},
-    ]
-  end
-end
-
-```
-
-By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
-
-
-### MIX.EXS IN DEPENDENCY MANAGEMENT
-
-We have seen that the `mix.exs` file lets us include our dependencies in the application.
-
-* The `application` function lets us set up the environment for booting the application such as the startup module, run-time dependencies, etc.
-
-* There are two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
-
-The other preferred way is to have `deps/0` and `extra_applications: [.....]` containing all our dependencies.Elixir collects the list of applications from both of them and starts them for us beforehand.
-
-
-**IT IS WORTH NOTING THE DIRECTORY STRUCTURE FOR SUCH A SETUP**
-```
-.
-├── _build
-│   └── dev
-│       └── lib
-│           ├── input_parser
-│           │   └── ebin
-│           │       ├── Elixir.InputParser.beam
-│           │       ├── Elixir.IP.Application.beam
-│           │       └── input_parser.app
-│           └── multiplier
-│               ├── consolidated
-│               │   ├── Elixir.Collectable.beam
-│               │   ├── Elixir.Enumerable.beam
-│               │   ├── Elixir.IEx.Info.beam
-│               │   ├── Elixir.Inspect.beam
-│               │   ├── Elixir.List.Chars.beam
-│               │   └── Elixir.String.Chars.beam
-│               └── ebin
-│                   ├── Elixir.Multiplier.Application.beam
-│                   ├── Elixir.Multiplier.beam
-│                   └── multiplier.app
-├── config
-│   └── config.exs
-├── erl_crash.dump
-├── lib
-│   ├── applicationm.ex
-│   └── multiplier.ex
-├── mix.exs
-├── queries.txt
-├── README.md
-├── results.txt
-└── test
-    ├── multiplier_test.exs
-    └── test_helper.exs
-
-11 directories, 24 files
-```
 
 ### Application Configuration
 
@@ -656,11 +477,186 @@ For the sake of completeness, the alternative ways of configuring Elixir apps ar
 
 1. For the list of packages that handle application configuration, please see [awesome elixir](https://github.com/h4cc/awesome-elixir#configuration).
 
-#### Configuration of Dependencies
 
 
-#### Communication Between OTP Applications
+### APPLICATION DEPENDENCIES
 
+Continuing with the example of the `input_parser` application created earlier, let us create a user application called `multiplier` which fetches the map from `input_parser`,multiplies the key with the value and stores it in a file results.txt.
+
+Following the earlier steps,we do the following-
+
+* `mix new multiplier --sup`
+
+* Editing lib/multiplier.ex
+
+```elixir
+defmodule Multiplier do
+  
+        use GenServer
+    
+        def start_link(_) do
+                GenServer.start_link(__MODULE__,:ok)
+        end
+
+        def write_products(pid) do
+                GenServer.call(pid,:write_products)
+        end
+
+        def init(:ok) do
+                IO.puts "Multiplier initialised"
+                list=[]              #A dummy list being maintained as a state.
+                {:ok,list}
+        end
+
+        def handle_call(:write_products,_from,list) do
+
+                [tuple]=Supervisor.which_children(IP.Supervisor)
+                pid=elem(tuple,1)    #Fetching PID of already running input_parser app
+                calculate(pid)
+                {:reply,list,list}
+        end    
+    
+        def calculate(pid) do
+                    
+                IO.puts "Multiplying...."
+                qmap=InputParser.get_query_map(pid)
+
+                Enum.each(qmap,fn{k,v} -> 
+
+                        res=k*v           
+                        {:ok, file} = File.open "results.txt", [:append]
+                        IO.binwrite file, "#{k} * #{v} = #{res} \n"
+
+                end
+                )
+
+                IO.puts "Done calculating,please open results.txt"
+
+        end
+
+end
+```
+
+#### Editing lib/multiplier/application.ex
+
+```elixir
+defmodule Multiplier.Application do
+
+	use Application
+
+	def start(_type, _args) do
+
+	children = [
+	  { Multiplier,[]}
+	]
+
+	IO.puts("Starting application in Multiplier.Application")
+
+
+	opts = [strategy: :one_for_one, name: Multiplier.Supervisor]
+	Supervisor.start_link(children, opts)   
+
+	end
+end
+```
+
+* Editing mix.exs
+
+Note that in `lib/multiplier.ex` we have assumed that the `input_parser` app is already running. How do we make sure that this application is started before our `multiplier` starts?
+This can be done by modification in the `mix.exs` file of our multiplier application. 
+
+The applications on which our application depends on during runtime(i.e. dependencies) are mentioned in the `deps/0` function in the mix file. Elixir goes through our list of dependencies and starts them beforehand. 
+
+```elixir
+defmodule Multiplier.Mixfile do
+  use Mix.Project
+
+  def project do
+    [
+      app: :multiplier,
+      version: "0.1.0",
+      elixir: "~> 1.5",
+      start_permanent: Mix.env == :prod,
+      deps: deps()
+    ]
+  end
+
+  # Run "mix help compile.app" to learn about applications.
+  def application do
+    [
+      extra_applications: [:logger],
+      mod: {Multiplier.Application,[]} 
+    ]
+  end
+
+  # Run "mix help deps" to learn about dependencies.
+
+
+  defp deps do
+    [
+
+      {:input_parser,  path: "/home/bgargi/Documents/input_parser"}
+      # {:dep_from_hexpm, "~> 0.3.0"},
+      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"},
+    ]
+  end
+end
+
+```
+
+By specifying `{:input_parser,  path: "/home/bgargi/Documents/input_parser"}` wherein the path is that of the main project directory,Elixir expects the `_build/dev/lib/input_parser/ebin` folder to contain the `input_parser.app` file.
+
+
+### MIX.EXS IN DEPENDENCY MANAGEMENT
+
+We have seen that the `mix.exs` file lets us include our dependencies in the application.
+
+* The `application` function lets us set up the environment for booting the application such as the startup module, run-time dependencies, etc.
+
+* There are two ways of specifying dependencies.One is through `applications: [......]` in the application function,which takes only those applications and starts them,ignoring the `deps/0` .
+
+The other preferred way is to have `deps/0` and `extra_applications: [.....]` containing all our dependencies.Elixir collects the list of applications from both of them and starts them for us beforehand.
+
+
+**IT IS WORTH NOTING THE DIRECTORY STRUCTURE FOR SUCH A SETUP**
+```
+.
+├── _build
+│   └── dev
+│       └── lib
+│           ├── input_parser
+│           │   └── ebin
+│           │       ├── Elixir.InputParser.beam
+│           │       ├── Elixir.IP.Application.beam
+│           │       └── input_parser.app
+│           └── multiplier
+│               ├── consolidated
+│               │   ├── Elixir.Collectable.beam
+│               │   ├── Elixir.Enumerable.beam
+│               │   ├── Elixir.IEx.Info.beam
+│               │   ├── Elixir.Inspect.beam
+│               │   ├── Elixir.List.Chars.beam
+│               │   └── Elixir.String.Chars.beam
+│               └── ebin
+│                   ├── Elixir.Multiplier.Application.beam
+│                   ├── Elixir.Multiplier.beam
+│                   └── multiplier.app
+├── config
+│   └── config.exs
+├── erl_crash.dump
+├── lib
+│   ├── applicationm.ex
+│   └── multiplier.ex
+├── mix.exs
+├── queries.txt
+├── README.md
+├── results.txt
+└── test
+    ├── multiplier_test.exs
+    └── test_helper.exs
+
+11 directories, 24 files
+```
 
 ---
 
