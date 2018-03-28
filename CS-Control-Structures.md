@@ -12,6 +12,61 @@ IO.puts("Outside the if statement")
 #So this code block is executed
 #Outside the if statement
 ```
+**NOTE:** Having return statements inside control structures must be avoided, as is illustrated by the following example.
+```elixir
+a = 1
+defmodule Check do
+    def check(a) do
+	if a == 1 do
+	    s = "hello"
+	    b = s <> "match"
+	else
+	    s = "hello"
+	    b = s
+	end
+	b
+    end
+end
+IO.puts(Check.check(a))
+```
+The above method raises a warning -
+```elixir
+the variable "b" is unsafe as it has been set inside one of: case, cond, receive, if, and, or, &&, ||. Please explicitly return the variable value instead. For example:
+
+    case integer do
+      1 -> atom = :one
+      2 -> atom = :two
+    end
+
+should be written as
+
+    atom =
+      case integer do
+        1 -> :one
+        2 -> :two
+      end
+```
+Instead, we could adopt the following approach to deal with such cases.
+```elixir
+a = 1
+defmodule Check do
+    def check(a) do
+	b =
+	if a == 1 do
+	    s = "hello"
+	    s <> "match"
+	else
+	    s = "hello"
+	    s
+	end
+	b
+    end
+end
+IO.puts(Check.check(a))
+# hellomatch
+```
+The above approach is also valid for if..else, cond and case as well.
+
 ## if..else statement
 An if statement can be followed by an optional else statement, which executes when the boolean expression is false.
 ```elixir
