@@ -26,10 +26,12 @@ This leads to the creation of the following directory-
 * creating test/input_parser_test.exs
 ```
 
-
 ### CREATING ELIXIR MODULE 
 
 Edit the elixir module to add the basic logic and implementation for the application. Here is the code for our `lib/input_parser.ex` file.
+
+
+**Editing lib/input_parser.ex**
 
 ```elixir
 defmodule InputParser do
@@ -108,9 +110,12 @@ NOTE: We need directory structure for unit and integration tests.
 
 ### ADDING APPLICATION STRUCTURE
 
-We move on to adding the implementation for the Application behaviour,which will be contained in `lib/input_parser/application.ex`.(this was automatically added because of the `--sup` option)
+We move on to adding the implementation for the Application behavior,which will be contained in `lib/input_parser/application.ex`.(this structure was automatically incorporated because of the `--sup` option)
 
 When we open the application.ex file,we will see a basic skeleton.The `start/2` function is the entry point and calls the main supervisor.We edit it as follows-
+
+
+**Editing lib/input_parser/application.ex**
 
 ```elixir
 defmodule InputParser.Application do
@@ -160,7 +165,12 @@ Other options in the map include-
 
 -- `:type` - If the child process is a `:worker` or a `:supervisor`.
 
-### EDITING MIX.EXS
+
+### MAKING CHANGES MIX.EXS
+
+We modify `mix.exs` as follows-
+
+**Editing mix.exs**
 
 ```elixir
 defmodule InputParser.Mixfile do
@@ -208,7 +218,7 @@ It is common to add more functionality i.e. manipulate mix tasks for our own con
 
 Let us see how to create a task,by defining a `mix debug` task for our input parser.The implementation requires us to define a `run/1` function which receives arguments as `args` from the command line,and acts as a "main" for our application. Note that, earlier we used to specify `mix run` which went to the application callback module as defined by `mod:` and started the supervisors accordingly.Now we do it manually as shown.
 
-**CREATING lib/mix/tasks/task1.ex**
+**CREATING lib/mix/tasks/debug.ex**
 
 ```elixir
 defmodule Mix.Tasks.Debug do
@@ -220,7 +230,6 @@ defmodule Mix.Tasks.Debug do
     ]
  
     IO.puts("Starting application in debug")
- 
    
     opts = [strategy: :one_for_one, name: InputParser.Supervisor]
     Supervisor.start_link(children, opts)
@@ -270,7 +279,8 @@ Note the following directory structure for customized user defined mix tasks-
 ├── config
 │   └── config.exs
 ├── lib
-│   ├── application.ex
+│   ├── input_parser
+│   │   └── application.ex
 │   ├── input_parser.ex
 │   └── mix
 │       └── tasks
@@ -282,10 +292,9 @@ Note the following directory structure for customized user defined mix tasks-
     ├── input_parser_test.exs
     └── test_helper.exs
 
-11 directories, 19 files
+12 directories, 19 files
 
 ```
-
 
 Some of the other commonly used mix tasks are listed below. It is recommended to see their implementation at-
 [Elixir Github Page](https://github.com/elixir-lang/elixir/tree/master/lib/mix/lib/mix/tasks)
@@ -316,7 +325,6 @@ Removes any generated `.app` files.
 
 * Life cycle of mix commands
 
-
 ### Application Configuration
 
 We now know about the application structure and how to run an application using either default options (like predefined mix tasks) or by specifically defining our own mix tasks. 
@@ -324,6 +332,7 @@ We now know about the application structure and how to run an application using 
 Now,we may want to have different configurations for our application with respect to different contexts, for e.g. during testing,debugging etc. Let us move our focus to the file `config/config.exs`.
 
 The `config.exs` file has the following content,by default-
+
 ```elixir
 # This file is responsible for configuring your application
 # and its dependencies with the aid of the Mix.Config module.
@@ -337,11 +346,11 @@ use Mix.Config
 
 # You can configure your application as:
 #
-#     config :logtry, key: :value
+#     config :input_parser, key: :value
 #
 # and access this configuration in your application as:
 #
-#     Application.get_env(:logtry, :key)
+#     Application.get_env(:input_parser, :key)
 #
 # You can also configure a 3rd-party app:
 #
@@ -358,6 +367,7 @@ use Mix.Config
 ```
 
 This shows the basic structure of a config file,which uses the [Mix.Config](https://hexdocs.pm/mix/Mix.Config.html) module. Focus on the last few lines-
+
 ```
 # It is also possible to import configuration files, relative to this
 # directory. For example, you can emulate configuration per environment
@@ -373,11 +383,13 @@ This means that by `import_config "#{Mix.env}.exs` ,depending upon the current v
 As a continuing example,let us run our `input_parser` application in debug mode. This means-
 
 1. Define a custom mix task which extracts debug information and logs it.
-2. Have a configuration for our extra application `logger` which has `log level : debug`. ([Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger)
+2. Have a configuration for our extra application `logger` which has `log level : debug`. ([Logger])(https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger)
 
-Create a file `config/debug.exs` which will be imported when the MIX_ENV variable is matched to `debug`.
 
-**lib/config/debug.exs**
+Create a file `config/debug.exs` which will be imported when the MIX_ENV variable is set to `debug`.
+
+**Editing lib/config/debug.exs**
+
 ```elixir
 
 use Mix.Config
@@ -398,13 +410,12 @@ Such a configuration makes sure that any debug statements are stored in the give
 
 Now,recall the `mix debug` task defined earlier. We only make a few changes-
 
-**lib/mix/tasks/debug.ex**
+**Editing lib/mix/tasks/debug.ex**
+
 ```elixir
 defmodule Mix.Tasks.Debug do
   use Mix.Task
   require Logger
-
-
 
   def run(args) do
 
@@ -426,7 +437,6 @@ defmodule Mix.Tasks.Debug do
 
     Logger.debug ("Qmap is #{inspect qmap}.")
 
-  
   end
 end
 ```
@@ -435,21 +445,36 @@ Note -
 
 "Logger application is restarted when you start your application but not before. So the configuration is loaded but it takes no effect until Mix.Task.run "app.start" is called. If your mix task is meant to be called inside an application, you can add Mix.Task.run "app.start" to it, otherwise, you can't really configure Logger for a custom/bare task."
 
-Ensure that the `mix.exs` file contains `{:logger_file_backend, "~> 0.0.10"}` as a dependency. Run `mix deps.get` initally to load the dependency.
+Now,it is time to uncomment the `import_config "#{Mix.env}.exs` statement from our `config.exs` file.After doing this,make sure that there exists a config file `dev.exs` in our `config` folder because the default mix environment variable is `dev` and running any predefined mix tasks will use the `dev.exs` file,since we have uncommented the import statement in `config.exs`.
 
-Now,it is time to uncomment the `import_config "#{Mix.env}.exs` statement from our `config.exs` file.
+Also Ensure that the `mix.exs` file contains `{:logger_file_backend, "~> 0.0.10"}` as a dependency. 
 
-Create a shell script file containing - `MIX_ENV=debug mix debug` which sets the environment variable to `debug`. 
+
+We create a shell script file `script/debug.sh` containing -
+
+```bash
+
+mix deps.get                  #loading the dependencies  
+MIX_ENV=debug mix debug       #sets the environment variable to debug
+
+``` 
 
 Now,running `bash debug.sh` will give us -
+
+
 ```
 $ bash debug.sh
+Resolving Hex dependencies...
+Dependency resolution completed:
+  logger_file_backend 0.0.10
+All dependencies up to date
 using debug config file
 Starting application in InputParser.Application
 Input Parser Initialised and Queries are Obtained
 ```
 
 Let us check the `log/debug.log` file. As expected,the contents are-
+
 ```
 [23:10:10.432] Starting application in debug
 [23:10:10.436] Qmap is %{6 => 9, 7 => 9, 12 => 3}
@@ -458,8 +483,6 @@ Let us check the `log/debug.log` file. As expected,the contents are-
 The mix debug now ran with an environment variable `debug` . Due to the import statement in `config.exs` the `debug.exs` file was referred to, which configured the logger accordingly.
 
  
-
-
 Elixir applications typically have files with two kinds of extensions: ex and exs. When `mix compile` is executed, files with ex extension are compiled to corresponding .beam files. The files with .exs extension are treated as script files. These script files are not compiled; they are interpreted at run-time (see [the explanation](https://elixir-lang.org/getting-started/modules-and-functions.html#scripted-mode)).
 
 Hence, config/config.exs files remain as text files. These files can be modified before each run of the Elixir application. Even [Phoenix blog](http://phoenixframework.org/blog/config) recommends this form of configuration.
