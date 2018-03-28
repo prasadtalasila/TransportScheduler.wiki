@@ -105,8 +105,14 @@ Our code will take this file and convert it into a map (qmap) during `init/0` an
 
 
 ### CREATE TESTS
-NOTE: We need directory structure for unit and integration tests. 
 
+Note the files `input_parser_test.exs` and `test_helper.exs` in the `/test` directory.
+
+1. All files within the `test` directory matching `*_test.exs` contain the testing code for the application.
+
+2. A `test_helper.exs` file must exist inside the test directory containing code common to all tests.
+
+`mix test` starts the current application,loads the `test_helper.exs` file and then requires the tests mentioned in 1 parallely.
 
 ### ADDING APPLICATION STRUCTURE
 
