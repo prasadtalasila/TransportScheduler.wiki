@@ -731,32 +731,47 @@ The other preferred way is to have `deps/0` and `extra_applications: [.....]` co
 ```
 .
 ├── _build
-│   └── dev
-│       └── lib
-│           ├── input_parser
-│           │   └── ebin
-│           │       ├── Elixir.InputParser.beam
-│           │       ├── Elixir.IP.Application.beam
-│           │       └── input_parser.app
-│           └── multiplier
-│               ├── consolidated
-│               │   ├── Elixir.Collectable.beam
-│               │   ├── Elixir.Enumerable.beam
-│               │   ├── Elixir.IEx.Info.beam
-│               │   ├── Elixir.Inspect.beam
-│               │   ├── Elixir.List.Chars.beam
-│               │   └── Elixir.String.Chars.beam
-│               └── ebin
-│                   ├── Elixir.Multiplier.Application.beam
-│                   ├── Elixir.Multiplier.beam
-│                   └── multiplier.app
+│   └── dev
+│       └── lib
+│           ├── input_parser
+│           │   └── ebin
+│           │       ├── Elixir.InputParser.Application.beam
+│           │       ├── Elixir.InputParser.beam
+│           │       ├── Elixir.Mix.Tasks.Debug.beam
+│           │       └── input_parser.app
+│           ├── logger_file_backend
+│           │   └── ebin
+│           │       ├── Elixir.LoggerFileBackend.beam
+│           │       └── logger_file_backend.app
+│           └── multiplier
+│               ├── consolidated
+│               │   ├── Elixir.Collectable.beam
+│               │   ├── Elixir.Enumerable.beam
+│               │   ├── Elixir.IEx.Info.beam
+│               │   ├── Elixir.Inspect.beam
+│               │   ├── Elixir.List.Chars.beam
+│               │   └── Elixir.String.Chars.beam
+│               └── ebin
+│                   ├── Elixir.Multiplier.Application.beam
+│                   ├── Elixir.Multiplier.beam
+│                   └── multiplier.app
 ├── config
-│   └── config.exs
+│   └── config.exs
+├── deps
+│   └── logger_file_backend
+│       ├── hex_metadata.config
+│       ├── lib
+│       │   └── logger_file_backend.ex
+│       ├── LICENSE
+│       ├── mix.exs
+│       └── README.md
 ├── erl_crash.dump
 ├── lib
-│   ├── applicationm.ex
-│   └── multiplier.ex
+│   ├── multiplier
+│   │   └── application.ex
+│   └── multiplier.ex
 ├── mix.exs
+├── mix.lock
 ├── queries.txt
 ├── README.md
 ├── results.txt
@@ -764,7 +779,7 @@ The other preferred way is to have `deps/0` and `extra_applications: [.....]` co
     ├── multiplier_test.exs
     └── test_helper.exs
 
-11 directories, 24 files
+17 directories, 31 files
 ```
 ---
 SUMMARIZING-
@@ -777,6 +792,8 @@ Questions to answer:
 1. ~~How to send messages between processes of an elixir application and processes created by its dependencies?~~ 
 
 Is there any extra overhead in doing this kind of messaging vs messaging between processes of a single application?
+
+
 2. ~~How to create an application and its dependencies under one mix project?~~
 3. ~~How to define a new mix task?~~
 4. ~~What is the relation between a mix task, mix.exs file and application structure file?~~
