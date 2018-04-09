@@ -794,5 +794,6 @@ Is there any extra overhead in doing this kind of messaging vs messaging between
 #### References
 1. http://michal.muskala.eu/2017/07/30/configuring-elixir-libraries.html
 1. Mix configuration tutorials - [part 1](https://www.erlang-solutions.com/blog/elixir-module-attributes-alchemy-101-part-1.html), [part 2](https://www.erlang-solutions.com/blog/from-elixir-mix-configuration-to-release-configuration-alchemy-101-part-2.html), [part 3](https://www.erlang-solutions.com/blog/fault-tolerance-doesn-t-come-out-of-the-box-alchemy-101-part-3.html)    
-2. https://www.amberbit.com/blog/2016/5/10/creating-elixir-libraries-as-otp-applications/    
-3. https://www.amberbit.com/blog/2017/9/22/elixir-applications-vs-extra_applications-guide/    
+1. [Elixir libraries as OTP applications](https://www.amberbit.com/blog/2016/5/10/creating-elixir-libraries-as-otp-applications/)    
+1. [Elixir extra applications](https://www.amberbit.com/blog/2017/9/22/elixir-applications-vs-extra_applications-guide/)    
+1. Resources on umbrella projects - [Elixir language website](https://elixir-lang.org/getting-started/mix-otp/dependencies-and-umbrella-projects.html), [Elixir school](https://elixirschool.com/en/lessons/advanced/umbrella-projects/), [Learning Elixir](http://learningelixir.joekain.com/designing-with-otp-applications-in-elixir/), [8thlight](https://8thlight.com/blog/georgina-mcfadyen/2017/05/01/elixir-umbrella-projects.html)
