@@ -1,6 +1,7 @@
 ### Variable Names
 * All the variables will be named using snake case and will always start with a lower case alphabet.  
 * All placeholder variables (whose values do not get used) have "_" prefix.
+* All the variables that get used exclusively by the logger statements get `l_` prefix.
    
 ### Function Names
 * All function names will follow snake case and will begin with a lower case alphabet.
