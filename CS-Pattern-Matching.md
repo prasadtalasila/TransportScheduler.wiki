@@ -42,3 +42,18 @@ The ```[head | tail]``` format can also be used for prepending items to a list.
 list = [1, 2, 3] #[1, 2, 3]
 [0 | list] #[0, 1, 2, 3]
 ```
+## Pin Operator
+Since variables can be rebound in Elixir, we use the pin operator `^` whenever we want to pattern match against an existing variable's value rather than rebinding the variable.
+```elixir
+x = 1 #1
+^x = 2
+** (MatchError) no match of right hand side value: 2
+```
+```elixir
+x = 1
+{y, ^x} = {2, 1} #{2, 1}
+# y gets bound to 2.
+{y, ^x} = {2, 2}
+** (MatchError) no match of right hand side value: {2, 2}
+# However, x doesn't get bound to 2, and the value of x is used for pattern matching
+```
