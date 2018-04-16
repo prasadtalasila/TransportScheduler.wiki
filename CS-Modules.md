@@ -107,3 +107,30 @@ To ```import```, use the fully qualified name or use the fully qualified while c
 import Calculator.Addition
 calc(4, 5) # 9
 ```
+## Module attributes
+Module attributes are often used as constants.
+```elixir
+defmodule MyServer do
+  @initial_state %{host: "127.0.0.1", port: 3456}
+  IO.inspect @initial_state
+end
+{:module, MyServer,
+ <<70, 79, 82, 49, 0, 0, 3, 60, 66, 69, 65, 77, 65, 116, 85, 56, 0, 0, 0, 122,
+   0, 0, 0, 12, 15, 69, 108, 105, 120, 105, 114, 46, 77, 121, 83, 101, 114, 118,
+   101, 114, 8, 95, 95, 105, 110, 102, 111, ...>>,
+ %{host: "127.0.0.1", port: 3456}}
+```
+Please note that unlike Erlang, user defined attributes are not stored in the module by default. The value exists only during compilation time.
+
+Module attributes can also be read inside functions:
+```elixir
+defmodule First do
+    @var %{name: "User"}
+    def print_1, do: IO.puts(inspect @var)
+    @var "Hello"
+    def print_2, do: IO.puts(@var)
+end
+First.print_1() # %{name: "User"}
+First.print_2() # Hello
+```
+Every time an attribute is read inside a function, a snapshot of its current value is taken. In other words, the value is read at compilation time and not at runtime.
