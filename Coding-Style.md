@@ -23,7 +23,7 @@
 * [Unit Tests](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Unit-Tests)
 * [Mocks](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Mocks)
 * [Queue Management](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Queue-Management) (TODO)
-* [Registry](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Registry) (TODO)
+* [Registry](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Registry)
 * [Logger](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Logger)
 * [RegEx](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-RegEx)
 * [REST API](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-REST-API) (TODO)
