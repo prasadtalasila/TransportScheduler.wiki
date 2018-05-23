@@ -1,6 +1,6 @@
 An elixir project may contain several sub-applications units interacting with each other.These which are big enough to be treated as small independent working applications in themselves. In such a case, it makes semantic sense to have an 'umbrella' structure which consists of several 'sub apps' which are in essence independent elixir applications in themselves ,with their own configurations and tests. These interact with each other and come together to form the main application.
 
-Elixir provides an option of creating umbrella application structure. Such applications don't have source or test files in the main directory. We use the running example of `input parser` and `multiplier` and demonstrate the application structure here-
+Elixir provides an option of creating umbrella application structure. Such applications don't have source or test files in the main directory. We use the running example of `input_parser` and `multiplier` and demonstrate the application structure here-
 
 1. Creating the project
 
@@ -31,6 +31,7 @@ Carefully observe the structure and the folders created.
 2. Now, we move on to adding our 'sub application' units. The first one is `input_parser`.We proceed as-
 
 `cd apps`
+
 `mix new input_parser`
 ```
 * creating README.md
@@ -101,8 +102,9 @@ build_path: "../../_build",
 ``` 
 in the file, which signifies that  all dependencies will be checked out to sample/deps, and they will share the same build, config and lock files. This ensures dependencies will be fetched and compiled once for the whole umbrella structure, instead of once per umbrella application.
 
+
 4. Add the source code as done previously.([Build With Mix](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Build-with-Mix) )
-Our directory structure for `input_parser` should now look like-
+Our directory structure for `input_parser` would now look like-
 ```
 .
 ├── config
@@ -350,7 +352,7 @@ This shows that by default, individual sub application configurations are import
 
 `{:input_parser, in_umbrella: true}`
 
-9.For running the application, we go back to the main folder i.e. `sample` and execute the task `mix multiply` which we earlier defined for `multiplier`.Set the `MIX_DEBUG=1` for greater details-
+9.For running the application, we go back to the main folder i.e. `sample` and execute the task `mix multiply` which we earlier defined for `multiplier`.Set the `MIX_DEBUG=1` for greater detail-
 
 ```
 $ MIX_DEBUG=1 mix multiply
