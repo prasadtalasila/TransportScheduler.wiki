@@ -129,3 +129,10 @@ First.print_1() # %{name: "User"}
 First.print_2() # Hello
 ```
 Every time an attribute is read inside a function, a snapshot of its current value is taken. In other words, the value is read at compilation time and not at runtime.
+
+### Function Order in Modules
+The top-down rule must be applied to layout the functions of an Elixir module. The order of specification is: 
+
+* public functions
+* handle call and cast 
+* private functions.
