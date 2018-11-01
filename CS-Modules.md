@@ -135,6 +135,6 @@ The top-down rule must be applied to layout the functions of an Elixir module. T
 
 * public functions
 * handle call and cast 
-* private functions.
+* private functions
 
 **Note** : Please refer to [CS_Structs](https://github.com/prasadtalasila/TransportScheduler/wiki/CS-Structs) for the use of dependency struct in the application and what problems we face if we simply make use of `require`.
