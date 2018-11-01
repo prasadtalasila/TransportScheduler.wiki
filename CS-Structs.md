@@ -46,5 +46,15 @@ Note that structs are defined with a fixed set of fields, therefore, after decla
 
 **Note**: The struct cannot be used in the same context in which it was defined.
 
+## Regarding the dependency struct in the application
+
+1. If we want to use a new implementation of station FSM/ Itinerary, we can just change the dependency struct. With `require`, there would have to be a change in code.
+
+2. We will have trouble with inserting mocks for tests, without the structs.
+
+3. If we have say a new implementation of itinerary which we want to test, we will have to edit all the modules that use the previous itinerary implementation, while with the struct it can happen in one place.
+
+4. Config issues-  Say in test , we are using station and station FSM but mocking itinerary, then the config for the test environment will be to use the actual modules for Station, StationFSM and the mock module for itinerary. But say, in test2 integration test, we want only real modules, no mocks, but the config for the test environment will say that we have to mock module for itinerary.
+
 ### Questions:
 1.  Coding idiom for nested structures.
