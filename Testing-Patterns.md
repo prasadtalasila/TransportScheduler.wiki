@@ -47,3 +47,8 @@ end
 Note: Previously before Mox was available the tests were written with mocks made using GenServer or the :erlang.trace function to track message passing within processes. This introduced additional boilerplate code, hence the tests were rewritten to use Mox.
 
 Note (Regarding the use of verify) : We can use verify!/1 to verify that all the expectations have been fulfilled but in case of negative testing where we want to assert that the mock is not queried the function would throw an exception. In this case we would have to assert that an exception has been raised. It would be preferred to have refute verify instead. If such a functionality becomes available in Mox in a future release, then verify would be used over message passing.
+
+
+### References
+
+1. [Separation of unit and integration tests](https://spin.atomicobject.com/2018/10/22/elixir-test-multiple-environments/)
